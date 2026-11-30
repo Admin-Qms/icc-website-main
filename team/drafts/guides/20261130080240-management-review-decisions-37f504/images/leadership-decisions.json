@@ -1,0 +1,20 @@
+{
+  "id": "leadership-decisions",
+  "width": 1200,
+  "height": 675,
+  "sha256": "1c0fdcad38017be87b078ff0aae27e6f69721659094db3fc0ee546163b196991",
+  "source": "codex",
+  "sourceId": "4622409482961a9f709bf03776e64c5cdc5bb49a97d5b5c85f8b0da7638b2566",
+  "inputHash": "4622409482961a9f709bf03776e64c5cdc5bb49a97d5b5c85f8b0da7638b2566",
+  "alt": "manufacturing supervisor discussing production records beside machinery; authentic industrial setting, no readable text or logos",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "2631e3829825639c1611a86340e6fb8ffc96c2226ae1bfdb17321aefd1919abd",
+  "request": {
+    "id": "leadership-decisions",
+    "scene": "manufacturing supervisor discussing production records beside machinery; authentic industrial setting, no readable text or logos",
+    "kind": "hero",
+    "alt": "manufacturing supervisor discussing production records beside machinery; authentic industrial setting, no readable text or logos",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: manufacturing supervisor discussing production records beside machinery; authentic industrial setting, no readable text or logos.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T18:15:09.018Z"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed leadership-decisions request",
+  "edit": "Edit this exact photograph. Add muted safety-orange high-visibility vests to every worker who lacks one. Put clearly visible dark work gloves on both hands of each central person, covering every finger and palm. Make the paper blank and remove all logos and text. Preserve all people, safety glasses, machinery, setting, poses, lighting, palette and full wide frame.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-b0e0d0da-c21a-481a-a9f1-ed47faaa88a8.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/leadership-decisions-attempt-0.png",
+      "sha256": "892ffd52ed48478eef96b151a2d93ab59aa5e0a9783226e3c31681ef00562d3d"
+    },
+    {
+      "source": "/workspace/generated_images/exec-03580082-be1d-4c2f-b184-6f628fef75ed.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/leadership-decisions-attempt-1.png",
+      "sha256": "4622409482961a9f709bf03776e64c5cdc5bb49a97d5b5c85f8b0da7638b2566"
+    }
+  ]
+}
