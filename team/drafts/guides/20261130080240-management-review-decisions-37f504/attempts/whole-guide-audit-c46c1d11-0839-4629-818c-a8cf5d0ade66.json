@@ -1,0 +1,11 @@
+{
+  "inputHash": "3dd67c5579e2255d16c48202f499f0be9bbc69a4832220e3c6873f484c1c5a65",
+  "reviewContextHash": "510b4eb772e3caa5e3321aff0f4210d6276990adf55c11d22572afb0e9c5c9e5",
+  "reviewedAt": "2026-11-30T18:28:42.230Z",
+  "screening": {
+    "claims": "passed",
+    "consistency": "passed",
+    "repetition": "passed",
+    "unresolvedFindings": []
+  }
+}

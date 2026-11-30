@@ -21,6 +21,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2042
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/action-accountability.webp
+  alt: >-
+    production team lead assigning follow-up beside a fabrication station;
+    authentic industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 523c52f39227716e740fb71e20ee13bf1f1054ca399c32a7eea7330fc639bd52
+  sha256: 0cf530a8db888f8e590fbf91f5475bffae6c76ec55e1f28b57527a19cbd17892
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Translate decisions into accountable actions
 

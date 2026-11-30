@@ -21,6 +21,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2017
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/ongoing-review.webp
+  alt: >-
+    quality lead reviewing evidence near a final inspection station; authentic
+    industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 8a972fdb3de97a7ca73ffa8e4671a91face0cb348a23ff5c55118573c8cdfdad
+  sha256: 74a3292ea38a8199e6a512a5c04b6dd35e25b7c46c71694ba5c0fcb15f5f95ec
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Review the decision and action process
 

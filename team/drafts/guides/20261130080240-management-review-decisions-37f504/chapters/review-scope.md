@@ -20,6 +20,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2025
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/review-scope.webp
+  alt: >-
+    quality lead studying production records beside an assembly line; authentic
+    industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: e80c9d5956ead86efb47c6f6598d3f23fafce4eb4721689086a0e5efe618290e
+  sha256: 1879b1ff804c856465d4f413e6ed9307be9fb46b712bbd341c1ba1ea3f650fa3
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Set the purpose and review boundary
 

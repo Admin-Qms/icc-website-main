@@ -19,6 +19,21 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 1545
+readTime: 8
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/management-review-decision-tracking-software.webp
+  alt: >-
+    A manufacturing quality lead reviewing production evidence beside an
+    operating assembly cell; authentic industrial setting, no readable text or
+    logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: e983873e33d4dfabc4f7f3a92bc1f60d517683ab2f027d2d0ad4c9aa36302957
+  sha256: ac8895e80816e29fd0204b8af13d04d4d191f9afcbd046870a684c367eb83f23
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## The operational problem
 

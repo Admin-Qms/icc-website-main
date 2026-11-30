@@ -21,6 +21,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2048
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/input-evidence.webp
+  alt: >-
+    quality technician reviewing inspection evidence beside a machining cell;
+    authentic industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: ba1747f385b293f63fe0d66266f5c6eba9e8b6f60ec5176d504ca9d285b5dbae
+  sha256: 42b712215550864e3a24a0c9206ae5fbba8ab8943c4f265d63c4257aa2f6c5e3
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Inventory evidence and accountable contributors
 

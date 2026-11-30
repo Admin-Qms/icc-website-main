@@ -21,6 +21,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2052
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/history-migration.webp
+  alt: >-
+    technician organizing production records near receiving racks; authentic
+    industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 82b4bcdc8db862ffeb48b4607750cdb1ec937eefb1cb1b52bc79fb207b189f00
+  sha256: 60f40b3eb7bd82de388f1ee36e04df2728251724ce746f7afa601ba7f0287e90
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Inventory and classify historical records
 

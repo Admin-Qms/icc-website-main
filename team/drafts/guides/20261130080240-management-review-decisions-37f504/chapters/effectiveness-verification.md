@@ -19,6 +19,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2009
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/effectiveness-verification.webp
+  alt: >-
+    inspector checking a completed inspection beside a production line;
+    authentic industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 6c4cf26ef7c78c1cf5e4e8ff7bd4e3b227d79f0f653b8337e24ad08f945fd1af
+  sha256: 680c57cfd1720e873431f014484588524deb0b2dc3b1c8d8bc66c6dcf957a419
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Define evidence of intended effect
 

@@ -19,6 +19,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2045
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/leadership-decisions.webp
+  alt: >-
+    manufacturing supervisor discussing production records beside machinery;
+    authentic industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 4622409482961a9f709bf03776e64c5cdc5bb49a97d5b5c85f8b0da7638b2566
+  sha256: 1c0fdcad38017be87b078ff0aae27e6f69721659094db3fc0ee546163b196991
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Frame issues and alternatives for leadership
 

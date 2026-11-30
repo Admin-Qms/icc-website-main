@@ -21,6 +21,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2067
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/software-evaluation.webp
+  alt: >-
+    quality professional assessing process records at a factory workstation;
+    authentic industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 97b064435a41f082b1052e9bd2fc9361b3b95c7359a836863c8bc026552d417f
+  sha256: d8f536b9eada4a4c921949261923aeabf5b69f310844c70ffd9d8636f383c9e8
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Turn workflow needs into evaluation questions
 

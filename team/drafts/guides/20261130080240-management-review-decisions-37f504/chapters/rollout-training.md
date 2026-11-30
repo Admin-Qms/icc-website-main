@@ -20,6 +20,20 @@ sourceIds:
   - iso-apg-management-review
   - nist-management-review-outline
 capabilityIds: []
+wordCount: 2065
+readTime: 11
+image:
+  src: >-
+    /images/guides/management-review-decision-tracking-software/rollout-training.webp
+  alt: >-
+    trainer guiding an operator beside a manufacturing cell; authentic
+    industrial setting, no readable text or logos
+  width: 1200
+  height: 675
+  source: codex
+  sourceId: 1b1e157c5086ac7ae94868f8cc6a2596027d270da431a19a86a0a46166952719
+  sha256: 55589377055440657c7bfbf6360030036cc51c5d58a2150cbc0f8083cc637433
+  licenseUrl: 'https://openai.com/policies/terms-of-use/'
 ---
 ## Assign role-based practice and access
 
