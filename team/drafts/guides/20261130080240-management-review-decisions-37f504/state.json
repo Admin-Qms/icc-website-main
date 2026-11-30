@@ -42,10 +42,17 @@
       "readTime": 11,
       "status": "written",
       "checkpointedAt": "2026-11-30T14:56:03.412Z"
+    },
+    "input-evidence": {
+      "hash": "b65bdbe13ef5575437a9c9a4b8f8fa3eab39b827c8c140d55952182376c9defb",
+      "wordCount": 2020,
+      "readTime": 11,
+      "status": "written",
+      "checkpointedAt": "2026-11-30T15:01:05.060Z"
     }
   },
   "createdAt": "2026-11-30T08:02:40.875Z",
-  "updatedAt": "2026-11-30T14:56:23.855Z",
+  "updatedAt": "2026-11-30T15:01:05.061Z",
   "manifest": {
     "schemaVersion": 1,
     "topicId": "management-review-decisions",
@@ -1635,6 +1642,169 @@
       ],
       "outputContextHash": "16cb78463f7710bd3a324d22f1045c26efb2a4907efb775abbd7a110b3645e8f",
       "reviewedAt": "2026-11-30T14:56:23.852Z",
+      "reviewer": "Configured independent chapter reviewer"
+    },
+    "input-evidence": {
+      "claims": "failed",
+      "scope": "failed",
+      "readability": "failed",
+      "links": "failed",
+      "repetition": "failed",
+      "faq": "failed",
+      "findings": [
+        {
+          "section": "Resolve gaps and conflicting evidence",
+          "reason": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
+          "action": "Correct the indicated subsection while preserving verified facts"
+        }
+      ],
+      "summary": "",
+      "glossary": [],
+      "roles": [],
+      "recordNames": [],
+      "decisions": [],
+      "pass": false,
+      "deterministic": {
+        "pass": false,
+        "checks": [
+          {
+            "id": "unresolved-marker",
+            "pass": true,
+            "message": "Resolve image and processing markers before review"
+          },
+          {
+            "id": "inline-image-provenance",
+            "pass": true,
+            "message": "Guide inline assets are not supported; use the managed hero image brief"
+          },
+          {
+            "id": "voice",
+            "pass": true,
+            "message": "All blocks use third-person voice"
+          },
+          {
+            "id": "fabricated-quotes",
+            "pass": true,
+            "message": "No fabricated quotes detected"
+          },
+          {
+            "id": "spelling",
+            "pass": true,
+            "message": "Use US spelling"
+          },
+          {
+            "id": "banned-filler",
+            "pass": true,
+            "message": "Remove banned filler"
+          },
+          {
+            "id": "single-h1",
+            "pass": true,
+            "message": "The page shell supplies H1"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Inventory evidence and accountable contributors",
+            "section": "Inventory evidence and accountable contributors"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Inventory evidence and accountable contributors; semantic review verifies support",
+            "section": "Inventory evidence and accountable contributors"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Assess prior action status and effectiveness",
+            "section": "Assess prior action status and effectiveness"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Assess prior action status and effectiveness; semantic review verifies support",
+            "section": "Assess prior action status and effectiveness"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Compare results with objectives and context",
+            "section": "Compare results with objectives and context"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Compare results with objectives and context; semantic review verifies support",
+            "section": "Compare results with objectives and context"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Resolve gaps and conflicting evidence",
+            "section": "Resolve gaps and conflicting evidence"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": false,
+            "message": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
+            "section": "Resolve gaps and conflicting evidence"
+          },
+          {
+            "id": "useful-links",
+            "pass": true,
+            "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+          }
+        ],
+        "failures": [
+          {
+            "id": "subsection-evidence",
+            "pass": false,
+            "message": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
+            "section": "Resolve gaps and conflicting evidence"
+          }
+        ]
+      },
+      "glossaryVariantsIgnored": [],
+      "inputHash": "d3d72cfd78bc402ddd5153b906ca6380fd9071431fd84de05a6d56ae2c91d3da",
+      "contentHash": "1e9a684760831faba51850b4769d14c1a02b6ab612d0a8faba03b297d794739f",
+      "paragraphHashes": [
+        "84a9b7ea703fef068ba8d5b6c382b687385037fb9623478b1431389ce7b8f54b",
+        "8ca6a128e31ccca3c274a578bfb23ed119b2cc5bad4b2d331b025305e172d318",
+        "870bc2c23fd843f29bcfc78a583174fce97ea087d0e3897948de60747da00e30",
+        "c3b2a46f5ed2de8fa6f2b85ce87f948c26cafffc43ea0e43ef039b3ed55709c6",
+        "b08927ad4db99609cba3f04b31346824efd7b0d974aea8762885e823845d6e25",
+        "03dc095b303f4a8345a3f812f10b6a488bced87e40187b8afd89acffd97f3efc",
+        "8ffdacfe58b0fa2dc71d98ed5f68d76f150faa2ff73ec351488cddb24acecb4c",
+        "ccc23bb303f9f106e38258a21f01c1ca5401f665d6f6435b1cbbb9488ec8728f",
+        "291a2c554e24f98920a0d50e92f5f0bccf3719826b7db1ed852c159c48ec2123",
+        "44784c62e79f41099b17e3b394d2a36a220f59601ca6f60cc9151e5417b26471",
+        "bcc88798fa1c20911eb0e1a673fad2eb5e3e0e61e42372e7b24112c51ea3a76e",
+        "44007b1b269de873beb210d5acffd9b1dc7f984eb9c14ea389f0984b9e4dd852",
+        "8f90a9efdf5694bd1b33e03ab28cb5c27bc34178b671007b4250627c3b2db24b",
+        "3316bac969c982901bb48da0fe24c66b89c4f9ee48678872ddefe4bde360a548",
+        "f346ba8141c1b4a27654fb01dcc7b81596ee06ea36c93801b4efe18477ca4843",
+        "3a630a5ea6156bfd5392430644baedcba93f740885cffdb881baddc1483fce31",
+        "b6c0500893043cf32f32176648c24cf6893547503d93548d6a377c47128376f4",
+        "4447b65f393017be7c347796131ae7ff86b4f2502b12ce00d89c2964e8e8707a",
+        "7c91dfbb335414864bfd48103c47cea3dbd29c845ff35badb223e5b60e94e42c",
+        "387f055762161cdc5a0919fb0143cee8d75072beeef75f83c09498a67f39132f",
+        "93405b4ffe71e9350620d8af91fa7228ea297f4942bce08ee4c05496034b46c8",
+        "537136a86258a7e7fcea96cb739df076a1b6a5086d9883526b08fb5f8ef06b84",
+        "3b8bee4c2c55667a36dbed823c5feebc4e202d84466b69f3dd3f90f22ea6998a",
+        "5a768d4e5a378bf81ca25c7d343762b12e43e53ddb002d67b2e341e3545d0970",
+        "b0f66d53d11f6a98ddd799f568e4fd56087a813da5424c1a48c893e45e57f4d2",
+        "35c5d3d4c33aec0eaaa8e6e03cb4f2dedf24d2434200049dfd7c12e4af221495",
+        "c171570667555657ff307ab40181327c9a22ef3f7a087e540f56e1281b6b5815",
+        "57ca3b1c3adbf66c1ec486120b4e1c82f09684862c2972a50e3b272278ef7049",
+        "7199b67e6025966ec2e876bd59af8e266ffc08808fbb95944db4aab95064ef7b",
+        "32ad9e5fc90097bf590cd2e7b1ee626fe01913997822ea54589b2cf1069f1416",
+        "1f21a92eae6272c4bad51b495472ef1ea1761f49cdffafa58fcde0ac20cc906c",
+        "4b5b63440d3fc0729520ed0a236f059441bd5fb7a48063ec8bea86967ea11569",
+        "6fd0d3f4478be70b7d9665407b718701de3e30354eba4f56f9a110e03d155491"
+      ],
+      "outputContextHash": "16cb78463f7710bd3a324d22f1045c26efb2a4907efb775abbd7a110b3645e8f",
+      "reviewedAt": "2026-11-30T15:00:41.833Z",
       "reviewer": "Configured independent chapter reviewer"
     }
   },
