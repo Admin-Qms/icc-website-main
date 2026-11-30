@@ -41,6 +41,10 @@
     {
       "term": "Decision owner",
       "definition": "The role responsible for framing a decision item, coordinating the evidence available, and recording the outcome and accountable authority within the management review process."
+    },
+    {
+      "term": "Records custodian",
+      "definition": "The role responsible for controlling access to and providing archived records when authorized, identified as the contact when an action owner cannot obtain a needed record independently."
     }
   ],
   "roles": [
@@ -71,7 +75,9 @@
     "Site representative",
     "Specialist",
     "Authorized leader",
-    "Authorized participant"
+    "Authorized participant",
+    "Assigned action owner",
+    "Records custodian"
   ],
   "recordNames": [
     "Scope statement",
@@ -89,7 +95,10 @@
     "Decision record",
     "Meeting summary",
     "Source record",
-    "Authorized source record"
+    "Authorized source record",
+    "Action record",
+    "Escalation summary",
+    "Action log"
   ],
   "example": {
     "label": "Illustrative example",
@@ -155,6 +164,23 @@
         "Determine how restricted evidence is summarized for recipients who need the decision without access to the underlying detail",
         "Determine whether a deferred item requires escalation when the expected response does not arrive",
         "Confirm receipt and access for each intended recipient and correct the communication if an outdated copy or inaccessible link is identified"
+      ]
+    },
+    {
+      "slug": "action-accountability",
+      "title": "Assign and track follow-up actions",
+      "summary": "The page covers all four assigned subsections within scope and addresses the assigned workflow decisions, roles, records, exceptions and evaluation criteria in each. Sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative examples are labelled as hypothetical and no customer outcomes are claimed. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. Links match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No significant repetition or readability problems were found. All six quality dimensions pass.",
+      "bodyHash": "67b493cf98a9c465260e467e6ed9cef46762c7c98476a8825b4ec7dd8f1ae7ae",
+      "decisions": [
+        "Determine what is authorized versus what remains a recommendation and link the action to the decision record",
+        "Determine whether the action reflects only what leadership authorized and avoid writing it as though additional scope was approved",
+        "Determine the expected output, source records, agreed date and recipient before accepting an action record",
+        "Determine whether a dependency is visible beside the action and whether the person who can resolve it is identified",
+        "Determine whether a changed due date was authorized and preserve the prior commitment and reason for the change",
+        "Determine whether a source record substitution requires clarification before presenting it as the one leadership requested",
+        "Determine whether an escalation has been received and acknowledged before treating the matter as advanced",
+        "Determine whether a proposed date change is an approved change or merely a proposal before updating the record",
+        "Determine whether a changed outcome supersedes earlier instructions and link the action to the new decision"
       ]
     }
   ],

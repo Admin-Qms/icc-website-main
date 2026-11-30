@@ -58,15 +58,15 @@
       "checkpointedAt": "2026-11-30T15:22:39.385Z"
     },
     "action-accountability": {
-      "hash": "74e563ef8354c7430adbd1072a9d4f9f0d842aae9b78691790d869dd89a9c083",
-      "wordCount": 2040,
+      "hash": "0c851a7de4b4fa4c9680f3ee5e207c661b76f34d3123d2a1f86acf5879b7ff78",
+      "wordCount": 2042,
       "readTime": 11,
       "status": "written",
-      "checkpointedAt": "2026-11-30T15:34:58.037Z"
+      "checkpointedAt": "2026-11-30T17:27:56.735Z"
     }
   },
   "createdAt": "2026-11-30T08:02:40.875Z",
-  "updatedAt": "2026-11-30T15:34:58.037Z",
+  "updatedAt": "2026-11-30T17:28:10.064Z",
   "manifest": {
     "schemaVersion": 1,
     "topicId": "management-review-decisions",
@@ -1456,7 +1456,7 @@
     "reviewedChapters": [],
     "researchHash": "e95a5fc85532137517e42c8912a6ed9bd8c3d13108bc399cf1773119c2503d26"
   },
-  "contextHash": "38f83cabf7c317ec8d3a2ed4badacc751a9645e184ab55a96684bbb1b50bd1bb",
+  "contextHash": "8f1c61e41e58555922391f8b2f91f6f2bd0e82cf126a6742793629fc62104e4d",
   "chapterReviews": {
     "review-scope": {
       "claims": "passed",
@@ -2084,6 +2084,188 @@
       ],
       "outputContextHash": "38f83cabf7c317ec8d3a2ed4badacc751a9645e184ab55a96684bbb1b50bd1bb",
       "reviewedAt": "2026-11-30T15:22:55.162Z",
+      "reviewer": "Configured independent chapter reviewer"
+    },
+    "action-accountability": {
+      "claims": "passed",
+      "scope": "passed",
+      "readability": "passed",
+      "links": "passed",
+      "repetition": "passed",
+      "faq": "passed",
+      "findings": [],
+      "summary": "The page covers all four assigned subsections within scope and addresses the assigned workflow decisions, roles, records, exceptions and evaluation criteria in each. Sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative examples are labelled as hypothetical and no customer outcomes are claimed. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. Links match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No significant repetition or readability problems were found. All six quality dimensions pass.",
+      "glossary": [
+        {
+          "term": "Records custodian",
+          "definition": "The role responsible for controlling access to and providing archived records when authorized, identified as the contact when an action owner cannot obtain a needed record independently."
+        }
+      ],
+      "roles": [
+        "Review owner",
+        "Assigned action owner",
+        "Quality lead",
+        "Records custodian",
+        "Authorized user",
+        "Authorized participant",
+        "Decision maker",
+        "Authorized leader"
+      ],
+      "recordNames": [
+        "Decision record",
+        "Action record",
+        "Escalation summary",
+        "Source record",
+        "Authorized source record",
+        "Action plan",
+        "Action log"
+      ],
+      "decisions": [
+        "Determine what is authorized versus what remains a recommendation and link the action to the decision record",
+        "Determine whether the action reflects only what leadership authorized and avoid writing it as though additional scope was approved",
+        "Determine the expected output, source records, agreed date and recipient before accepting an action record",
+        "Determine whether a dependency is visible beside the action and whether the person who can resolve it is identified",
+        "Determine whether a changed due date was authorized and preserve the prior commitment and reason for the change",
+        "Determine whether a source record substitution requires clarification before presenting it as the one leadership requested",
+        "Determine whether an escalation has been received and acknowledged before treating the matter as advanced",
+        "Determine whether a proposed date change is an approved change or merely a proposal before updating the record",
+        "Determine whether a changed outcome supersedes earlier instructions and link the action to the new decision"
+      ],
+      "pass": true,
+      "deterministic": {
+        "pass": true,
+        "checks": [
+          {
+            "id": "unresolved-marker",
+            "pass": true,
+            "message": "Resolve image and processing markers before review"
+          },
+          {
+            "id": "inline-image-provenance",
+            "pass": true,
+            "message": "Guide inline assets are not supported; use the managed hero image brief"
+          },
+          {
+            "id": "voice",
+            "pass": true,
+            "message": "All blocks use third-person voice"
+          },
+          {
+            "id": "fabricated-quotes",
+            "pass": true,
+            "message": "No fabricated quotes detected"
+          },
+          {
+            "id": "spelling",
+            "pass": true,
+            "message": "Use US spelling"
+          },
+          {
+            "id": "banned-filler",
+            "pass": true,
+            "message": "Remove banned filler"
+          },
+          {
+            "id": "single-h1",
+            "pass": true,
+            "message": "The page shell supplies H1"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Translate decisions into accountable actions",
+            "section": "Translate decisions into accountable actions"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Translate decisions into accountable actions; semantic review verifies support",
+            "section": "Translate decisions into accountable actions"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Agree owners and workable due dates",
+            "section": "Agree owners and workable due dates"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Agree owners and workable due dates; semantic review verifies support",
+            "section": "Agree owners and workable due dates"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Track dependencies and exceptions",
+            "section": "Track dependencies and exceptions"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Track dependencies and exceptions; semantic review verifies support",
+            "section": "Track dependencies and exceptions"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Escalate overdue or blocked actions",
+            "section": "Escalate overdue or blocked actions"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Escalate overdue or blocked actions; semantic review verifies support",
+            "section": "Escalate overdue or blocked actions"
+          },
+          {
+            "id": "useful-links",
+            "pass": true,
+            "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+          }
+        ],
+        "failures": []
+      },
+      "glossaryVariantsIgnored": [],
+      "inputHash": "7494cae94ceced589f0e737bc643ac739716b9b5ac2b2ca253fef4b1799f5101",
+      "contentHash": "59f3e113a09ac5982ad6c4fe43ed3fe5eca3712d406f2785af0734023682603e",
+      "paragraphHashes": [
+        "769d21f47c7caad0bc909cbbc412078464bf9512da8a3751802d9aa1b6c997c8",
+        "7021ccae1b6cf1202452d2699ff13106c7912389761a418725eff18b66ac4ad8",
+        "15ed8a2eafce99cd18b381eeb74af259a349cc13ca354407be178ceac46ba4dc",
+        "8f31cff71bfeccb6d60abd1475c2b0901138b039064d9bd7f0adb1e7379edbe5",
+        "afec66bd37cc6789b2d298a4b669ff0e6e7f6c0d4be2d219b082e6b00dfd46b1",
+        "39607aaa7692110619ce06c8154c02830c61e696c983438c57ccafccb62c07ac",
+        "f9ce98270fe6fd259a769e0cb4be4d60ba78d839c750e09dccb753dc8082ec96",
+        "8e20ad27d973c993c8328c5a6920b436c288e7112a230519cdd82f627e48d3b7",
+        "34cfbd810327a1d2685ee1a33bc6ba58c2f78dd260e39f705db254fc0a576801",
+        "3d604122d0855597375323221d00d11514aaa889e22496bc45da383c5ff2ccb9",
+        "1164e378010ebfeee02a65c4b737d2f4c0f4b9276c1247e0139231c66528f662",
+        "03c481e536434574ce2f5a5b3e16eb6046e3b9f2efddc0d17098d3a34e5aca8c",
+        "de5afc1e43d8531247d86bf092d4b91cde4e2aabde7ea2005771382b09fb4479",
+        "aa92140ed4b6d28cb29d3beea708c4a6eadc0bf796e1ed2d4aa18a0b67a669ae",
+        "a13149df8237373e5335229c5e87f043ddd84df51720b5c2aa89e9d7a65d3da0",
+        "d364b440bc12b7f4dfa4ec2d882abc1d1412f7389d90ecde227ebd8129c09e77",
+        "4ba9b15eff0cab8eb209e9d1e3d834036db3747a6220c5d7c366434eed68bfe8",
+        "6d7fafcd1d2bffb3369c6cd5d018589a5d7f2b6364c1fda599f42231c2057a3b",
+        "a324edec7b3b2843cd0e8508281fb9040b3c9267fb5998ca01c69f90d5cfc046",
+        "9c54df8fca98085aab5707f19d89876a75406412ffc9d83b8cc43b54fec12451",
+        "c29c322fcc5b717de30ef34490a8930e8d264fa0562c4adc49d2e6be8a78c18c",
+        "140f794233e7d057e2fd726ebbb1f0140447839106dd58822ca33c904c89a920",
+        "99e40a0a81ec5f85696ae1ebdca324787b703db24fb91aa8c670d96f15daaf81",
+        "fb73028bc4679b332d0ef5ec253cd744019aec3a3c4ed8eb039becdc9108de94",
+        "bc3b214b5b97125f699ac6184ff105efc1ccdd98753f15d1685894bbdd4ee0b9",
+        "f5f861f8a99f266234be2cac94c87fd78989bdc51da125987c5c5edaedcc1e2f",
+        "038505597ac57cd3e7e52fb7a09bb0cdfea0993bac4c2a10e609589d1eec014f",
+        "0c85cd1297dd654b85c78f23db99c4269e84bf80c3f6cbc2d6ef686d9b2fbc58",
+        "a52308654853f938ae9f1a08889475aeeaf77b1ecb9ccae668d854e0ae2d8827",
+        "58f8d0f87f685d5d6ad76819fbb4ba259c070a4bdff5bccf7e94b3475e5f8e2a",
+        "ac1d64814b2433ba96e64c653bdaeae6ea91466d3f35a28f7074a0e04c80120e",
+        "06aa78378072964f2b43641c82a2c75416e12da7ca5a6aa0f2055b53e6934a7c",
+        "0c2a69308cec93e57fbb3857835e310a6f9f56a1381a5574702670b9886f9493"
+      ],
+      "outputContextHash": "8f1c61e41e58555922391f8b2f91f6f2bd0e82cf126a6742793629fc62104e4d",
+      "reviewedAt": "2026-11-30T17:28:10.061Z",
       "reviewer": "Configured independent chapter reviewer"
     }
   },
