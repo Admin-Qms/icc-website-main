@@ -1,0 +1,23 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed introduction request",
+  "edit1": "Edit this exact photograph. Add muted safety-orange high-visibility vests to all visible workers who lack them. Make the papers on the clipboard completely blank, with no text or pictures. Preserve all people, gloves, safety glasses, machinery, setting, pose, lighting, palette and full wide frame. No logos or text.",
+  "edit2": "Edit this exact photograph. Add a muted safety-orange high-visibility vest to the partially visible background worker immediately behind and to the left of the central woman's head, inside the machinery area. Preserve all other workers, their gloves and vests, the blank clipboard, machinery, light and entire frame. No text or logos.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-55d07876-43fe-49c7-9fb9-3ce405d732ac.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/intro-attempt-0.png",
+      "sha256": "ea3c1fccc4a5ef5d3ec63d5e2ea43e1f376c0e51bdc672047af879a1b3171f4c"
+    },
+    {
+      "source": "/workspace/generated_images/exec-f4850069-51bf-4bea-bddd-e824f4e492f7.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/intro-attempt-1.png",
+      "sha256": "fd4471ff254cd2df4c750f5aa11e8e9d34ffeaa3273dc6569911102cc76cb66f"
+    },
+    {
+      "source": "/workspace/generated_images/exec-5e9e0e82-8717-44d3-8fab-8884ef323fea.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/intro-attempt-2.png",
+      "sha256": "e983873e33d4dfabc4f7f3a92bc1f60d517683ab2f027d2d0ad4c9aa36302957"
+    }
+  ]
+}

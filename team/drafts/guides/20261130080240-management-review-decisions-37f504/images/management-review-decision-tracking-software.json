@@ -1,0 +1,20 @@
+{
+  "id": "management-review-decision-tracking-software",
+  "width": 1200,
+  "height": 675,
+  "sha256": "ac8895e80816e29fd0204b8af13d04d4d191f9afcbd046870a684c367eb83f23",
+  "source": "codex",
+  "sourceId": "e983873e33d4dfabc4f7f3a92bc1f60d517683ab2f027d2d0ad4c9aa36302957",
+  "inputHash": "e983873e33d4dfabc4f7f3a92bc1f60d517683ab2f027d2d0ad4c9aa36302957",
+  "alt": "A manufacturing quality lead reviewing production evidence beside an operating assembly cell; authentic industrial setting, no readable text or logos",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "948a0f19af0bd075582e6f0edf1c493d8041ef57132fe71a5b9c99a00d912294",
+  "request": {
+    "id": "management-review-decision-tracking-software",
+    "scene": "A manufacturing quality lead reviewing production evidence beside an operating assembly cell; authentic industrial setting, no readable text or logos",
+    "kind": "hero",
+    "alt": "A manufacturing quality lead reviewing production evidence beside an operating assembly cell; authentic industrial setting, no readable text or logos",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: A manufacturing quality lead reviewing production evidence beside an operating assembly cell; authentic industrial setting, no readable text or logos.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T18:07:45.295Z"
+}
