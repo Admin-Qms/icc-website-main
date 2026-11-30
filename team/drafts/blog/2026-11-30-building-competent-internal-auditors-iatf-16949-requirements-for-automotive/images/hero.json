@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "c6be7675441228f8487bd480b46b4b5ca591b57c48d29c7341906e7304eab96c",
+  "source": "codex",
+  "sourceId": "104c4b00a364d2494ef09931fbdd930bb9f6b895a68ce60f002e7df29f251871",
+  "inputHash": "104c4b00a364d2494ef09931fbdd930bb9f6b895a68ce60f002e7df29f251871",
+  "alt": "Building Competent Internal Auditors: IATF 16949 Requirements for Automotive Suppliers",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "3527930906c2733627d9af0ad7b1880dfce0ecaa1d87f9ecfceacb4186e3998f",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iatf 16949 internal auditor competency requirements",
+    "kind": "hero",
+    "alt": "Building Competent Internal Auditors: IATF 16949 Requirements for Automotive Suppliers",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iatf 16949 internal auditor competency requirements.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T14:56:24.674Z"
+}
