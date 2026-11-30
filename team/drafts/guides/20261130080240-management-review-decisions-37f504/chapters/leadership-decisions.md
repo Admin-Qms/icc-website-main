@@ -28,6 +28,12 @@ The [ISO 9001 Auditing Practices Group guidance](https://committee.iso.org/files
 
 Before leadership compares alternatives, the review owner can explain what each option would decide and what it would leave unresolved. Identify the role proposing it, the affected processes, the supporting record and any material uncertainty. If an option depends on a later resource decision, say so. A concise record can distinguish a recommendation from an authorization and show where further evidence is needed, even when leadership ultimately decides not to change the current approach.
 
+A bounded decision makes its scope visible before anyone compares alternatives. Identify the operating area, the affected people and the decision authority. Where an issue crosses a second site, name the decision that belongs to that site rather than implying that one leader can commit both. State the evidence period and explain whether later information is expected. This allows participants to see the limits of the choice instead of treating a preliminary summary as a complete picture.
+
+Suppose an inspection discrepancy has not yet been reconciled. Leadership might request an investigation, fund a limited pilot or defer a wider change. For each option, describe the immediate decision, the evidence needed next and the consequence of waiting. An investigation can compare record versions before a pilot is authorized. A pilot can test a bounded handoff, subject to appropriate authority and resources. Deferral should identify the reason, the accountable contact and the point at which the matter returns. None of these options is automatically appropriate for every situation.
+
+If evidence is incomplete, distinguish a known observation from an assumption used to evaluate an option. Ask each contributor to identify the record supporting their account and whether its coverage differs from another report. The decision maker can then specify which uncertainty prevents a choice and which limited action may proceed. Record that distinction so the next review does not mistake a request for more information for approval of a proposed change.
+
 ## Capture rationale and resource decisions
 
 A decision record should show the choice made, who had authority to make it, and the evidence available at that point. Name the version or date of each important report so a later reader can distinguish the evidence considered from information that arrived afterward. If leaders selected an option because another depended on unavailable information, state that reasoning and identify the outstanding question.
@@ -39,6 +45,12 @@ When a decision depends on resources, record the condition rather than implying 
 Record what would bring the decision back for consideration: a material change in evidence, an unmet resource condition or an outcome outside the assumptions used by leadership. Name the role responsible for raising that question and link the decision to the relevant supporting material. A decision can remain valid while follow-up is pending; the record should distinguish that state from a decision that has been replaced or withdrawn.
 
 An authorized participant should be able to trace the summary to the source record and understand any restriction on access. If evidence contains sensitive information, provide a suitable summary to people who need the decision while keeping the underlying material available through the organization's established permissions. Ask a supplier to show how this distinction would work with representative records, rather than assuming a particular product feature.
+
+A resource tradeoff should identify both the proposed commitment and the authority needed to make it. One option might need time from a site representative; another might depend on a specialist whose availability has not been confirmed. Ask the responsible owners to describe those constraints and label any estimate as an estimate. A meeting summary should not turn a request for staffing into an approved allocation simply because the request was discussed.
+
+Record the option chosen, the person authorized to choose it and the evidence version available at the time. If leadership chooses investigation before considering a pilot, explain that sequence and identify the information expected from the investigation. If the pilot is conditionally approved, state the condition and who confirms it. The record should show what can begin immediately and what must wait, so the affected team does not infer an unrestricted approval.
+
+The rationale should also explain why an alternative was deferred. Deferral may reflect a missing comparison, an unavailable decision maker or a resource condition that requires separate authorization. Link the deferred option to its next decision point and identify who will bring it back. If new evidence changes the choice, retain the original rationale and connect it to the later authorized decision rather than rewriting the history. This gives participants a practical way to understand both the earlier judgment and the current direction.
 
 ## Distinguish decisions from recommendations
 
