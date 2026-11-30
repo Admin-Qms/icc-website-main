@@ -57,6 +57,10 @@
     {
       "term": "Evaluation lead",
       "definition": "The role responsible for designing and conducting the software evaluation, framing workflow questions, coordinating demonstrations, recording observations and assigning follow-up for unresolved questions."
+    },
+    {
+      "term": "Rollout lead",
+      "definition": "The role responsible for coordinating and observing the staged rollout of the review workflow, recording pilot findings, managing feedback and assessing adoption."
     }
   ],
   "roles": [
@@ -98,7 +102,9 @@
     "Information owner",
     "Administrator",
     "Supplier representative",
-    "Migration lead"
+    "Migration lead",
+    "Rollout lead",
+    "Records owner"
   ],
   "recordNames": [
     "Scope statement",
@@ -133,7 +139,15 @@
     "Mapping review",
     "Discrepancy log",
     "Final source snapshot",
-    "Fallback plan"
+    "Fallback plan",
+    "Sample record",
+    "Access problem record",
+    "Decision summary",
+    "Pilot scope record",
+    "Handoff record",
+    "Observation log",
+    "Adoption assessment record",
+    "Expansion decision record"
   ],
   "example": {
     "label": "Illustrative example",
@@ -276,6 +290,25 @@
         "Define the conditions for proceeding and the authority to make the cutover decision",
         "Determine whether an unresolved item is harmless or should be deferred or escalated to the appropriate authority",
         "Determine how updates made during fallback will be recorded and reconciled before normal operation resumes"
+      ]
+    },
+    {
+      "slug": "rollout-training",
+      "title": "Roll out the review workflow",
+      "summary": "All six quality dimensions pass. The page covers roll out the review workflow within its assigned boundaries, addressing all four subsections: assign role-based practice and access, pilot a review cycle with representatives, manage feedback and staged rollout, and assess adoption and remaining gaps. Each subsection addresses the assigned workflow role (rollout lead), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is correctly labelled as hypothetical and claims no customer results; the two-site comparison scenario is carried consistently across all subsections. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. All cited URLs match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+      "bodyHash": "8521d4b084c73887d141e240b42298e963989335896bacd59f46f2a69ca9b652",
+      "decisions": [
+        "Determine the appropriate next step for assign role-based practice and access",
+        "Agree access with the information owner before practice begins",
+        "Determine whether further investigation is needed before a pilot is considered",
+        "Determine the scope, participants and simulated decisions for the pilot",
+        "Observe handoffs and determine the point of difficulty when a participant needs help",
+        "Determine whether an updated evidence version changes an earlier summary and how recipients recognize the outdated version",
+        "Determine whether to hold expansion when the representative group cannot perform a critical handoff",
+        "Identify what must change, who has authority to approve it and how the corrected process will be tested",
+        "Determine who receives feedback reports and how urgent concerns are escalated",
+        "Determine the appropriate next step for assess adoption and remaining gaps",
+        "Close the rollout assessment with a disposition: expand within an authorized boundary, hold a specified handoff or seek a further decision because evidence is inconclusive"
       ]
     }
   ],

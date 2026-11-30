@@ -55,7 +55,7 @@ At the end of the exercise, the review owner can ask participants to trace one i
 
 ## Manage feedback and staged rollout
 
-Feedback from a pilot is useful when the team can connect an observation to a decision. Record what a participant tried to do, the role used, the context and the point at which help or clarification was needed. Distinguish an access problem from an unclear instruction and from a decision that the organization has not yet made. Each kind of issue may need a different owner; treating them all as “training” can leave an unresolved authority or records problem in place.
+Feedback from a pilot is useful when the team can connect an observation to a decision. Record what a participant tried to do, the role used, the context and the point at which help or clarification was needed. Distinguish an access problem from an unclear instruction and from a decision that the organization has not yet made. Each kind of issue may need a different owner; treating them all as "training" can leave an unresolved authority or records problem in place.
 
 The [NIST management review outline](https://www.nist.gov/system/files/documents/2021/12/07/owm-mgmt-rev-outline-20211015.pdf) includes customer and personnel feedback, action status and effectiveness topics in a laboratory recognition example. Its scope is a laboratory program, not a universal rollout rule for manufacturers. It illustrates a useful separation between feedback received, action taken and later evaluation of that action.
 

@@ -1,0 +1,186 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "All six quality dimensions pass. The page covers roll out the review workflow within its assigned boundaries, addressing all four subsections: assign role-based practice and access, pilot a review cycle with representatives, manage feedback and staged rollout, and assess adoption and remaining gaps. Each subsection addresses the assigned workflow role (rollout lead), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is correctly labelled as hypothetical and claims no customer results; the two-site comparison scenario is carried consistently across all subsections. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. All cited URLs match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+  "glossary": [
+    {
+      "term": "Rollout lead",
+      "definition": "The role responsible for coordinating and observing the staged rollout of the review workflow, recording pilot findings, managing feedback and assessing adoption."
+    }
+  ],
+  "roles": [
+    "Rollout lead",
+    "Contributor",
+    "Review owner",
+    "Leader",
+    "Action owner",
+    "Authorized leader",
+    "Information owner",
+    "Records owner"
+  ],
+  "recordNames": [
+    "Sample record",
+    "Access problem record",
+    "Decision summary",
+    "Pilot scope record",
+    "Handoff record",
+    "Observation log",
+    "Adoption assessment record",
+    "Expansion decision record"
+  ],
+  "decisions": [
+    "Determine the appropriate next step for assign role-based practice and access",
+    "Agree access with the information owner before practice begins",
+    "Determine whether further investigation is needed before a pilot is considered",
+    "Determine the scope, participants and simulated decisions for the pilot",
+    "Observe handoffs and determine the point of difficulty when a participant needs help",
+    "Determine whether an updated evidence version changes an earlier summary and how recipients recognize the outdated version",
+    "Determine whether to hold expansion when the representative group cannot perform a critical handoff",
+    "Identify what must change, who has authority to approve it and how the corrected process will be tested",
+    "Determine who receives feedback reports and how urgent concerns are escalated",
+    "Determine the appropriate next step for assess adoption and remaining gaps",
+    "Close the rollout assessment with a disposition: expand within an authorized boundary, hold a specified handoff or seek a further decision because evidence is inconclusive"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Assign role-based practice and access",
+        "section": "Assign role-based practice and access"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Assign role-based practice and access; semantic review verifies support",
+        "section": "Assign role-based practice and access"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Pilot a review cycle with representatives",
+        "section": "Pilot a review cycle with representatives"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Pilot a review cycle with representatives; semantic review verifies support",
+        "section": "Pilot a review cycle with representatives"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Manage feedback and staged rollout",
+        "section": "Manage feedback and staged rollout"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Manage feedback and staged rollout; semantic review verifies support",
+        "section": "Manage feedback and staged rollout"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Assess adoption and remaining gaps",
+        "section": "Assess adoption and remaining gaps"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Assess adoption and remaining gaps; semantic review verifies support",
+        "section": "Assess adoption and remaining gaps"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "475d15febacfd65b7f35aa24879424c9f98aa884e36d965658fd66a16c145f76",
+  "contentHash": "c5f361e9925c7af6111dfae1882103463455f1eb9b1bdbefde99c76ada5382d6",
+  "paragraphHashes": [
+    "27ee4130be9ad5cd05c92f08cc2bfe1a49a7fafdb5627addd048c29285778095",
+    "3b74deebdc799b736931d75bd3a5068be639055eeee67382c48666a10029e70f",
+    "24b8ef7334850632875845a9d7f428ac911e62df83a643005af173c4f77aa506",
+    "67078f76077fd7ecf03a296421b44a24f4765233edd4f2f31dddb2c833b3f9e2",
+    "0046f13a030b731588187f01869080a6f0bd63eab3a3cc0e8e3caf97045b033d",
+    "117c4b7c13b6da087990a0ecae9f2964fac5791b4404c9696d4e52e60163dd3a",
+    "6381057ea76bf51ee85e8a15d0e08c5307eda0f5e0cdc828a2372e5684a44de9",
+    "ed7eee8572406b0c983d57b2410719252cabd7084a415dec0efbab0733863f2a",
+    "6f7524c4adf8251359edffd1bbd0e4bf9a1699cc675953926f532af7f50c26a0",
+    "189b39b6fda304ac14beb39058df3b5578fbae24110c7283382f429006aa869f",
+    "1b4bf2a30a561101f58b196e62ad8afdaca92e75d9215ed6f7b50e88f1f3b56b",
+    "96c5be98d29e282b4fde70d001ffd8382a0e7abf790babd73dadb62bcaa9e1bb",
+    "a4dea979fd0912e00e44b1e1f22ac88d052fc4108c9236d96b962be117496aa7",
+    "1777b4e31e9e34772019307a6cecfd3612b646b1fe9c847eb599424b6b0f99dc",
+    "2ee483b19971ed32fe5a7f866085ed95d3e3061344673d83da3be49ffd1c43af",
+    "1f31be26484455d08a0497479e1dc5229828f39e8e3b622ab67bd54454d26cbd",
+    "7135753587db274ce57c405959b9ad6b6f1cd119218d7b9356c1c25d3c302800",
+    "d1ceca68e7e5765d828a63f2178a72bf2443b61178cbf71389e9e8219973513c",
+    "0fcfec1a5dd6280e7dfad52b544992d1038f0ae7d787dfbcf658ebdf3978d107",
+    "9672964474ed23ef2356d3972d2f48022368daf472cb63dd360649c7e9b8b916",
+    "a2c38dde83bb37a368e2a97f6d87638720e19ab13b870bfee8d92764781d8a79",
+    "8a78b5b7399ddad7d87eaba180c2ac3b000850c0abbad5ba1ea70dd733e39585",
+    "2b4a7a2ca823406b445c7db3302b22ec6c6a0d3a963a0458dcb777bf4f388083",
+    "b221354901dcd5333fd6aeaccf12a2244df471b6aeb76a6933c567edeb979d4d",
+    "3f3122c04e491f73bde0798703df6365bb007b074ab7887853bf0357fb7625a0",
+    "7b3adc930a33181cdddc41e839f5a112fefff96f8bf759e72f14d5cc149ed772",
+    "92e591bdb8a25feb61e078a4a0652abc220679bcf4d00d25efcade64bc77523e",
+    "9ac8418d15e7ab7106b931024bbe7dd3ff3d985871078213e41ea2d86738ee63",
+    "e2cac245908f673ad8af1c3c638abdd186e9eb2b3f92e62ee262c11abb6c4480",
+    "2cd242714711f2b0fe63ffc762bcc1708fb8743d8e47c5b63efcc4ccdf92576b",
+    "2904b09de0b5e59bebfdfccfb6f08ad82a999b2dcf1426912662fae7d1bc9982",
+    "a6d6416efd2b0efe5ef30d77d812cab53bb7ea434cb196ac1edc571bfdd649e2",
+    "406f69b8cd30eb75e0514d09f9890744608a55634aebb8e8b4d8722fc05af8be",
+    "4f3ac494cac4f1c9baa5ed74076b12278c9b51effbf32aadf3de62e8fef37a86"
+  ],
+  "outputContextHash": "5bf25303ef5c17539a16e13aa7e4e9699eae6204640ff60eedf87160847244a1",
+  "reviewedAt": "2026-11-30T17:50:38.560Z",
+  "reviewer": "Configured independent chapter reviewer"
+}
