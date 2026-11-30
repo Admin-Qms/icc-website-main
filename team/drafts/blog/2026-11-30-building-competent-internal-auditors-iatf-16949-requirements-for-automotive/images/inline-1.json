@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "d3e82c057333b18fc8b0545aab23263f7e29abd730c02e761e9a08195b6e3d4e",
+  "source": "codex",
+  "sourceId": "6df59c3c8c2281b30d0f4e7fd7e3a88270902dcb6a3176b30bfee3f7d78fc0b6",
+  "inputHash": "6df59c3c8c2281b30d0f4e7fd7e3a88270902dcb6a3176b30bfee3f7d78fc0b6",
+  "alt": "An automotive quality specialist wearing safety glasses and a high-visibility vest examines a machined component beside an industrial production line",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "14ab5c97869fbf6450d65a05ddd0a38189f129ee49542c6f6c83a8747538a3f1",
+  "request": {
+    "id": "inline-1",
+    "scene": "An automotive quality specialist wearing safety glasses and a high-visibility vest examines a machined component beside an industrial production line",
+    "kind": "inline",
+    "alt": "An automotive quality specialist wearing safety glasses and a high-visibility vest examines a machined component beside an industrial production line",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: An automotive quality specialist wearing safety glasses and a high-visibility vest examines a machined component beside an industrial production line.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T14:58:20.418Z"
+}
