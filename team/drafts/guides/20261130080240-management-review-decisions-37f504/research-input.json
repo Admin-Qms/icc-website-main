@@ -1,0 +1,42 @@
+{
+  "jobId": "20261130080240-management-review-decisions-37f504",
+  "topicId": "management-review-decisions",
+  "sources": [
+    {
+      "id": "icc-certification-process",
+      "title": "ISO certification process",
+      "publisher": "ISO Certification Consultants Inc.",
+      "url": "https://isocertificationconsultants.ca/process/",
+      "sourceType": "primary",
+      "retrievedAt": "2026-11-30T08:04:12.457649+00:00",
+      "supportedClaims": [
+        "ICC describes internal audit and management review as part of its certification process; its published description does not establish the configuration or behavior of a particular customer implementation."
+      ]
+    },
+    {
+      "id": "iso-apg-management-review",
+      "title": "ISO 9001 Auditing Practices Group: Policy, Objectives and Management Review",
+      "publisher": "ISO 9001 Auditing Practices Group",
+      "url": "https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-PolicyObjectivesManagementReview.pdf",
+      "sourceType": "primary",
+      "retrievedAt": "2026-11-30T08:04:12.457663+00:00",
+      "supportedClaims": [
+        "This 2016 educational auditing guidance discusses management review inputs, decisions and documented information; it is not endorsed ISO or IAF criteria or proof of the current standard edition.",
+        "The guidance describes management review outputs such as decisions about improvements, resources and plans, and notes that review records may take multiple forms."
+      ]
+    },
+    {
+      "id": "nist-management-review-outline",
+      "title": "Management Review Outline",
+      "publisher": "NIST Weights and Measures",
+      "url": "https://www.nist.gov/system/files/documents/2021/12/07/owm-mgmt-rev-outline-20211015.pdf",
+      "sourceType": "primary",
+      "retrievedAt": "2026-11-30T08:04:12.457666+00:00",
+      "supportedClaims": [
+        "The October 2021 NIST laboratory recognition outline lists previous management review outcomes, action status and effectiveness among report topics.",
+        "Its laboratory-specific example action plan includes an action description, assigned person, due date, completion and effectiveness evaluation; its laboratory recognition cadence is not a universal Canadian workplace requirement."
+      ]
+    }
+  ],
+  "capabilityIds": []
+}
