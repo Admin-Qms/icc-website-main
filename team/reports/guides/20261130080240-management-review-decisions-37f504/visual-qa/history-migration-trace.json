@@ -1,0 +1,17 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed history-migration request",
+  "edit": "Edit this exact photograph. Add a muted safety-orange high-visibility vest to the background worker. Make all visible sheets in the binder and any machinery labels completely blank, without writing, logos or markings. Preserve all people, gloves, safety glasses, machinery, setting, poses, lighting, palette and full wide frame.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-0f8fba41-a133-4f85-bac6-ae8bab29e994.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/history-migration-attempt-0.png",
+      "sha256": "ec8f078167a9dfedfd31064f2b0b52c391ecd8259c12656e927f22d4027304c9"
+    },
+    {
+      "source": "/workspace/generated_images/exec-cc6e41f3-d41e-4853-b188-f02c36a6dcc6.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/history-migration-attempt-1.png",
+      "sha256": "82b4bcdc8db862ffeb48b4607750cdb1ec937eefb1cb1b52bc79fb207b189f00"
+    }
+  ]
+}
