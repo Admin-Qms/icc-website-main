@@ -32,17 +32,19 @@ test('only cloud chapter semantic reviews request the complete strict response s
 
 for (const stage of ['cleaner', 'grammar']) {
   test(`a rejected ${stage} edit retains its exact input and reply without changing the checkpoint`, async t => {
-    let input, candidate;
+    let input, candidate, chapterTitle;
     const { service, job, writePage } = setupReview(t, {
       editModel: async (system, message) => {
         const body = message.split('ARTICLE BODY:\n').at(-1);
         if (system.startsWith('Clean one') && stage === 'grammar') return body.replace('checks the input', 'checks each input');
         input = body;
         candidate = body.replace('documented_information.pdf', 'amended_information.pdf');
+        if (stage === 'grammar') candidate = `## ${chapterTitle}\n\n${candidate}`;
         return candidate;
       },
     });
     const slug = job.manifest.chapters[0].slug;
+    chapterTitle = job.assignments[slug].title;
     const filename = writePage(slug);
     const protectedFiles = [filename, ...['state.json', 'guide-context.json'].map(file => path.join(job.directory, file))];
     const before = protectedFiles.map(file => fs.readFileSync(file));
@@ -61,6 +63,32 @@ for (const stage of ['cleaner', 'grammar']) {
     assert.ok(!fs.existsSync(path.join(job.directory, 'chapter-reviews', `${slug}.json`)));
   });
 }
+
+test('the guide grammar review handles a repeated renderer title and still reviews the corrected body', async t => {
+  let chapterTitle, grammarRequest;
+  const { service, job, writePage } = setupReview(t, {
+    editModel: async (system, message) => {
+      const body = message.split('ARTICLE BODY:\n').at(-1);
+      if (system.startsWith('Clean one')) return body;
+      grammarRequest = message;
+      return `## ${chapterTitle}\n\n${body.replace('checks the input', 'checks each input')}`;
+    },
+    reviewer: async (_system, message) => {
+      const { page } = JSON.parse(message);
+      assert.ok(!page.body.includes(`## ${chapterTitle}\n`));
+      assert.match(page.body, /checks each input/);
+      return passedReview();
+    },
+  });
+  const slug = job.manifest.chapters[0].slug;
+  chapterTitle = job.assignments[slug].title;
+  const filename = writePage(slug);
+
+  assert.equal((await service.reviewChapter(job.id, slug)).pass, true);
+  assert.ok(!grammarRequest.includes(chapterTitle), 'the renderer title stays out of the body-only request');
+  const page = require('../../lib/guide-contract.cjs').parseGuidePage(fs.readFileSync(filename, 'utf8'));
+  assert.ok(!page.body.includes(`## ${chapterTitle}\n`));
+});
 test('an unreviewed predecessor blocks generation before any writer call', async t => {
   const { service, job } = setupReview(t, { model: async () => { throw new Error('Writer must not run'); } });
   await assert.rejects(() => service.writeGuidePage(job.id, job.manifest.chapters[1].slug), /review|predecessor/i);
