@@ -58,15 +58,15 @@
       "checkpointedAt": "2026-11-30T15:22:39.385Z"
     },
     "action-accountability": {
-      "hash": "d271fd3f0c3a751291f98ae4aa8f3bfbcb6362ec242ae8c6344efea5de158353",
-      "wordCount": 2034,
+      "hash": "7fe6d79ebed1b01d0b125c2bba49081097d1f296f01f28d42e6d894b99daff67",
+      "wordCount": 2035,
       "readTime": 11,
       "status": "written",
-      "checkpointedAt": "2026-11-30T15:28:17.194Z"
+      "checkpointedAt": "2026-11-30T15:31:23.186Z"
     }
   },
   "createdAt": "2026-11-30T08:02:40.875Z",
-  "updatedAt": "2026-11-30T15:28:17.196Z",
+  "updatedAt": "2026-11-30T15:31:23.187Z",
   "manifest": {
     "schemaVersion": 1,
     "topicId": "management-review-decisions",
