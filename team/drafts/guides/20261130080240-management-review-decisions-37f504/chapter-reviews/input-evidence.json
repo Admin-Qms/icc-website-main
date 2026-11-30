@@ -1,25 +1,112 @@
 {
-  "claims": "failed",
-  "scope": "failed",
-  "readability": "failed",
-  "links": "failed",
-  "repetition": "failed",
-  "faq": "failed",
-  "findings": [
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "The page covers all four assigned subsections within scope, correctly distinguishes educational and laboratory sources from universal requirements, labels the illustrative example as hypothetical, avoids asserting unverified product features, and includes no unassigned FAQ content. The previously flagged finding in 'Resolve gaps and conflicting evidence' has been resolved: the changed paragraph now cites the NIST source with a supported claim (prior action status and effectiveness) and frames the evidence gap guidance appropriately. All six dimensions pass.",
+  "glossary": [
     {
-      "section": "Resolve gaps and conflicting evidence",
-      "reason": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
-      "action": "Correct the indicated subsection while preserving verified facts"
+      "term": "Decision note",
+      "definition": "A short written record connecting a piece of evidence to the review question by stating the objective, summarizing the relevant observation, identifying material context and listing the decision or further inquiry requested."
+    },
+    {
+      "term": "Action summary",
+      "definition": "A concise record linking each prior action item to the decision that authorized it, its current status, the evidence available and a clear question for leadership, kept alongside the detailed record."
     }
   ],
-  "summary": "",
-  "glossary": [],
-  "roles": [],
-  "recordNames": [],
-  "decisions": [],
-  "pass": false,
+  "roles": [
+    "Quality lead",
+    "Production lead",
+    "Process owner",
+    "Training contact",
+    "Review team",
+    "Leadership",
+    "Contributor",
+    "Authorized user",
+    "Supplier",
+    "Decision maker",
+    "Action owner"
+  ],
+  "recordNames": [
+    "Evidence inventory",
+    "Completion record",
+    "Operational sample",
+    "Action summary",
+    "Decision note",
+    "Review package",
+    "Final inventory"
+  ],
+  "decisions": [
+    "Determine which evidence answers each review question and who can explain it",
+    "Determine which version of a record is offered for the review",
+    "Assign a contributor and backup contact for each evidence category",
+    "Determine whether software demonstration confirms a proposed workflow feature",
+    "Assess whether a prior action was performed and whether its intended effect occurred",
+    "Determine the appropriate next step when a prior action's circumstances have changed",
+    "Mark effectiveness as pending and identify who will decide when sufficient evidence exists",
+    "Determine whether to continue, revise or escalate an action whose effectiveness is uncertain",
+    "Determine whether an objective changed during the period and show the change rather than comparing unlike targets",
+    "Flag unresolved differences between reports for leadership rather than presenting a single number as settled",
+    "Classify a review item as ready, ready with a stated limitation, or awaiting information",
+    "Determine whether to escalate when a missing input has consequences beyond the quality lead's authority",
+    "Determine whether to defer a decision, proceed within a stated limitation or request a different source when a gap exists"
+  ],
+  "previousFindingDecisions": [
+    {
+      "index": 0,
+      "verdict": "clear",
+      "reason": "The changed paragraph (page:paragraph:25) now cites the NIST laboratory outline with a claim that is directly supported by source:2:claim:0, which confirms the outline lists prior action status and effectiveness among its laboratory review topics. The paragraph applies the citation to frame evidence-gap handling without overstating the source's scope, consistent with the plan's requirement to distinguish the NIST laboratory example from universal requirements. The prior finding that the subsection lacked assigned evidence support is resolved.",
+      "evidenceIds": [
+        "page:paragraph:25",
+        "source:2:claim:0"
+      ]
+    }
+  ],
+  "resolution": {
+    "protocol": "indexed-chapter-resolution-v1",
+    "previousFindings": [
+      {
+        "section": "Resolve gaps and conflicting evidence",
+        "reason": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
+        "action": "Correct the indicated subsection while preserving verified facts"
+      }
+    ],
+    "decisions": [
+      {
+        "index": 0,
+        "verdict": "clear",
+        "reason": "The changed paragraph (page:paragraph:25) now cites the NIST laboratory outline with a claim that is directly supported by source:2:claim:0, which confirms the outline lists prior action status and effectiveness among its laboratory review topics. The paragraph applies the citation to frame evidence-gap handling without overstating the source's scope, consistent with the plan's requirement to distinguish the NIST laboratory example from universal requirements. The prior finding that the subsection lacked assigned evidence support is resolved.",
+        "evidenceIds": [
+          "page:paragraph:25",
+          "source:2:claim:0"
+        ]
+      }
+    ],
+    "resolvedEvidence": [
+      {
+        "index": 0,
+        "evidence": [
+          {
+            "evidenceId": "page:paragraph:25",
+            "kind": "page",
+            "text": "The [NIST laboratory outline](https://www.nist.gov/system/files/documents/2021/12/07/owm-mgmt-rev-outline-20211015.pdf) asks laboratories to consider prior action status and effectiveness. If records conflict on either, identify the source and period of each account before asking the responsible person which evidence supports the decision. An evidence gap is a decision condition, not a reason to invent a missing fact. The quality lead should describe what is missing, why it matters, who can investigate it and when the decision maker needs an update. Some gaps can be resolved before the review; others may require leadership to decide whether to defer a decision, proceed within a stated limitation or request a different source of information.\n\n"
+          },
+          {
+            "evidenceId": "source:2:claim:0",
+            "kind": "source",
+            "sourceId": "nist-management-review-outline",
+            "text": "The October 2021 NIST laboratory recognition outline lists previous management review outcomes, action status and effectiveness among report topics."
+          }
+        ]
+      }
+    ]
+  },
+  "pass": true,
   "deterministic": {
-    "pass": false,
+    "pass": true,
     "checks": [
       {
         "id": "unresolved-marker",
@@ -100,7 +187,7 @@
       },
       {
         "id": "subsection-evidence",
-        "pass": false,
+        "pass": true,
         "message": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
         "section": "Resolve gaps and conflicting evidence"
       },
@@ -110,18 +197,11 @@
         "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
       }
     ],
-    "failures": [
-      {
-        "id": "subsection-evidence",
-        "pass": false,
-        "message": "Cite assigned evidence in Resolve gaps and conflicting evidence; semantic review verifies support",
-        "section": "Resolve gaps and conflicting evidence"
-      }
-    ]
+    "failures": []
   },
   "glossaryVariantsIgnored": [],
-  "inputHash": "d3d72cfd78bc402ddd5153b906ca6380fd9071431fd84de05a6d56ae2c91d3da",
-  "contentHash": "1e9a684760831faba51850b4769d14c1a02b6ab612d0a8faba03b297d794739f",
+  "inputHash": "d5f1637cb5c339d4786f08ba55d9f322ec21ddb15ae9956618bb00e0148857b8",
+  "contentHash": "0f5bb70c6362e0e80274be59ee1940b6f652aba9020d21acdd3ff7b41162c8be",
   "paragraphHashes": [
     "84a9b7ea703fef068ba8d5b6c382b687385037fb9623478b1431389ce7b8f54b",
     "8ca6a128e31ccca3c274a578bfb23ed119b2cc5bad4b2d331b025305e172d318",
@@ -148,7 +228,7 @@
     "3b8bee4c2c55667a36dbed823c5feebc4e202d84466b69f3dd3f90f22ea6998a",
     "5a768d4e5a378bf81ca25c7d343762b12e43e53ddb002d67b2e341e3545d0970",
     "b0f66d53d11f6a98ddd799f568e4fd56087a813da5424c1a48c893e45e57f4d2",
-    "35c5d3d4c33aec0eaaa8e6e03cb4f2dedf24d2434200049dfd7c12e4af221495",
+    "010526ea5aecbb1b79e70594f315ba7d2bf66110afe482d565e80fa8adc0f871",
     "c171570667555657ff307ab40181327c9a22ef3f7a087e540f56e1281b6b5815",
     "57ca3b1c3adbf66c1ec486120b4e1c82f09684862c2972a50e3b272278ef7049",
     "7199b67e6025966ec2e876bd59af8e266ffc08808fbb95944db4aab95064ef7b",
@@ -157,7 +237,7 @@
     "4b5b63440d3fc0729520ed0a236f059441bd5fb7a48063ec8bea86967ea11569",
     "6fd0d3f4478be70b7d9665407b718701de3e30354eba4f56f9a110e03d155491"
   ],
-  "outputContextHash": "16cb78463f7710bd3a324d22f1045c26efb2a4907efb775abbd7a110b3645e8f",
-  "reviewedAt": "2026-11-30T15:00:41.833Z",
+  "outputContextHash": "1e1dabce7dbc2aa06adca386d53a2ebbd81691bb859d90de588a244e01c5b7b7",
+  "reviewedAt": "2026-11-30T15:06:06.843Z",
   "reviewer": "Configured independent chapter reviewer"
 }

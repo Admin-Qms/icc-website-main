@@ -29,6 +29,14 @@
     {
       "term": "Readiness check",
       "definition": "A structured planning aid used to confirm that a decision item has a clear question, identified evidence with sources, described gaps and conflicts, and an identified decision maker before it proceeds to review."
+    },
+    {
+      "term": "Decision note",
+      "definition": "A short written record connecting a piece of evidence to the review question by stating the objective, summarizing the relevant observation, identifying material context and listing the decision or further inquiry requested."
+    },
+    {
+      "term": "Action summary",
+      "definition": "A concise record linking each prior action item to the decision that authorized it, its current status, the evidence available and a clear question for leadership, kept alongside the detailed record."
     }
   ],
   "roles": [
@@ -42,14 +50,30 @@
     "Nominated alternate",
     "Leader",
     "Authorized decision maker",
-    "Contributor"
+    "Contributor",
+    "Quality lead",
+    "Production lead",
+    "Training contact",
+    "Review team",
+    "Leadership",
+    "Authorized user",
+    "Supplier",
+    "Decision maker",
+    "Action owner"
   ],
   "recordNames": [
     "Scope statement",
     "Review record",
     "Preparation note",
     "Evaluation result",
-    "Action plan"
+    "Action plan",
+    "Evidence inventory",
+    "Completion record",
+    "Operational sample",
+    "Action summary",
+    "Decision note",
+    "Review package",
+    "Final inventory"
   ],
   "example": {
     "label": "Illustrative example",
@@ -73,6 +97,27 @@
         "Determine what information must accompany an escalation",
         "Determine whether an item is ready, deferred for evidence, or escalated for a different decision",
         "Determine whether to proceed with a limited decision, seek more information, or escalate when evidence is incomplete or conflicting"
+      ]
+    },
+    {
+      "slug": "input-evidence",
+      "title": "Assemble and evaluate review inputs",
+      "summary": "The page covers all four assigned subsections within scope, correctly distinguishes educational and laboratory sources from universal requirements, labels the illustrative example as hypothetical, avoids asserting unverified product features, and includes no unassigned FAQ content. The previously flagged finding in 'Resolve gaps and conflicting evidence' has been resolved: the changed paragraph now cites the NIST source with a supported claim (prior action status and effectiveness) and frames the evidence gap guidance appropriately. All six dimensions pass.",
+      "bodyHash": "a900b79360e45b02f39e1c536b40c8565b05547c74c7b4d807019bc132441391",
+      "decisions": [
+        "Determine which evidence answers each review question and who can explain it",
+        "Determine which version of a record is offered for the review",
+        "Assign a contributor and backup contact for each evidence category",
+        "Determine whether software demonstration confirms a proposed workflow feature",
+        "Assess whether a prior action was performed and whether its intended effect occurred",
+        "Determine the appropriate next step when a prior action's circumstances have changed",
+        "Mark effectiveness as pending and identify who will decide when sufficient evidence exists",
+        "Determine whether to continue, revise or escalate an action whose effectiveness is uncertain",
+        "Determine whether an objective changed during the period and show the change rather than comparing unlike targets",
+        "Flag unresolved differences between reports for leadership rather than presenting a single number as settled",
+        "Classify a review item as ready, ready with a stated limitation, or awaiting information",
+        "Determine whether to escalate when a missing input has consequences beyond the quality lead's authority",
+        "Determine whether to defer a decision, proceed within a stated limitation or request a different source when a gap exists"
       ]
     }
   ],
