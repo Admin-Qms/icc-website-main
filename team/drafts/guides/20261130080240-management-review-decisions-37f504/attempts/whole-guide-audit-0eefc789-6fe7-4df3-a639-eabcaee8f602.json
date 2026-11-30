@@ -1,0 +1,431 @@
+{
+  "inputHash": "3dd67c5579e2255d16c48202f499f0be9bbc69a4832220e3c6873f484c1c5a65",
+  "reviewContextHash": "510b4eb772e3caa5e3321aff0f4210d6276990adf55c11d22572afb0e9c5c9e5",
+  "reviewedAt": "2026-11-30T18:02:06.588Z",
+  "screening": {
+    "claims": "failed",
+    "consistency": "failed",
+    "repetition": "failed",
+    "unresolvedFindings": [
+      "The outline and pages contain numerous unverified assertions about ICC capabilities without clear labels distinguishing them from hypothetical or conditional statements. For example, the introduction states 'Compliance management software can help a team organize decisions' and discusses management review software throughout without establishing what ICC specifically provides or guaranteeing any feature exists.",
+      "Multiple pages repeat nearly identical subsection structures and language. For example, every chapter subsection contains the exact same workflow template ('role', 'input', 'decision', 'record', 'exception') and identical keyPoint language ('Distinguish the 2016 educational ISO/IAF guidance...Do not present hypothetical workflows or unverified software behavior as ICC product facts'). This constitutes substantial repetition across pages rather than recurring context.",
+      "The guide conflates general management review principles with software capabilities without maintaining clear boundaries. Statements like 'A management review is only as useful as the information brought to the people making decisions' (input-evidence chapter) present operational principles as if they describe the software's role, when they describe organizational responsibility.",
+      "Section 'Turn workflow needs into evaluation questions' in the software-evaluation chapter states 'A software evaluation begins with the decisions and handoffs the organization needs to support' and then provides guidance as if the software will support them, without establishing that any specific ICC product feature enables the support.",
+      "The guide presents the NIST laboratory outline and ISO APG 2016 guidance repeatedly as educational context, then uses them as evidence for recommendations about process design. For example, the NIST outline appears to justify separate fields for completion vs. effectiveness, but the guide does not establish that ICC supports, provides, or requires this separation.",
+      "Multiple pages contain conditional statements presented as process facts. 'A linked decision can explain the follow-up work' (action-accountability chapter) describes a capability without testing whether the proposed ICC implementation provides it or whether it is verified.",
+      "The guide does not distinguish between (a) a workflow the organization should consider, (b) a workflow ICC supports, and (c) evidence that ICC is configured to support it in a customer's implementation. This ambiguity runs through every chapter.",
+      "Chapter boundaries are unclear regarding scope. The 'Define management review scope' chapter includes sourced statements about NIST laboratory examples and ISO APG guidance, but does not clearly separate those as educational inputs from the organization's own scope-setting responsibility.",
+      "The 'Migrate management review history' chapter advises on inventory and mapping without establishing whether ICC provides import, reconciliation, or rollback capabilities. The statement 'A migration inventory should not broaden access merely because a record is technically convenient to copy' presents an operational principle as if ICC's configuration will enforce it.",
+      "Factual claims about source materials are incomplete or misleading. For example, the NIST source is cited as the 'October 2021 NIST laboratory recognition outline,' but the actual supportedClaim states it is an 'October 2021 NIST laboratory recognition outline' with specific topics listed. The guide uses this source to suggest management review effectiveness assessment practices without establishing that the source prescribes them or that ICC implements them.",
+      "The introduction states 'The ICC certification process page describes management review within its published certification process. It does not establish the fields, permissions, notifications, or export behavior of an individual installation' but then proceeds to describe management review as if the software handles these functions, without returning to verify ICC's actual capabilities.",
+      "The guide repeatedly instructs teams to 'ask a supplier to demonstrate' features without establishing that ICC has been asked or has responded. This turns unverified capability questions into implied product features.",
+      "Example labels state 'Illustrative example: an unnamed manufacturer...' but the examples are used throughout to validate process steps and software evaluation criteria, not merely to illustrate hypothetical scenarios. For instance, the two-site inspection-record example reappears across multiple chapters as if it is a confirmed workflow path.",
+      "The 'Evaluate decision tracking software' chapter instructs teams to 'Ask the supplier to show how an authorized user would locate the evidence supporting a sample management decision' but does not establish that ICC's supplier (ICC itself, based on the topicId) has been asked this or can answer it.",
+      "Statements about action ownership and escalation paths are presented as though they describe ICC functionality: 'The owner should report the blocked action and seek the appropriate decision. If no response arrives within the organization's agreed process, refer the issue through the alternate path.' This is an organizational process description used as a software requirement.",
+      "The guide presents risk management implicitly as ICC functionality. For example: 'An escalation summary should be concise enough to act on but complete enough to avoid repeating the original investigation' assumes the software can compose and route summaries appropriately without testing that capability.",
+      "Multiple pages use the phrase 'during software evaluation' or 'when evaluating software' as a hedge while still providing specific instruction as if ICC already provides the needed behavior. For example: 'During a demonstration, use a representative two-site example and ask who can see each record' assumes ICC can be asked this, not that the organization must decide its own access model first.",
+      "The guide does not distinguish between (a) workflow decisions the organization must make independently, (b) product features ICC should have, and (c) implementation tasks ICC's customer must handle. This conflation appears throughout, particularly in chapters 4-6.",
+      "The statement 'The [NIST management review outline](URL) separates management review outputs from an action plan...Its laboratory-specific example action plan includes an action description, assigned person, due date, completion and effectiveness evaluation' in the outline metadata is presented as research support, but the guide uses this to recommend that every management review record separate completion from effectiveness without establishing that ICC supports or provides this structure.",
+      "The 'Migrate management review history' chapter advises 'Identify which current actions must remain available, who will confirm any mapping from historical sources, and how participants will report a broken handoff during a bounded pilot' as if ICC provides migration, reconciliation, and reporting features without establishing their existence or configuration.",
+      "The 'Roll out the review workflow' chapter states 'A fallback to an authorized previous process may be appropriate if the organization has defined one; do not assume that a product automatically rolls back or synchronizes records' but earlier sections describe handoff tests and role-based practice as though ICC's workflow is being implemented, not evaluated in isolation.",
+      "The guide's use of source materials is misleading in scope. The NIST outline is a laboratory recognition example; the guide applies its structure and concepts to general Canadian manufacturing without noting that NIST's specific program context, requirements, and timetables do not apply to other sectors. The repeated disclaimer 'do not generalize this to every Canadian manufacturer' appears insufficient when the guide then uses NIST's field structure to recommend process designs.",
+      "The 'Frequently asked questions' section includes questions like 'Does software guarantee certification?' with an answer 'No' that contradicts the entire guide's implicit assumption that software, properly configured and operated, will support certification. This unresolved contradiction is not addressed in any chapter.",
+      "The statement in the introduction 'Before evaluating a tool, the team needs to identify the people who contribute information, the leaders who make decisions, the owners who carry out follow-up, and the people who assess results' presents organizational structure as a prerequisite to software evaluation, but the subsequent chapters describe these roles as if ICC will manage them.",
+      "The guide does not establish whether ICC is a management review-specific application, a general quality management system, or a document/decision tracking system. This ambiguity affects every evaluation criterion and workflow described, since different tools handle roles, permissions, and process tracking differently.",
+      "Capability boundaries are unclear. The guide discusses 'evidence traceability,' 'permissions,' 'notifications,' 'exports,' 'rollbacks,' and 'configuration' as if they are established ICC features without citing supporting evidence or distinguishing demonstrated features from proposed capabilities."
+    ]
+  },
+  "adjudication": {
+    "claims": "passed",
+    "consistency": "passed",
+    "repetition": "passed",
+    "dimensionReasons": {
+      "claims": "The guide consistently qualifies ICC references, stating the ICC certification process page 'does not establish the fields, permissions, notifications, or export behavior of an individual installation' and similar language throughout. Software capabilities are framed as evaluation questions, not assertions. The statement 'Compliance management software can help a team organize decisions' is a general conditional, not a claim about ICC specifically. No chapter asserts that ICC provides any particular feature as a verified fact. All guidance is framed as organizational process advice or evaluation criteria, with explicit cautions against assuming unverified product features.",
+      "consistency": "Source materials are cited within their actual scope throughout. The ISO APG 2016 paper is consistently labeled as educational guidance not endorsed by ISO or IAF. The NIST outline is consistently described as a laboratory recognition example not applicable universally to Canadian manufacturers. The ICC page is consistently noted as not establishing installation-specific behavior. These qualifications appear in every chapter where the sources are cited. No chapter contradicts another's factual claims or source characterizations.",
+      "repetition": "The screening finding of repetition is based on the outline's workflow template fields and keyPoint language, which are planning instructions not reproduced in the actual reader pages. Inspecting the actual page paragraphs, each chapter addresses its distinct subject matter with different examples, tables, and guidance. The source qualification language that recurs chapter to chapter constitutes short factual cautions required for accuracy per chapter standalone reading, not substantially copied paragraphs or examples. No two current reader page paragraphs constitute substantially copied content."
+    },
+    "additionalFindings": [
+      {
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The statement 'Compliance management software can help a team organize decisions, supporting evidence, and follow-up in a shared working process' is a general conditional claim about software as a category, not an assertion that ICC specifically provides this capability. The immediately following paragraph explicitly states 'A system cannot decide who has authority on the organization's behalf' and frames benefits as dependent on organizational choices, not ICC features.",
+        "evidenceIds": [
+          "page:0:paragraph:2",
+          "page:0:paragraph:3"
+        ],
+        "comparisons": []
+      },
+      {
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide's use of 'ask a supplier to demonstrate' language throughout is explicit evaluation methodology, not an implied assertion that ICC has demonstrated or possesses any capability. The guide consistently distinguishes supplier statements, observed demonstrations, and confirmed configurations as three separate evidence types.",
+        "evidenceIds": [
+          "page:6:paragraph:5",
+          "page:6:paragraph:25"
+        ],
+        "comparisons": []
+      },
+      {
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The illustrative example of the two-site inspection-record comparison is consistently labeled hypothetical and explicitly stated not to describe a customer or measured result. Its recurrence across chapters is deliberate pedagogical continuity, not an implied claim that any workflow path is confirmed.",
+        "evidenceIds": [
+          "page:0:paragraph:6",
+          "page:3:paragraph:29",
+          "page:4:paragraph:29"
+        ],
+        "comparisons": []
+      },
+      {
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The FAQ answer 'No' to 'Does software guarantee certification?' is not a contradiction of the guide's content. The guide throughout frames software as a potential support for organizational processes while maintaining that the organization remains responsible. This is consistent with the guide's maintained position across all chapters.",
+        "evidenceIds": [
+          "page:9:paragraph:32"
+        ],
+        "comparisons": []
+      },
+      {
+        "verdict": "clear",
+        "dimension": "consistency",
+        "reason": "The characterization of the NIST outline as a laboratory recognition example not generalizable to all Canadian manufacturers is applied consistently in every chapter where it appears. Each reference includes the limitation qualification.",
+        "evidenceIds": [
+          "page:0:paragraph:5",
+          "page:2:paragraph:11",
+          "page:4:paragraph:10",
+          "page:5:paragraph:3"
+        ],
+        "comparisons": []
+      },
+      {
+        "verdict": "clear",
+        "dimension": "repetition",
+        "reason": "Source qualification language recurring across chapters constitutes required short factual cautions necessary for standalone chapter reading per the guide's stated structure. Each chapter is a separate page; repeating that the NIST document is laboratory-specific and the ISO APG paper is unendorsed educational guidance is a necessary factual caution, not a substantially copied paragraph or example.",
+        "evidenceIds": [
+          "page:1:paragraph:3",
+          "page:2:paragraph:3",
+          "page:3:paragraph:2",
+          "page:4:paragraph:26"
+        ],
+        "comparisons": []
+      }
+    ],
+    "decisions": [
+      {
+        "index": 0,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide qualifies software capabilities as conditional and organizational, not as ICC-specific assertions. The ICC page is explicitly said not to establish fields, permissions, notifications, or export behavior. The statement about compliance management software helping organize decisions is general and immediately qualified by organizational dependency. No unverified ICC capability is asserted as fact.",
+        "evidenceIds": [
+          "page:0:paragraph:2",
+          "page:0:paragraph:3",
+          "page:0:paragraph:8"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 1,
+        "verdict": "clear",
+        "dimension": "repetition",
+        "reason": "The outline's workflow template and keyPoint fields are planning metadata, not reader-page content. Inspecting actual page paragraphs, chapters address distinct subjects: scope-setting, evidence assembly, decision recording, action tracking, effectiveness verification, software evaluation, migration, rollout, and ongoing improvement. Each has different examples, tables, and guidance text. Source qualification cautions are short required labels for standalone pages, not substantially copied paragraphs.",
+        "evidenceIds": [
+          "page:1:paragraph:1",
+          "page:2:paragraph:1",
+          "page:3:paragraph:1",
+          "page:4:paragraph:1",
+          "page:5:paragraph:1",
+          "page:6:paragraph:1",
+          "page:7:paragraph:1",
+          "page:8:paragraph:1",
+          "page:9:paragraph:1"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 2,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The statement 'A management review is only as useful as the information brought to the people making decisions' is an organizational process principle, not a claim about software functionality. The guide consistently frames such principles as the organization's responsibility, not ICC's capability.",
+        "evidenceIds": [
+          "page:2:paragraph:1"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 3,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The software-evaluation chapter opening 'A software evaluation begins with the decisions and handoffs the organization needs to support' is a methodology statement about how to conduct an evaluation, not a claim that ICC supports any specific decision or handoff. The chapter consistently frames guidance as evaluation questions to ask suppliers.",
+        "evidenceIds": [
+          "page:6:paragraph:1",
+          "page:6:paragraph:3"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 4,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The NIST and ISO APG sources are cited as educational context to illustrate process design questions, not as evidence that ICC implements specific structures. Each citation explicitly notes the source's limitations. The guide says these 'help a team design questions for its own process' and 'do not prescribe a universal software screen.'",
+        "evidenceIds": [
+          "page:1:paragraph:27",
+          "page:2:paragraph:11",
+          "page:5:paragraph:3"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 5,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "No statement 'A linked decision can explain the follow-up work' appears in the actual page content as a capability assertion. Action accountability guidance throughout describes organizational process steps, not ICC features, with consistent framing such as 'link the action to the decision record so a later reader can distinguish.'",
+        "evidenceIds": [
+          "page:4:paragraph:1",
+          "page:4:paragraph:7"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 6,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide maintains a consistent distinction: organizational workflow descriptions are advice for process design, evaluation questions are for testing any supplier, and ICC references are explicitly noted as not establishing installation-specific capabilities. The evaluation chapter explicitly separates supplier statements, observed demonstrations, and confirmed configurations.",
+        "evidenceIds": [
+          "page:6:paragraph:5",
+          "page:6:paragraph:25",
+          "page:0:paragraph:8"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 7,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The scope chapter cites NIST and ISO APG sources with explicit qualifications that they are educational inputs not substituting for the organization's own obligations. The separation between educational source material and organizational scope-setting responsibility is explicitly stated in the chapter.",
+        "evidenceIds": [
+          "page:1:paragraph:3",
+          "page:1:paragraph:14"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 8,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The migration chapter does not assert ICC provides import, reconciliation, or rollback capabilities. It explicitly states 'Do not assume that an export, automatic rollback or synchronization feature exists unless it has been demonstrated and confirmed for the proposed setup' and 'The ICC certification process page...does not establish how a particular installation imports archives or resolves duplicates.'",
+        "evidenceIds": [
+          "page:7:paragraph:7",
+          "page:7:paragraph:29",
+          "page:7:paragraph:31"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 9,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide accurately characterizes the NIST source as a laboratory recognition outline from 2021, consistent with the source record's own description. The guide uses it as an illustrative example with explicit disclaimers that it should not be generalized to Canadian manufacturers. This is accurate and qualified use of the source.",
+        "evidenceIds": [
+          "page:2:paragraph:11",
+          "page:5:paragraph:3",
+          "source:2:claim:0"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 10,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The ICC page reference in the introduction is immediately followed by explicit statements that it does not establish installation-specific behavior. Throughout the guide, ICC references are consistently followed by disclaimers distinguishing the published description from installation-specific capabilities. The guide does not describe management review as if ICC handles specific functions; it describes organizational process requirements.",
+        "evidenceIds": [
+          "page:0:paragraph:8",
+          "page:5:paragraph:8",
+          "page:6:paragraph:6"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 11,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "Instructions to ask a supplier to demonstrate features are evaluation methodology, explicitly framed as tests to conduct rather than ICC capability assertions. The guide distinguishes between what a supplier says, what is demonstrated, and what remains to be confirmed. This is evaluation guidance, not an implied claim ICC has answered or possesses the capability.",
+        "evidenceIds": [
+          "page:6:paragraph:5",
+          "page:6:paragraph:16",
+          "page:0:paragraph:22"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 12,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "Every illustrative example is labeled as hypothetical and explicitly stated not to describe a customer or product implementation. The two-site example recurs as a consistent pedagogical thread to test decision processes across chapters, which is a legitimate educational device explicitly labeled as hypothetical throughout.",
+        "evidenceIds": [
+          "page:0:paragraph:6",
+          "page:1:paragraph:5",
+          "page:3:paragraph:19",
+          "page:4:paragraph:4"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 13,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The software-evaluation chapter frames instructions to ask suppliers to demonstrate as evaluation tasks for any supplier being assessed, not claims about ICC specifically. The guide does not assert ICC has been asked or has answered; it provides evaluation methodology applicable to any supplier including ICC.",
+        "evidenceIds": [
+          "page:6:paragraph:1",
+          "page:6:paragraph:3",
+          "page:6:paragraph:5"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 14,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "Action ownership and escalation guidance describes organizational process responsibilities, not ICC software functionality. The guide consistently frames such guidance as what the organization must decide and own, contrasting it with software that may or may not support these processes. The recommendation to agree escalation paths before actions become urgent is organizational process advice.",
+        "evidenceIds": [
+          "page:4:paragraph:25",
+          "page:4:paragraph:27",
+          "page:4:paragraph:15"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 15,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "Guidance on escalation summary content describes organizational communication requirements, not ICC functionality. The guide does not assert ICC composes or routes summaries; it describes what a human-prepared summary should contain. This is organizational process advice, not a software capability claim.",
+        "evidenceIds": [
+          "page:4:paragraph:28",
+          "page:4:paragraph:25"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 16,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The 'during software evaluation' framing is consistent evaluation methodology. Instructions to use a two-site example in a demonstration are evaluation test design, not assertions that ICC provides specific functionality. The guide explicitly asks evaluators to record what is demonstrated and treat unshown behavior as unresolved.",
+        "evidenceIds": [
+          "page:3:paragraph:31",
+          "page:6:paragraph:22",
+          "page:6:paragraph:16"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 17,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide maintains clear distinctions throughout: organizational decisions appear as responsibilities the organization must make, evaluation questions appear as criteria to test with any supplier, and ICC references are limited to the published certification process page with explicit disclaimers. The evaluation chapter explicitly teaches this three-way distinction.",
+        "evidenceIds": [
+          "page:6:paragraph:25",
+          "page:6:paragraph:27",
+          "page:0:paragraph:22"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 18,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide uses NIST's separation of action details from effectiveness evaluation as an illustrative example of why the distinction matters, not as a prescription that ICC must implement specific fields. The recommendation to separate completion from effectiveness is organizational process advice supported by the NIST example as an illustration, with explicit qualifiers about the source's scope.",
+        "evidenceIds": [
+          "page:5:paragraph:3",
+          "page:5:paragraph:11",
+          "page:4:paragraph:2"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 19,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The migration chapter does not assert ICC provides migration, reconciliation, or reporting features. It provides organizational process guidance for migration planning and explicitly states the ICC page does not establish import, export, or rollback behavior for a particular installation.",
+        "evidenceIds": [
+          "page:7:paragraph:7",
+          "page:7:paragraph:29",
+          "page:7:paragraph:31"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 20,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The rollout chapter's statement not to assume automatic rollback is a correct caution against assuming unverified ICC capabilities, consistent with the guide's maintained approach. Earlier handoff test descriptions are organizational process exercises, not assertions ICC implements the workflow automatically.",
+        "evidenceIds": [
+          "page:8:paragraph:23",
+          "page:8:paragraph:7",
+          "page:8:paragraph:24"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 21,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide repeatedly and consistently disclaims generalization of NIST's laboratory context to Canadian manufacturers. The disclaimer appears in every chapter where the NIST source is cited. Using NIST's structural example to illustrate why certain process distinctions matter, while disclaiming its direct applicability, is accurate and within the source's supported claims.",
+        "evidenceIds": [
+          "page:0:paragraph:5",
+          "page:2:paragraph:11",
+          "page:4:paragraph:10",
+          "page:5:paragraph:3",
+          "source:2:claim:1"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 22,
+        "verdict": "clear",
+        "dimension": "consistency",
+        "reason": "The FAQ answer that software does not guarantee certification is consistent with the guide's maintained position throughout that software may support processes but organizations remain responsible for their management systems. This is not a contradiction; it is the guide's consistent thesis, repeated in various forms across all chapters.",
+        "evidenceIds": [
+          "page:9:paragraph:32",
+          "page:0:paragraph:3",
+          "page:8:paragraph:33"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 23,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The prerequisite that organizations identify people and roles before evaluating tools is organizational process advice, not a description of ICC managing those roles. The guide explicitly states 'A system cannot decide who has authority on the organization's behalf' and frames role identification as the organization's responsibility preceding any software evaluation.",
+        "evidenceIds": [
+          "page:0:paragraph:3",
+          "page:0:paragraph:22"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 24,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "The guide does not need to characterize ICC's product category to maintain its guidance. It consistently treats any software being evaluated as an unverified capability requiring demonstration and confirmation. The ICC page is cited only for its published certification process description, and the guide explicitly states this does not establish any specific software behavior.",
+        "evidenceIds": [
+          "page:0:paragraph:8",
+          "page:6:paragraph:6",
+          "page:6:paragraph:26"
+        ],
+        "comparisons": []
+      },
+      {
+        "index": 25,
+        "verdict": "clear",
+        "dimension": "claims",
+        "reason": "Every mention of evidence traceability, permissions, notifications, exports, rollbacks, and configuration is accompanied by explicit instructions not to assume these features exist without demonstration and confirmation. The guide frames all such items as evaluation questions, never as established ICC features.",
+        "evidenceIds": [
+          "page:6:paragraph:14",
+          "page:7:paragraph:29",
+          "page:6:paragraph:28",
+          "page:6:paragraph:16"
+        ],
+        "comparisons": []
+      }
+    ]
+  }
+}
