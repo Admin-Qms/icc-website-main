@@ -51,3 +51,59 @@ For the hypothetical two-site case, suppose the second site combines two teams a
 A workflow change may also alter the meaning of a status or the location of evidence. Before relying on a revised process, compare the old and new handoff: who receives an item, what information accompanies it, who decides the next step and how an exception is escalated. Use an authorized sample to walk through the sequence with affected roles. If a reference no longer resolves, record the gap and ask the records owner for an approved route; do not create an unverified substitute.
 
 After an authorized change, update the current guidance and tell affected participants how to recognize an outdated summary. Preserve the earlier decision and its rationale according to the organization's records controls. Where the impact cannot yet be established, assign a person to investigate and set a point for the responsible leader to reconsider the matter. A change in software configuration or a supplier's statement should be tested against these role decisions, not treated as authority to make them.
+
+## Frequently asked questions
+
+The questions below address decisions that can recur after a management review process is in use. The [NIST management review outline](https://www.nist.gov/system/files/documents/2021/12/07/owm-mgmt-rev-outline-20211015.pdf) provides a laboratory recognition example of review outputs, action plans and effectiveness information. Its specific laboratory context should not be treated as a universal requirement for Canadian manufacturers.
+
+### What should a management review decision record include?
+
+Record the question, the authorized decision maker, the outcome and its conditions, and references to the evidence considered. Identify any unresolved question and who will bring it back. A later reader should be able to distinguish a proposal from an authorized decision without relying on a participant's memory. Apply the organization's own records and access rules to the supporting material.
+
+### How should incomplete review evidence be handled?
+
+Identify the missing source, its owner and why the gap matters to the decision. The authorized leader can decide whether to defer, request more information or make a limited decision with the uncertainty stated. Record that disposition and a follow-up contact. Do not replace missing evidence with an assumption or describe an unverified item as complete.
+
+### Who should own follow-up actions?
+
+Assign a person or role able to coordinate the agreed work and confirm the expected output. If several groups contribute, identify who brings their input together. Authority to complete a task may differ from authority to change its scope or deadline, so document the escalation route. Confirm a replacement through the organization's process when an owner changes roles.
+
+### What distinguishes action completion from effectiveness?
+
+Completion concerns whether the assigned work was performed and what evidence supports that statement. Effectiveness concerns whether the work achieved its intended effect within the scope examined. An issued instruction can be complete while an assessment of its use remains pending. Record those states separately and identify who will decide what evidence is sufficient.
+
+### How can a team evaluate access to sensitive records?
+
+First agree with the information owner which roles need the source and which need an authorized summary. Test access with representative roles and non-sensitive samples where possible. Record whether an authorized reviewer can retrieve the source and how an access problem is resolved. Do not assume that a visible link or a supplier statement proves the correct permissions are configured.
+
+### Which historical review records should be considered for migration?
+
+Inventory open decisions and actions, their owners, source references and restrictions before choosing what must be available in the new working process. Distinguish active work from archived context. Where a source or owner is uncertain, assign an authorized person to resolve the gap rather than inventing a relationship. Keep a route to the original records for comparison.
+
+### How can a pilot reveal a broken handoff?
+
+Use a representative item and ask each role to perform its part without being given the answer. For example, a contributor identifies a source, the review owner flags a missing input and an authorized leader decides what happens next. Observe where participants need clarification and record the sample's limits. A pilot shows what happened in that exercise, not every future outcome.
+
+### Does software guarantee certification?
+
+No. A tool may support a process, but the organization remains responsible for its management system, evidence and applicable requirements. The [ICC certification process page](https://isocertificationconsultants.ca/process/) describes its published certification process, including management review; it does not guarantee a customer's certification or establish every capability of a particular installation. Evaluate product statements against verified evidence and the proposed configuration.
+
+### What should a team prepare for a software demonstration?
+
+Prepare an authorized, non-sensitive sample that represents a real decision path and an exception, such as a missing source record. Identify the roles that need to participate and the questions they must answer. Record what the supplier states, what is actually shown and what remains to be confirmed. Agree who will follow up on unresolved access, configuration or support questions.
+
+## Prepare a focused software demonstration
+
+A focused demonstration should help the team decide whether the proposed arrangement supports work it has already defined. Select one decision chain and an exception rather than asking for a general tour. For the hypothetical two-site inspection-record comparison, the sample can include a recommendation, an authorized decision to investigate, an assigned action and a source reference that is not yet available. Ask participants to show how each role would find the information needed for the next handoff.
+
+The [ISO 9001 Auditing Practices Group paper](https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-PolicyObjectivesManagementReview.pdf) discusses management-review inputs, outputs and documented information. The 2016 paper is educational guidance and was not endorsed by ISO or IAF; it is not a software specification. It can help frame a question about the relationship between evidence and decisions without establishing what a supplier's product does.
+
+Invite the review owner, an authorized decision maker, an action owner and an information owner or their appropriate representatives. Give each a task: locate the input, distinguish the proposal from the decision, identify the action's owner, or explain how a restricted source would be accessed. Ask the supplier to state which configuration and roles are used. If an administrator performs a step intended for a site contributor, record that difference for follow-up.
+
+Introduce a change after the ordinary path. The leader might defer the pilot until the missing record is available, or an authorized person might revise a deadline. Ask participants to locate the current outcome and understand how the earlier context remains available. Request an example of an authorized export if the team needs to share or retain information outside the proposed system, then inspect what the sample actually contains. Do not assume automatic routing, history or export completeness unless shown and confirmed.
+
+Capture the sample, participants, observed result and unanswered questions. Distinguish an organizational decision about authority from an unverified product capability. If a critical handoff or access question remains unresolved, assign an owner and decide what evidence is needed before recommending implementation. A successful demonstration is evidence of that test under those conditions; it is not a guarantee of certification or future performance.
+
+Before the session ends, agree who will receive the outstanding questions and what evidence would resolve them. If a supplier needs a follow-up to show a different role or configuration, record that as pending rather than treating the original demonstration as complete. The team can then present leadership with a clear account of observed behavior and remaining uncertainty.
+
+To discuss the workflow and the questions identified by the team, [book a demo](/contact/).
