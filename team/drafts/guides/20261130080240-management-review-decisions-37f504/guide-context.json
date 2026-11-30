@@ -104,7 +104,8 @@
     "Supplier representative",
     "Migration lead",
     "Rollout lead",
-    "Records owner"
+    "Records owner",
+    "Site leader"
   ],
   "recordNames": [
     "Scope statement",
@@ -147,7 +148,10 @@
     "Handoff record",
     "Observation log",
     "Adoption assessment record",
-    "Expansion decision record"
+    "Expansion decision record",
+    "Observation record",
+    "Pilot record",
+    "Demonstration record"
   ],
   "example": {
     "label": "Illustrative example",
@@ -309,6 +313,41 @@
         "Determine who receives feedback reports and how urgent concerns are escalated",
         "Determine the appropriate next step for assess adoption and remaining gaps",
         "Close the rollout assessment with a disposition: expand within an authorized boundary, hold a specified handoff or seek a further decision because evidence is inconclusive"
+      ]
+    },
+    {
+      "slug": "ongoing-review",
+      "title": "Improve ongoing management reviews",
+      "summary": "All six quality dimensions pass. The page covers improve ongoing management reviews within its assigned boundaries, addressing all four subsections: review the decision and action process, respond to organizational and workflow changes, frequently asked questions, and prepare a focused software demonstration. Each subsection addresses the assigned workflow role (review owner), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is correctly labelled as hypothetical and claims no customer results; the two-site comparison scenario is carried consistently across all subsections. No unverified product features are asserted. The FAQ subsection is present and substantive, correctly assigned to this chapter per the plan. All cited URLs match the supplied research source URLs or the allowed internal site path (/contact/). Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+      "bodyHash": "3bb45a39ccd1d8849c156b27d03f33f7924174ed5083f43a72afacea4f101978",
+      "decisions": [
+        "Determine whether open decisions have an accountable contact",
+        "Determine whether deferred questions return to the right authority",
+        "Determine whether action owners can find the decision that defines their work",
+        "Determine whether the escalation process works as intended even when an individual action is overdue",
+        "Determine whether evidence of completion is verified or only reported as complete",
+        "Identify the source, relevant period, people able to explain the handoff and current disposition for each decision item",
+        "Record the access limitation and arrange an authorized route when a restricted source cannot be inspected",
+        "Record observations separately from decisions about change",
+        "Refer a proposed change to the person with authority when a participant reports unclear assignment",
+        "Identify what is missing and who will investigate when evidence is inconclusive",
+        "Determine the affected open decisions and actions and the authority required to act on them when a site reorganizes",
+        "Confirm new delegation through the organization's established process before presenting a different person or role as authorized",
+        "Identify the decision category, current authorized role, proposed new role and person empowered to approve the delegation",
+        "Determine whether the proposed role can inspect the necessary evidence and whether restricted information needs a separate access decision",
+        "Keep the authority question open and use the established escalation path when any delegation point is unresolved",
+        "Confirm the new contact and preserve the prior record of who supplied earlier information when a site changes its records contact",
+        "Compare old and new handoff before relying on a revised process",
+        "Record the gap and ask the records owner for an approved route when a reference no longer resolves",
+        "Assign a person to investigate and set a point for the responsible leader to reconsider when impact cannot yet be established",
+        "Select one decision chain and an exception rather than requesting a general tour for a demonstration",
+        "Ask the supplier to state which configuration and roles are used",
+        "Record differences for follow-up when an administrator performs a step intended for a site contributor",
+        "Ask participants to locate the current outcome and understand how earlier context remains available after a change",
+        "Request an authorized export example and inspect what the sample actually contains",
+        "Assign an owner and decide what evidence is needed before recommending implementation when a critical handoff or access question remains unresolved",
+        "Agree who will receive outstanding questions and what evidence would resolve them before the session ends",
+        "Record a follow-up demonstration as pending rather than treating the original as complete"
       ]
     }
   ],

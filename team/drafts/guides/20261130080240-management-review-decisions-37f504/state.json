@@ -91,10 +91,17 @@
       "readTime": 11,
       "status": "written",
       "checkpointedAt": "2026-11-30T17:50:24.760Z"
+    },
+    "ongoing-review": {
+      "hash": "be84d7225312d349dc6137edfee76e5bd108d42f935ae245b752380227d32221",
+      "wordCount": 2017,
+      "readTime": 11,
+      "status": "written",
+      "checkpointedAt": "2026-11-30T17:56:01.309Z"
     }
   },
   "createdAt": "2026-11-30T08:02:40.875Z",
-  "updatedAt": "2026-11-30T17:50:38.564Z",
+  "updatedAt": "2026-11-30T17:56:24.949Z",
   "manifest": {
     "schemaVersion": 1,
     "topicId": "management-review-decisions",
@@ -1484,7 +1491,7 @@
     "reviewedChapters": [],
     "researchHash": "e95a5fc85532137517e42c8912a6ed9bd8c3d13108bc399cf1773119c2503d26"
   },
-  "contextHash": "5bf25303ef5c17539a16e13aa7e4e9699eae6204640ff60eedf87160847244a1",
+  "contextHash": "39eadfd7d7eff2627ccc3199afe455fb05af1af37539e3ae7ac7ac3feaa1c4a8",
   "chapterReviews": {
     "review-scope": {
       "claims": "passed",
@@ -3024,6 +3031,268 @@
       ],
       "outputContextHash": "5bf25303ef5c17539a16e13aa7e4e9699eae6204640ff60eedf87160847244a1",
       "reviewedAt": "2026-11-30T17:50:38.560Z",
+      "reviewer": "Configured independent chapter reviewer"
+    },
+    "ongoing-review": {
+      "claims": "passed",
+      "scope": "passed",
+      "readability": "passed",
+      "links": "passed",
+      "repetition": "passed",
+      "faq": "passed",
+      "findings": [],
+      "summary": "All six quality dimensions pass. The page covers improve ongoing management reviews within its assigned boundaries, addressing all four subsections: review the decision and action process, respond to organizational and workflow changes, frequently asked questions, and prepare a focused software demonstration. Each subsection addresses the assigned workflow role (review owner), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is correctly labelled as hypothetical and claims no customer results; the two-site comparison scenario is carried consistently across all subsections. No unverified product features are asserted. The FAQ subsection is present and substantive, correctly assigned to this chapter per the plan. All cited URLs match the supplied research source URLs or the allowed internal site path (/contact/). Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+      "glossary": [],
+      "roles": [
+        "Review owner",
+        "Authorized leader",
+        "Quality lead",
+        "Authorized decision maker",
+        "Action owner",
+        "Information owner",
+        "Site contributor",
+        "Site leader",
+        "Administrator",
+        "Supplier representative"
+      ],
+      "recordNames": [
+        "Decision record",
+        "Action record",
+        "Source record",
+        "Handoff record",
+        "Observation record",
+        "Access problem record",
+        "Pilot record",
+        "Demonstration record"
+      ],
+      "decisions": [
+        "Determine whether open decisions have an accountable contact",
+        "Determine whether deferred questions return to the right authority",
+        "Determine whether action owners can find the decision that defines their work",
+        "Determine whether the escalation process works as intended even when an individual action is overdue",
+        "Determine whether evidence of completion is verified or only reported as complete",
+        "Identify the source, relevant period, people able to explain the handoff and current disposition for each decision item",
+        "Record the access limitation and arrange an authorized route when a restricted source cannot be inspected",
+        "Record observations separately from decisions about change",
+        "Refer a proposed change to the person with authority when a participant reports unclear assignment",
+        "Identify what is missing and who will investigate when evidence is inconclusive",
+        "Determine the affected open decisions and actions and the authority required to act on them when a site reorganizes",
+        "Confirm new delegation through the organization's established process before presenting a different person or role as authorized",
+        "Identify the decision category, current authorized role, proposed new role and person empowered to approve the delegation",
+        "Determine whether the proposed role can inspect the necessary evidence and whether restricted information needs a separate access decision",
+        "Keep the authority question open and use the established escalation path when any delegation point is unresolved",
+        "Confirm the new contact and preserve the prior record of who supplied earlier information when a site changes its records contact",
+        "Compare old and new handoff before relying on a revised process",
+        "Record the gap and ask the records owner for an approved route when a reference no longer resolves",
+        "Assign a person to investigate and set a point for the responsible leader to reconsider when impact cannot yet be established",
+        "Select one decision chain and an exception rather than requesting a general tour for a demonstration",
+        "Ask the supplier to state which configuration and roles are used",
+        "Record differences for follow-up when an administrator performs a step intended for a site contributor",
+        "Ask participants to locate the current outcome and understand how earlier context remains available after a change",
+        "Request an authorized export example and inspect what the sample actually contains",
+        "Assign an owner and decide what evidence is needed before recommending implementation when a critical handoff or access question remains unresolved",
+        "Agree who will receive outstanding questions and what evidence would resolve them before the session ends",
+        "Record a follow-up demonstration as pending rather than treating the original as complete"
+      ],
+      "pass": true,
+      "deterministic": {
+        "pass": true,
+        "checks": [
+          {
+            "id": "unresolved-marker",
+            "pass": true,
+            "message": "Resolve image and processing markers before review"
+          },
+          {
+            "id": "inline-image-provenance",
+            "pass": true,
+            "message": "Guide inline assets are not supported; use the managed hero image brief"
+          },
+          {
+            "id": "voice",
+            "pass": true,
+            "message": "All blocks use third-person voice"
+          },
+          {
+            "id": "fabricated-quotes",
+            "pass": true,
+            "message": "No fabricated quotes detected"
+          },
+          {
+            "id": "spelling",
+            "pass": true,
+            "message": "Use US spelling"
+          },
+          {
+            "id": "banned-filler",
+            "pass": true,
+            "message": "Remove banned filler"
+          },
+          {
+            "id": "single-h1",
+            "pass": true,
+            "message": "The page shell supplies H1"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Review the decision and action process",
+            "section": "Review the decision and action process"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Review the decision and action process; semantic review verifies support",
+            "section": "Review the decision and action process"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Respond to organizational and workflow changes",
+            "section": "Respond to organizational and workflow changes"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Respond to organizational and workflow changes; semantic review verifies support",
+            "section": "Respond to organizational and workflow changes"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Frequently asked questions",
+            "section": "Frequently asked questions"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Frequently asked questions; semantic review verifies support",
+            "section": "Frequently asked questions"
+          },
+          {
+            "id": "subsection-coverage",
+            "pass": true,
+            "message": "Explain the assigned subsection with substantive content: Prepare a focused software demonstration",
+            "section": "Prepare a focused software demonstration"
+          },
+          {
+            "id": "subsection-evidence",
+            "pass": true,
+            "message": "Cite assigned evidence in Prepare a focused software demonstration; semantic review verifies support",
+            "section": "Prepare a focused software demonstration"
+          },
+          {
+            "id": "useful-links",
+            "pass": true,
+            "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: What should a management review decision record include?",
+            "section": "What should a management review decision record include?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: How should incomplete review evidence be handled?",
+            "section": "How should incomplete review evidence be handled?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: Who should own follow-up actions?",
+            "section": "Who should own follow-up actions?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: What distinguishes action completion from effectiveness?",
+            "section": "What distinguishes action completion from effectiveness?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: How can a team evaluate access to sensitive records?",
+            "section": "How can a team evaluate access to sensitive records?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: Which historical review records should be considered for migration?",
+            "section": "Which historical review records should be considered for migration?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: How can a pilot reveal a broken handoff?",
+            "section": "How can a pilot reveal a broken handoff?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: Does software guarantee certification?",
+            "section": "Does software guarantee certification?"
+          },
+          {
+            "id": "faq-answer",
+            "pass": true,
+            "message": "Answer with actionable detail: What should a team prepare for a software demonstration?",
+            "section": "What should a team prepare for a software demonstration?"
+          }
+        ],
+        "failures": []
+      },
+      "glossaryVariantsIgnored": [],
+      "inputHash": "2c3587e80adfce241962db083f50855b4083015390288f13e2a256f5353d5694",
+      "contentHash": "eb479360d9aef663d05fd69c3da906b16771df9fb72f38247b241eb3c4bbcb58",
+      "paragraphHashes": [
+        "cbd20ee6d3e7d33aec64821bd0473a4114ec7bc60c2aeeb83b8d2039c6c7e506",
+        "b038538a4a5142646ab4e723d929e6a9506a6d389f3b18797a1ea5aa8a112451",
+        "a223f23baf04c9a4fe5f767091b07301e74c85f8ab5a965ab8a3ca1fcb085096",
+        "d0be1c2cf1b07a7ed612c0a936e70d5ec22c4168f36f078460c558f991129867",
+        "9cc406d84ff05120643806cebc8cd34f4377b9c94846cc7277da199d15a8ccdd",
+        "d213a084d02eea0726090979c27ea0219bcb12261e45f8bb4f9e10cc753ba98c",
+        "208dede1459885a275bf8554c093ec1f72878f23cef3184a5725a9b15c6fa2d0",
+        "ba8928b5dd91a1726d22de482d978d64832ba6113476296ab2093c9e7488a883",
+        "01fe374921628db84422a19ca58cfcd0f3759f75f82de0222cece8373c7ba641",
+        "44a4bcb359e826907dcacba54336fe1feb8088f7509a323a4babd113b7a8c6b4",
+        "29537de7ee74e1256035c3b97b8d90446a1bff39243f4aa994a9ced32107f64a",
+        "02d80217bbef5e2b5fc2628433bd9ae83b02c0a834da35b9e21e365cd71fcf7b",
+        "b6f07127b825587ae045490f25591ebf9efb92dc07f27476f66533c93b4e6679",
+        "bb4189b295a32481e8bb4f80ea08be169f36a404f89ac0e9dc6636ef31a4635b",
+        "12aa77c157d59827c5175f9dd52f6bfd04a6ef460accfa6feaa3ea6b67fbca1f",
+        "23b74010828734bf71253a50d8ecfd04957b1e2f01d825e7a56e87155f1ba17a",
+        "a52aed3a5876c56f8ac0427ba9cf3abc0eeab7324dfc0ae71585d44148cddb29",
+        "c2e90dc8777489019dd2078c8917630187b3b156d58f038a7a478bb21092ba2e",
+        "dc75de04d6b9c1a64d2359c4c41644c108216482326b228ef8fb6db1f2fafd88",
+        "76eea678a5468473aec54a3bcea8667b32993c681a47b9f47db8460a0a06eb54",
+        "1dc7a020e0503d5d56be16a5737c756208cef4952ba143daada54d42251bd861",
+        "242647ab0b53f0ce58312e5779d86cc1968aada474f71c212d778d4388f33ca6",
+        "6b09f7b64c0a3660aad9d3424fe359667d1f9efa4712d506a76f0be538a585b0",
+        "592a5b407e3ee5beefdf4d4dabdfd59d9339d9f1fb785048eed1d793617325be",
+        "8dffac81a9759386b0440e92c46d49963344166c426293392bd390c7931ec37e",
+        "daef47cabb87c4c9dac825bfa3e9c5f2f1fc13bcda06d73b85d603b1d19d0f27",
+        "0ed0c11cdb6d22b95e4c245e4024dd7c9fda4ce00e078f0dda2a4c0adcb24c44",
+        "448bba84840331bbfea719fdfb8b3c6fd3a439757a34e74a90aafb0340c57bec",
+        "4f74f3f0d3176295fb53c8ec1eb8470b9d04abfaffb78a8bcbdc2f904a20bede",
+        "733f4406a06db6f2fdf3f9aa1ce47eed7173dc3b0c4b1850eb595f51f0bf03b2",
+        "740d80e98d4bd8fc328e509a7fb5369c5a9ed2bdb9b9c6ba32f411c685d2e898",
+        "3525cd31eec092873492dc186377c87ab24df7055e3ad6fcdbef07449a3098be",
+        "501b80b0eeec95899042ce0584eab4df2fe5a0b4bea66b9d6b648e02dc9f7104",
+        "deac139d0fa62d3ab7b00aaa28814688dcc9034ac879eabf379f6d43047504e9",
+        "5611d267cfa3bd1cc771b620fec07010b0260f6dae888989a9d0d9ac30e2523e",
+        "eaa3776058ef9359f71b29c8f85ae80992b1d8124082cdc4e3d26ed6d35bc9a5",
+        "bd64f53848484851219997e7749b63c8455fa275711f93b519f6d310b263ae89",
+        "72207fff0ce778d96503b748f968dc5588f729e8a19626a12258c6f015de52c4",
+        "7b98d8a4184f37c5d069aad1cd359343fca7e0945840cd73ed16b6ac84898b9c",
+        "0523c5ff8e70d414308b3c7375b58b519f67c5a3c0ff538c2de6d949f678d03a",
+        "792a77c49239339f8056d8baacd8c0b202043c68f8d96ec07dad1408fdfb3bb1",
+        "7b7d680c74da11e9c50689c2b59a13721a8ae4bc12f7fc65560ed652b0f061c6",
+        "cb2053d5d3db6872785915458e0103565990564813fb798f5745ca00f50940ad"
+      ],
+      "outputContextHash": "39eadfd7d7eff2627ccc3199afe455fb05af1af37539e3ae7ac7ac3feaa1c4a8",
+      "reviewedAt": "2026-11-30T17:56:24.945Z",
       "reviewer": "Configured independent chapter reviewer"
     }
   },
