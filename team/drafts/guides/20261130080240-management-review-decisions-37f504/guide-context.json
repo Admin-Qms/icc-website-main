@@ -45,6 +45,14 @@
     {
       "term": "Records custodian",
       "definition": "The role responsible for controlling access to and providing archived records when authorized, identified as the contact when an action owner cannot obtain a needed record independently."
+    },
+    {
+      "term": "Effectiveness verifier",
+      "definition": "The role responsible for assessing whether a completed action achieved its intended effect, distinguishing completion evidence from an assessment of that effect."
+    },
+    {
+      "term": "Acceptance question",
+      "definition": "A pre-agreed description of what a reviewer will look for, the scope of the evidence to be examined and the decision that follows an inconclusive or adverse result."
     }
   ],
   "roles": [
@@ -77,7 +85,10 @@
     "Authorized leader",
     "Authorized participant",
     "Assigned action owner",
-    "Records custodian"
+    "Records custodian",
+    "Effectiveness verifier",
+    "Authorized assessor",
+    "Authorized reviewer"
   ],
   "recordNames": [
     "Scope statement",
@@ -98,7 +109,12 @@
     "Authorized source record",
     "Action record",
     "Escalation summary",
-    "Action log"
+    "Action log",
+    "Handoff instruction",
+    "Effectiveness conclusion",
+    "Assessment record",
+    "Completion evidence",
+    "Effectiveness evidence"
   ],
   "example": {
     "label": "Illustrative example",
@@ -181,6 +197,24 @@
         "Determine whether an escalation has been received and acknowledged before treating the matter as advanced",
         "Determine whether a proposed date change is an approved change or merely a proposal before updating the record",
         "Determine whether a changed outcome supersedes earlier instructions and link the action to the new decision"
+      ]
+    },
+    {
+      "slug": "effectiveness-verification",
+      "title": "Verify action effectiveness",
+      "summary": "The page covers all four assigned subsections within scope and addresses the assigned workflow decisions, roles, records, exceptions and evaluation criteria in each. Sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is labelled as hypothetical and no customer outcomes are claimed. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. Links match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No significant repetition or readability problems were found. All six quality dimensions pass.",
+      "bodyHash": "ca0fd1c950a0d3aa83255ac679134ed6977d1d4edd728c86e8a55099a866c180",
+      "decisions": [
+        "Determine the intended effect and what evidence could show whether that change occurred before the action begins",
+        "Determine whether evidence is suitable for the specific situation rather than treating a cited example as a mandatory test",
+        "Determine what would limit an observation and avoid presenting a small-sample result as universal proof",
+        "Determine how an authorized assessor can inspect restricted source material while other recipients receive an appropriate summary",
+        "Determine the appropriate assessment point that gives the action a fair opportunity to produce the intended effect",
+        "Determine whether to record the effectiveness assessment as pending when no relevant opportunity to observe the process has occurred",
+        "Determine whether more evidence, another action or a revised decision is needed when observation conflicts with the completion record",
+        "Determine whether a completed action with an inconclusive assessment needs further information or escalation rather than closure",
+        "Determine who can authorize a revised action and what conditions must be confirmed before proceeding",
+        "Determine whether a revised deadline is distinguishable from a decision to abandon or replace the action"
       ]
     }
   ],

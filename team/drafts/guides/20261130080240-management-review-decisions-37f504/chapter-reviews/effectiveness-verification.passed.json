@@ -1,0 +1,179 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "The page covers all four assigned subsections within scope and addresses the assigned workflow decisions, roles, records, exceptions and evaluation criteria in each. Sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is labelled as hypothetical and no customer outcomes are claimed. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. Links match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No significant repetition or readability problems were found. All six quality dimensions pass.",
+  "glossary": [
+    {
+      "term": "Effectiveness verifier",
+      "definition": "The role responsible for assessing whether a completed action achieved its intended effect, distinguishing completion evidence from an assessment of that effect."
+    },
+    {
+      "term": "Acceptance question",
+      "definition": "A pre-agreed description of what a reviewer will look for, the scope of the evidence to be examined and the decision that follows an inconclusive or adverse result."
+    }
+  ],
+  "roles": [
+    "Effectiveness verifier",
+    "Authorized assessor",
+    "Authorized reviewer"
+  ],
+  "recordNames": [
+    "Handoff instruction",
+    "Effectiveness conclusion",
+    "Assessment record",
+    "Completion evidence",
+    "Effectiveness evidence"
+  ],
+  "decisions": [
+    "Determine the intended effect and what evidence could show whether that change occurred before the action begins",
+    "Determine whether evidence is suitable for the specific situation rather than treating a cited example as a mandatory test",
+    "Determine what would limit an observation and avoid presenting a small-sample result as universal proof",
+    "Determine how an authorized assessor can inspect restricted source material while other recipients receive an appropriate summary",
+    "Determine the appropriate assessment point that gives the action a fair opportunity to produce the intended effect",
+    "Determine whether to record the effectiveness assessment as pending when no relevant opportunity to observe the process has occurred",
+    "Determine whether more evidence, another action or a revised decision is needed when observation conflicts with the completion record",
+    "Determine whether a completed action with an inconclusive assessment needs further information or escalation rather than closure",
+    "Determine who can authorize a revised action and what conditions must be confirmed before proceeding",
+    "Determine whether a revised deadline is distinguishable from a decision to abandon or replace the action"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Define evidence of intended effect",
+        "section": "Define evidence of intended effect"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Define evidence of intended effect; semantic review verifies support",
+        "section": "Define evidence of intended effect"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Separate completion from effectiveness",
+        "section": "Separate completion from effectiveness"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Separate completion from effectiveness; semantic review verifies support",
+        "section": "Separate completion from effectiveness"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Choose when and how to assess results",
+        "section": "Choose when and how to assess results"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Choose when and how to assess results; semantic review verifies support",
+        "section": "Choose when and how to assess results"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Reopen ineffective or unverified actions",
+        "section": "Reopen ineffective or unverified actions"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Reopen ineffective or unverified actions; semantic review verifies support",
+        "section": "Reopen ineffective or unverified actions"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "12b19220fe87697ec291ba25efefc1974ff967f1dc728d9e6b466e31bfebd948",
+  "contentHash": "f1abd2cdf69209660612f0e45c091b0b30f978fbcabba1ed0217e42e09c4c0b7",
+  "paragraphHashes": [
+    "86a24c8332355fd0f9d70e5065b4c65e8b817e49bccc2b54039883dbb7e604ee",
+    "542718c4c98e22b077d396b575aa445dd33a2d0391c2e91af2d09a3d4ca287a7",
+    "95e3be7aa8409df8846cd5ff602f36c49317dcea46fc9f4062e369d9fb2cacca",
+    "116ae6e5dd6d546ddceefb30e756a8935626310969844c57f64b7bcf91d32fa2",
+    "032655c85b79069940e3f2bba9808c4d1654ac770ef869c849af96e8f901fcce",
+    "e668aa67953d72a99e94894ab5f8d0d207a1966f8af11687a5752b7193803458",
+    "10b6710b598422f14dba35edfc143f9c5b7a044e3977efe15f64acf3d9d9051c",
+    "631d2cb24a8022286558f54427522024028ba6a649fd7281cc9a4235664d6c70",
+    "b64ba35848cf7e4d44d05e3851a6ecb3c9b1bb1ea9e9ec80a4791ac32b633d36",
+    "95fcfc0dfa3c10b26e86c75191216043949a15e50fef67bee7080e86d4b13b7a",
+    "cc94811697243f6e3c07a0e4c55941e579e41b98755b3b7d847d3ab4fe80ca01",
+    "a2689634c9f62e1ecad9b846195b223c3e178e85b7349179cd9488c2de9897d8",
+    "58e67f6af74261248acf39c64e5bd0bc7fcaf55ffa06ff86dd9bbce3b0b19aa9",
+    "100185607287a475a95663029583bb561df34c6426d26cb437ec0703db21bf12",
+    "b6beb7552a8db397eb54ca9a55f520bcac943f47d4a1e5770d87e8b27dd4567b",
+    "a74b0a95081b51207ea0f38e6f62fde7c8167dfa322cb7bac17a36df075358a5",
+    "48107f407e1c279bda5bb9a297e89f9dab9956c6a9ea21558f09b289bcf1721e",
+    "781c36a76606a4ef4778cc53dc5c86023aa625acde83377ed837aafee28e8903",
+    "e969d3f4370f66f5a772f3acecb50c7d98fe0475861d0c94090894f27b592242",
+    "3e62b9844ca6d64d6cf11d80d774397ba339a23b67b9b543c35ac222f5ef71ac",
+    "ea541068e307db6462228085c1b3fb35957a9069b1b4717fb374319255e67a03",
+    "5690f25cc3a78ee32190b50f91a922710a7346cfeb6623b39f7d8047cfe0b580",
+    "a2f4c01e9d7580ca2b110f07637d2933e9607b32fbfffda0374f34b2c7a6978b",
+    "d234a5ec987a881d3be0f7c7336cbe2f25a252b967ab7e296360386c713f4727",
+    "c71ef0bc7563fcad6a70287b4046cd325a8d23ba73bb712d946e3c3020b9a4fd",
+    "0c098fd40e2e8746c0f8e83731cfb93dbdc7e6d5023143b8403ac2687271974d",
+    "2eeea62f2f909a7d2457457e6598afcf61f9f521f90033f02613239027ee3480",
+    "aff1fdea2445a341558be07b5a21fd3cec058dfeac4a47db4470f744059bae25",
+    "f0c1176b2f113cf39de8ac87cdd613f39caaf9a68095700ef810f0272110b45d",
+    "b497611e9c7e5822edff2f48e84eb781e8ec31870621a126f47e19d08b7d0156",
+    "cae5e56cc0c352839008b69a60ed4be263c2c242c0519fbef302ea196db5db7a",
+    "91cf2be35dd5b2b30475fe2df0c41090ab1e04fc460ece8f15fa9986d342f53e"
+  ],
+  "outputContextHash": "319d7e810be5857b7427d77c7d8a797942c65e0a701111c37b71cfad3936f1b6",
+  "reviewedAt": "2026-11-30T17:33:26.149Z",
+  "reviewer": "Configured independent chapter reviewer"
+}
