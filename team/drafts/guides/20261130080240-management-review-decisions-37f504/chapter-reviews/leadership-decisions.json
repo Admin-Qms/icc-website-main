@@ -1,0 +1,185 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "The page covers all four assigned subsections within scope, correctly distinguishes the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements, labels all illustrative examples as hypothetical, avoids asserting unverified product features, and includes no unassigned FAQ content. All workflow elements (role, input, decision, record, exception, evaluation criteria) are addressed in each subsection. Source citations match the supplied research URLs and are supported by the documented claims. Terminology is consistent with the context glossary. No significant repetition or readability problems were found. All six quality dimensions pass.",
+  "glossary": [
+    {
+      "term": "Decision owner",
+      "definition": "The role responsible for framing a decision item, coordinating the evidence available, and recording the outcome and accountable authority within the management review process."
+    }
+  ],
+  "roles": [
+    "Decision owner",
+    "Review owner",
+    "Resource owner",
+    "Production supervisor",
+    "Site representative",
+    "Specialist",
+    "Authorized leader",
+    "Authorized participant",
+    "Authorized decision maker",
+    "Supplier"
+  ],
+  "recordNames": [
+    "Decision record",
+    "Meeting summary",
+    "Decision note",
+    "Source record",
+    "Authorized source record"
+  ],
+  "decisions": [
+    "Determine whether to commission further investigation, authorize a limited change, or defer a wider decision when inspection information reveals a discrepancy",
+    "Determine the operating area, affected people, and decision authority before comparing alternatives",
+    "Determine which uncertainty prevents a choice and which limited action may proceed when evidence is incomplete",
+    "Record whether an option is proposed, deferred, approved, or superseded and state the conditions for each",
+    "Determine whether a resource condition has been approved, requested, or remains uncertain before recording a commitment",
+    "Determine whether a pilot is conditionally approved and state the condition and who confirms it",
+    "Determine whether an alternative was deferred and identify the next decision point and responsible role",
+    "Determine whether a later authorized decision supersedes an earlier outcome and retain the original rationale",
+    "Determine what was authorized or deferred by asking who proposed it, who had authority, what was decided, and whether a later decision replaced it",
+    "Determine which recipients need a decision summary and what each role needs to understand about scope and status",
+    "Determine how restricted evidence is summarized for recipients who need the decision without access to the underlying detail",
+    "Determine whether a deferred item requires escalation when the expected response does not arrive",
+    "Confirm receipt and access for each intended recipient and correct the communication if an outdated copy or inaccessible link is identified"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Frame issues and alternatives for leadership",
+        "section": "Frame issues and alternatives for leadership"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Frame issues and alternatives for leadership; semantic review verifies support",
+        "section": "Frame issues and alternatives for leadership"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Capture rationale and resource decisions",
+        "section": "Capture rationale and resource decisions"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Capture rationale and resource decisions; semantic review verifies support",
+        "section": "Capture rationale and resource decisions"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Distinguish decisions from recommendations",
+        "section": "Distinguish decisions from recommendations"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Distinguish decisions from recommendations; semantic review verifies support",
+        "section": "Distinguish decisions from recommendations"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Communicate decisions and unresolved questions",
+        "section": "Communicate decisions and unresolved questions"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Communicate decisions and unresolved questions; semantic review verifies support",
+        "section": "Communicate decisions and unresolved questions"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "7938a6a75159ba5ced06d5ece530465a5f99f753e33efd9293f5d2fbb28010fe",
+  "contentHash": "7c309799b63dbdbf54067fc1961c10df5002b5bc8eb5258b4b64b5375b04d055",
+  "paragraphHashes": [
+    "ba1c6235a8b9a18db6bff34b4fbf7b3fb195cfc4ae0e6b17aa16075f5341d9f8",
+    "c0eb1fa214d93ecd0780aa31046efe616a5e4a029cf1c5fdec338b1bc691359c",
+    "fc86a6b2481ca16b11f6dca4c920b7e121d186a155d9e3da8b570cbe968f3710",
+    "9313db86e41c47724da74f7605e5f1bf06b6d091f5379df3d99e4349085110df",
+    "63916e95b123e9f4b70bccc1b304922b419a349ba25604832e9296fca6217250",
+    "3854f88bd699d8f0a7e6de891f398f87beba1213604db441bb21a10f2a559f1c",
+    "441607083b5ac625eb732e6ee624d8e6adc518d53d6bff2fc3b681b6637ca2f5",
+    "cdc5e16b66619726dc1a1df9a9929f67edf816b38e44880a2138c31d44786e16",
+    "6cb2f7adbe40fe0c234a8358f6b9f51fb32693a261cc9c168b4e8cd2da9c5cd3",
+    "b8b1b3148148038ffb2a1e695fa9fe1b479c3a8aa2ef39ac613406e7e9278808",
+    "1fabcb7ee97e3d02fb7ba8cfe04ecc27909a71ebfcf260a0cfb148e090beaa1d",
+    "4b98466906b010049d52cc157885b095da44e513dd840e324e1e15c69716e488",
+    "05678f7a20912d0b009103d413758f0d6a1ce1ac090d0a4c9272559dfea8fcdc",
+    "a423f744a326d82cfa163461b78161bb50e0044e80353307533015258c11c0e9",
+    "0114c3bd33f6706f3e7feca6a1155793e21dc01177bcd74144c687aea54944ab",
+    "a4223f66e33c9bc920c449d1b7594ed32f99e5f6471fb5fe3db5bd09f2e3a1ac",
+    "2958dfe692897977a50687af12523f055280fdc49fd5645e79829993ee47998f",
+    "9f95d4beb5629e6ea2eb38b625bd4f9ef215df04ffbe516598d0f5762bb3f349",
+    "eeef17ad4827bb840b3659dd78cbe91c737f60fc814060983ac56fc57db0548a",
+    "511711923a2b84de5bf0899f6ea51cec5c39ac9fcdeee71f13356171fec8b32b",
+    "d07b05bbc3f59a7a80391aa96fc9a7fb9ae7f55c9379ee94e2eecca4f65e217a",
+    "d8dd82e64cc215782b4cadccfade77afcbd0130b810056039f7408aac0e30c8e",
+    "00f91892b489e3785f173512c86b99736e03a5bc06ca8e40e74eabfe85f0ba53",
+    "a69b0852f76d4cef3f3370ec174df2fb1c4d6e1c2905d1d6026b6d4b8a4a1279",
+    "4f43a70b8d57832bc5ca9659a35b4768f3128827dac348f0c6981284a620399e",
+    "efd6fc824851228d973544a12c2b73f51fe7d9f2681e41a982cfeb9e03c468a9",
+    "e6024a9a4bff14c3e2b8ce90cc6a567960e599de310841126b16801042f6c40d",
+    "e137eb2f54a2ea0800708fa6e8193d58af55b2796b4085433ac06dcbdb8f9872",
+    "1c22f579ac40e40377a4a54c9eaed25408b694315d962e46b7e93ade299e3611",
+    "7f4371c63cb3f84bf66464a2fc95e5cc173ddf3b57289e1bc819d1216536ab7f",
+    "0c965ebec93aab341bbfb34c0590fbd58300cb3c2ea3f3443ce645ab9c33ea81",
+    "2871d05a628feeebbf742b2aba0acde33895e7f44156a59f131459fbe656a015"
+  ],
+  "outputContextHash": "38f83cabf7c317ec8d3a2ed4badacc751a9645e184ab55a96684bbb1b50bd1bb",
+  "reviewedAt": "2026-11-30T15:22:55.162Z",
+  "reviewer": "Configured independent chapter reviewer"
+}

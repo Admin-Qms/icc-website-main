@@ -37,6 +37,10 @@
     {
       "term": "Action summary",
       "definition": "A concise record linking each prior action item to the decision that authorized it, its current status, the evidence available and a clear question for leadership, kept alongside the detailed record."
+    },
+    {
+      "term": "Decision owner",
+      "definition": "The role responsible for framing a decision item, coordinating the evidence available, and recording the outcome and accountable authority within the management review process."
     }
   ],
   "roles": [
@@ -59,7 +63,15 @@
     "Authorized user",
     "Supplier",
     "Decision maker",
-    "Action owner"
+    "Action owner",
+    "Decision owner",
+    "Review owner",
+    "Resource owner",
+    "Production supervisor",
+    "Site representative",
+    "Specialist",
+    "Authorized leader",
+    "Authorized participant"
   ],
   "recordNames": [
     "Scope statement",
@@ -73,7 +85,11 @@
     "Action summary",
     "Decision note",
     "Review package",
-    "Final inventory"
+    "Final inventory",
+    "Decision record",
+    "Meeting summary",
+    "Source record",
+    "Authorized source record"
   ],
   "example": {
     "label": "Illustrative example",
@@ -118,6 +134,27 @@
         "Classify a review item as ready, ready with a stated limitation, or awaiting information",
         "Determine whether to escalate when a missing input has consequences beyond the quality lead's authority",
         "Determine whether to defer a decision, proceed within a stated limitation or request a different source when a gap exists"
+      ]
+    },
+    {
+      "slug": "leadership-decisions",
+      "title": "Record leadership decisions",
+      "summary": "The page covers all four assigned subsections within scope, correctly distinguishes the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements, labels all illustrative examples as hypothetical, avoids asserting unverified product features, and includes no unassigned FAQ content. All workflow elements (role, input, decision, record, exception, evaluation criteria) are addressed in each subsection. Source citations match the supplied research URLs and are supported by the documented claims. Terminology is consistent with the context glossary. No significant repetition or readability problems were found. All six quality dimensions pass.",
+      "bodyHash": "8cf441a8e5a526d0cc177d3beced34aace6b150cd4743911e8540fde47d4f686",
+      "decisions": [
+        "Determine whether to commission further investigation, authorize a limited change, or defer a wider decision when inspection information reveals a discrepancy",
+        "Determine the operating area, affected people, and decision authority before comparing alternatives",
+        "Determine which uncertainty prevents a choice and which limited action may proceed when evidence is incomplete",
+        "Record whether an option is proposed, deferred, approved, or superseded and state the conditions for each",
+        "Determine whether a resource condition has been approved, requested, or remains uncertain before recording a commitment",
+        "Determine whether a pilot is conditionally approved and state the condition and who confirms it",
+        "Determine whether an alternative was deferred and identify the next decision point and responsible role",
+        "Determine whether a later authorized decision supersedes an earlier outcome and retain the original rationale",
+        "Determine what was authorized or deferred by asking who proposed it, who had authority, what was decided, and whether a later decision replaced it",
+        "Determine which recipients need a decision summary and what each role needs to understand about scope and status",
+        "Determine how restricted evidence is summarized for recipients who need the decision without access to the underlying detail",
+        "Determine whether a deferred item requires escalation when the expected response does not arrive",
+        "Confirm receipt and access for each intended recipient and correct the communication if an outdated copy or inaccessible link is identified"
       ]
     }
   ],
