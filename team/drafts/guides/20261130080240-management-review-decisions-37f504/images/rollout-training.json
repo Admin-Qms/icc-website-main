@@ -1,0 +1,20 @@
+{
+  "id": "rollout-training",
+  "width": 1200,
+  "height": 675,
+  "sha256": "55589377055440657c7bfbf6360030036cc51c5d58a2150cbc0f8083cc637433",
+  "source": "codex",
+  "sourceId": "1b1e157c5086ac7ae94868f8cc6a2596027d270da431a19a86a0a46166952719",
+  "inputHash": "1b1e157c5086ac7ae94868f8cc6a2596027d270da431a19a86a0a46166952719",
+  "alt": "trainer guiding an operator beside a manufacturing cell; authentic industrial setting, no readable text or logos",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "a44567b1fba7b7a3806bb464cfe15913b14eeb746a825636759c4039769af645",
+  "request": {
+    "id": "rollout-training",
+    "scene": "trainer guiding an operator beside a manufacturing cell; authentic industrial setting, no readable text or logos",
+    "kind": "hero",
+    "alt": "trainer guiding an operator beside a manufacturing cell; authentic industrial setting, no readable text or logos",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: trainer guiding an operator beside a manufacturing cell; authentic industrial setting, no readable text or logos.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T18:26:27.521Z"
+}

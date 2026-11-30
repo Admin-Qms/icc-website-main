@@ -1,0 +1,17 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed rollout-training request",
+  "edit": "Edit this exact photograph. Add muted safety-orange high-visibility vests to every visible worker who lacks one, including the central trainer. Ensure both central people wear work gloves on every visible hand. Remove all logos and text from workwear and machinery. Preserve all people, safety glasses, machinery, setting, poses, lighting, palette and full wide frame.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-32d61677-8266-4966-b8fd-f21f33c160a2.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/rollout-training-attempt-0.png",
+      "sha256": "60c42aaa2b37a8416427f24657b4ce8ebb564d11efa697a42a961c8ac68ba1a0"
+    },
+    {
+      "source": "/workspace/generated_images/exec-233c4784-edac-4e3e-b217-e10253941538.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/rollout-training-attempt-1.png",
+      "sha256": "1b1e157c5086ac7ae94868f8cc6a2596027d270da431a19a86a0a46166952719"
+    }
+  ]
+}
