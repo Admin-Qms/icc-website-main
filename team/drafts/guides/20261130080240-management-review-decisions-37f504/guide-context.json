@@ -97,7 +97,8 @@
     "Site contributor",
     "Information owner",
     "Administrator",
-    "Supplier representative"
+    "Supplier representative",
+    "Migration lead"
   ],
   "recordNames": [
     "Scope statement",
@@ -127,7 +128,12 @@
     "Evaluation record",
     "Comparison table",
     "Supplier statement",
-    "Test record"
+    "Test record",
+    "Migration inventory",
+    "Mapping review",
+    "Discrepancy log",
+    "Final source snapshot",
+    "Fallback plan"
   ],
   "example": {
     "label": "Illustrative example",
@@ -248,6 +254,28 @@
         "Determine whether an export preserves the decision date, current status and references to supporting material and can distinguish a superseded outcome from the current one",
         "Determine how a restricted-access problem, missing source or failed export would be reported and by whom",
         "Determine whether an unresolved question requires a follow-up demonstration, a review of written terms or a change to the proposed operating process before recommending to leadership"
+      ]
+    },
+    {
+      "slug": "history-migration",
+      "title": "Migrate management review history",
+      "summary": "All six quality dimensions pass. The page covers migrate management review history within its assigned boundaries, addressing all four subsections: inventory and classify historical records, map decisions and action relationships, test sample imports and reconcile discrepancies, and plan cutover and fallback. Each subsection addresses the assigned workflow role (records custodian), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example is correctly labelled as hypothetical in multiple sections and claims no customer results. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. All cited URLs match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+      "bodyHash": "3d704a1c180b6a428de17873ff173beaab5f28c7abaf976b316e0a10a8ead9e4",
+      "decisions": [
+        "Determine what must be available to continue an open action versus what can remain accessible through an archive",
+        "Determine which record controls the next operational step when a summary and a detailed log disagree",
+        "Classify records as open work requiring an accountable owner or historical material retained for context",
+        "Determine whether an unresolved item blocks migration of that particular work",
+        "Determine who may inspect the original and what authorized summary can accompany the active work",
+        "Identify the source reference, intended destination reference and person who can confirm each relationship",
+        "Determine the current owner of open work when a historical record names a person who has changed roles or left",
+        "Determine whether a proposed configuration can represent a relationship shown in the source or leave the issue open",
+        "Agree acceptance criteria before deciding whether to proceed with a sample import",
+        "Determine whether each selected open action has the intended owner, an understandable current status and a traceable decision",
+        "Assign discrepancies to the person with authority to resolve them and test the corrected mapping",
+        "Define the conditions for proceeding and the authority to make the cutover decision",
+        "Determine whether an unresolved item is harmless or should be deferred or escalated to the appropriate authority",
+        "Determine how updates made during fallback will be recorded and reconciled before normal operation resumes"
       ]
     }
   ],

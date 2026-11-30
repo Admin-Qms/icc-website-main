@@ -1,0 +1,178 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "All six quality dimensions pass. The page covers migrate management review history within its assigned boundaries, addressing all four subsections: inventory and classify historical records, map decisions and action relationships, test sample imports and reconcile discrepancies, and plan cutover and fallback. Each subsection addresses the assigned workflow role (records custodian), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example is correctly labelled as hypothetical in multiple sections and claims no customer results. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. All cited URLs match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+  "glossary": [],
+  "roles": [
+    "Records custodian",
+    "Quality lead",
+    "Migration lead",
+    "Review owner",
+    "Authorized leader",
+    "Authorized participant",
+    "Information owner"
+  ],
+  "recordNames": [
+    "Migration inventory",
+    "Mapping review",
+    "Discrepancy log",
+    "Final source snapshot",
+    "Fallback plan"
+  ],
+  "decisions": [
+    "Determine what must be available to continue an open action versus what can remain accessible through an archive",
+    "Determine which record controls the next operational step when a summary and a detailed log disagree",
+    "Classify records as open work requiring an accountable owner or historical material retained for context",
+    "Determine whether an unresolved item blocks migration of that particular work",
+    "Determine who may inspect the original and what authorized summary can accompany the active work",
+    "Identify the source reference, intended destination reference and person who can confirm each relationship",
+    "Determine the current owner of open work when a historical record names a person who has changed roles or left",
+    "Determine whether a proposed configuration can represent a relationship shown in the source or leave the issue open",
+    "Agree acceptance criteria before deciding whether to proceed with a sample import",
+    "Determine whether each selected open action has the intended owner, an understandable current status and a traceable decision",
+    "Assign discrepancies to the person with authority to resolve them and test the corrected mapping",
+    "Define the conditions for proceeding and the authority to make the cutover decision",
+    "Determine whether an unresolved item is harmless or should be deferred or escalated to the appropriate authority",
+    "Determine how updates made during fallback will be recorded and reconciled before normal operation resumes"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Inventory and classify historical records",
+        "section": "Inventory and classify historical records"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Inventory and classify historical records; semantic review verifies support",
+        "section": "Inventory and classify historical records"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Map decisions and action relationships",
+        "section": "Map decisions and action relationships"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Map decisions and action relationships; semantic review verifies support",
+        "section": "Map decisions and action relationships"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Test sample imports and reconcile discrepancies",
+        "section": "Test sample imports and reconcile discrepancies"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Test sample imports and reconcile discrepancies; semantic review verifies support",
+        "section": "Test sample imports and reconcile discrepancies"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Plan cutover and fallback",
+        "section": "Plan cutover and fallback"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Plan cutover and fallback; semantic review verifies support",
+        "section": "Plan cutover and fallback"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "9b79e6c3cb5af02cad55489b6053a88a0e287d12c2df20b16675bd7762fff567",
+  "contentHash": "5a9a0d2ee5719e8cefd46fe3d3745b84d31a80bec2e533ef862d6fad98b23492",
+  "paragraphHashes": [
+    "9bcb77f258784c44bd14bedfc6f199a9aa17e8b26751b0824199f14cb55f5998",
+    "995a29e0a2cdb58196d23906869b40289c00c5d5c128ff422b38c230b03ff0d6",
+    "9131333a09864ff7761b79366f72e4c739a247043dd3e32e580643d44c51261a",
+    "e359a35c898ac07a6825c4407ed1b4743e3c26c0ef02a980ff327cdbc2a773f4",
+    "f648537f8b9260f5e8e2d6209ca25dec6f770ee428695675586684de0ee4a664",
+    "0c00c5402ce9b25f10df48b9991d7965238ab5963f45bcf5f24d4152009db549",
+    "ac075ebdd998ee6773efe4a52872970ff716a7e29c51b873e2a46df7cd6ea294",
+    "b9e5bb5099ba7ccf912e2edae48e2e5c5ff44860dcf2a34811f822f49398ab4d",
+    "92c9f64d275e211c8f42853ecb798e5f4d9fe873b5645312ffea1c6250a6c7da",
+    "68a76149133e65f3e5aa471cee2b0534051181ff0c6614a3d9a3470fa573f81e",
+    "1fbfc0d2342572b1d481da0993615104c89dc019023adc1c4dd2e3b7cb28fa64",
+    "45a6b3fae1d44f8e342a4a9a3c406abd00a247e6c330ae22e81eb1958bc98acb",
+    "3a9ad90f3d3e37f8272263ea469dde82ee953c9e587f110515642365d6ecf6e8",
+    "6181741c474e0069985534ec453e38e84d5b524e5be1b55194c7913351d16532",
+    "d1c1c3b4621977216e83c94c6d23f1c50cdca01ca5cf847055980a246fd9bb34",
+    "f242b40991122066586bcb434041653b0976c46931670b15fb7b19b95b0a9d14",
+    "046465a20d3a0cd7fbca1bdf4664a8e0a18db7f9ab79510ea83908d930d29c30",
+    "69873425f45ad2d14b994ca964fdd8d569e3a72c491fb438f5e99e09bfbe615a",
+    "b56ca760787a0c386d71076af5e1c8a465e46abe41da953fabdf216ca944d3b7",
+    "9d67c9b575f9a2700389b613fa90840b3ff301d0cdb91e7ab0cb3fb22dcceb8d",
+    "ff51d7676dcb63fa2e8b8875582a6ba108b61caf4203d028f3b33ba8f41b3b2a",
+    "5e2950980a941c29f46c25641dedbd16ada8fd35347be213d3569164a8ddc82b",
+    "fd9a5b4fbfef7ddff52f85f220dac3953f4c5572d1fe2ce9cc42e5e0f0109be5",
+    "363b477e3037eeb3414a18eb77eaf58b063aaaf4b7e8a92a871d8fd5635d626e",
+    "1c44001f4f020c922854f66e95e4fb7c3e2f4aa405c1e4386c5f0ec490b3d979",
+    "5b9915701a431e4729797b640ca03b4cf4d4f8726216fa09f859bbdaa5c049eb",
+    "ff280cc9a6ddcb3b90576c99ee3547bdf202b9c809260ca6a032f7edc0ec55f8",
+    "1b6f17679594fd05378c0247b441088c3d8e54d6f5539ed5bf0d42e5cf84d9cd",
+    "d0804014016a226ae0f624a242bb5d784f4acb45299fb3482b851ad22f89eedc",
+    "cd864ffa85df27d87e400124f22170a2b4a692817b9b269802cbe652fc93c9e3",
+    "85c149e5a1d680c3bad079444d93400e691a47020230a67d54d3445f7f6b72db",
+    "8a5eb82643ecb36ff0b28de2da2e506897b48245a2401d42044441332e21062f"
+  ],
+  "outputContextHash": "88797bd679b239a93caa251acb63250f327788496593fb0ed2023a766588bdb6",
+  "reviewedAt": "2026-11-30T17:45:17.007Z",
+  "reviewer": "Configured independent chapter reviewer"
+}
