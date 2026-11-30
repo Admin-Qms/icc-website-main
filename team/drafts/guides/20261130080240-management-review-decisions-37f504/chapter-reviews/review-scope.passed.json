@@ -1,0 +1,200 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "The page covers define management review scope accurately and within its assigned boundaries. All four subsections are present and address the assigned workflow decisions, roles, records, exceptions and evaluation criteria. Sources are cited with appropriate caveats distinguishing educational guidance from mandatory requirements. Hypothetical examples are labelled. No unverified product features are asserted. No FAQ sections are included, which is correct because none are assigned. No out-of-scope chapter content is introduced. Links match the supplied research source URLs or the allowed internal site path. No significant repetition or readability problems were found.",
+  "glossary": [
+    {
+      "term": "Review sponsor",
+      "definition": "The role responsible for initiating and bounding a management review, identifying the questions to be resolved, and ensuring authority and evidence are in place before the review proceeds."
+    },
+    {
+      "term": "Scope statement",
+      "definition": "A concise written description of the activities, locations, responsibilities, period and decision authority covered by a management review, kept distinct from the eventual review findings."
+    },
+    {
+      "term": "Routine path",
+      "definition": "The planned route by which a review item enters the scheduled review cycle, is prepared by an identified contributor, and has its outcome recorded."
+    },
+    {
+      "term": "Exception path",
+      "definition": "The escalation route for a material issue that cannot wait for the routine review cycle, specifying whom to contact and what information must accompany the escalation."
+    },
+    {
+      "term": "Readiness check",
+      "definition": "A structured planning aid used to confirm that a decision item has a clear question, identified evidence with sources, described gaps and conflicts, and an identified decision maker before it proceeds to review."
+    }
+  ],
+  "roles": [
+    "Review sponsor",
+    "Purchasing representative",
+    "Production representative",
+    "Quality representative",
+    "Nominated alternate",
+    "Leader",
+    "Authorized decision maker",
+    "Contributor",
+    "Process owner"
+  ],
+  "recordNames": [
+    "Scope statement",
+    "Review record",
+    "Preparation note",
+    "Evaluation result",
+    "Action plan"
+  ],
+  "decisions": [
+    "Determine the boundary of activities, locations, responsibilities and period under review",
+    "Determine how matters outside the boundary will be referred",
+    "Determine which participants provide evidence and which hold decision authority",
+    "Determine a nominated alternate when the usual decision maker is absent",
+    "Determine whether a decision has been made or remains a recommendation",
+    "Record competing positions and identify the next decision maker when leaders disagree",
+    "Determine routine review cycle timing based on governance arrangements and information availability",
+    "Determine the escalation path when waiting for a routine cycle would leave a material issue without a decision",
+    "Determine what information must accompany an escalation",
+    "Determine whether an item is ready, deferred for evidence, or escalated for a different decision",
+    "Determine whether to proceed with a limited decision, seek more information, or escalate when evidence is incomplete or conflicting"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Set the purpose and review boundary",
+        "section": "Set the purpose and review boundary"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Set the purpose and review boundary; semantic review verifies support",
+        "section": "Set the purpose and review boundary"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Select participants and decision authority",
+        "section": "Select participants and decision authority"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Select participants and decision authority; semantic review verifies support",
+        "section": "Select participants and decision authority"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Choose a review cycle and escalation path",
+        "section": "Choose a review cycle and escalation path"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Choose a review cycle and escalation path; semantic review verifies support",
+        "section": "Choose a review cycle and escalation path"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Agree what evidence makes a decision ready",
+        "section": "Agree what evidence makes a decision ready"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Agree what evidence makes a decision ready; semantic review verifies support",
+        "section": "Agree what evidence makes a decision ready"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "2776b532f151f54a0a40c6bb356f24249c89341d72424145e057dca0c0d413ee",
+  "contentHash": "da056631fc36216f1dad169f6134fbf62f7646196be96b12dc4285bc53785606",
+  "paragraphHashes": [
+    "acc18285b7947c94088032e55514af513f23b6f5f44365d35ff0f7ed2243d3cc",
+    "9b776d7de040f6742dc9a042c951eee819686323b788e37fa8e557c9c8d94576",
+    "448a5948a37964e21afd6dc60709c9482bec9195c0f2090d32c66955f56e3ebb",
+    "3b908c0ea67f6d3c85003aed4faa760aecd40714e2f3c55ced666711757b2f4b",
+    "9889f47c6e8259b4a2eb2515f8ef3ed756e86f6f2e96c7a11465323072a84918",
+    "3f5bee59428e66f0aabf7848a55ad4122319891ad246c4904875eaeef6d24acb",
+    "13d29aa866b4dd5e8e75eaa67c8dff8cc81d3951847f0c4904a98dc22820378e",
+    "21b30d5a18dcb0dfc97faa007ba9143f67ce740a1303faa2a132160a6a6bd646",
+    "c13c12fb634fc54390fa3a20e47db84e2ad7d0cf6a66a51286e9887049138543",
+    "8c3741f1f7e86110225cae857ae24f28b8bdd7996d719826d250d6962b7c46cc",
+    "cfd266dda37642f7bcca03ca4222491abe2e21c9ae7039155091b53155ad7e64",
+    "8a8826af952efadd4cb38de7e18a977aa3db8d8edf85ac0a257419a4e48e1094",
+    "7955b5fd57cf6ec0ec741c409e742f43ceed3e1c10b274ebc28ce39a71c90e69",
+    "25f56e514a6723d3a04c96a2a9faa6cc17e594539f860a124f5b237a092a5976",
+    "bf5051ccefbbd1152ec60065f56c689522f4dbb241f0a0370818df281f8022e0",
+    "b6172e507be2fb8b0f9b0fcd1b1d1a03817dd3e968a05b7cb6b97922b95c4669",
+    "d4f9ec1ef358ebb412c31835c20d6c1ccd6eacd0e8d9924825f1b9612e4c5d89",
+    "1101a2c5e3c61fea51f28e1608e5b2543829264ea378658354329a5ef32b6170",
+    "503863429f795281c852c2c342c4468062b5f4f4ff07c6c6ab5ffbfb791bee5c",
+    "cbfcf493032668136176ca5080702ea0492dac284595971e93f167ba0618c549",
+    "b31a9313833d17c3b6b17b739c13e827ab438abb77eee2f686780d5f986914ab",
+    "e9a0726e3fcca79779fd1212449900f549cf8c6b47f443d3c1fe122469f7ee26",
+    "56425bc813d5ff974e61ebb62d9beb31daf43dcb136a9a534ffa33df77734f2c",
+    "279f7211f7690010a228227eaf76f9d4befa4f32681e345b50f4b34977309249",
+    "5ffa190dedfa568a63153ae511a559cae9f1d37f83d86c8fdbfe845d2dae9950",
+    "ed9a651220d2bb19996086301e31cf26cbf994ca8348985a58e8160996de0ecb",
+    "89697a25c5ca32bf46b77136dddab646fe6947c8fdaebbb23094232e46162e57",
+    "7f6c7bb1c5c76078bdc12c199547283af6dd9e39d2b5ffd6a63649f1d9604d2f",
+    "2563170982b9df8fdccf3f30ff48379cf2efdba28598d73eeae4fb50e55830cf",
+    "6904e042d339218be3d86951ca408114527767bb3bf62a4dbcbde45ceb387baf",
+    "50eba48e38311c383845f7f69240a0f1935572f337c9e95f26b536c1e4864584",
+    "489b8a57228dead28fbc236848166e2dae36949da434da978bf6ea1661648438",
+    "ba86dd4e3c22d859e87b11c4e666bfb4d32cd42fd52768cbbe16aa16a281edcf",
+    "de3a9ecb887ebe4b821959b2a5d65e8e22c17e72bec3e479cb1b61995dcc2cf6"
+  ],
+  "outputContextHash": "16cb78463f7710bd3a324d22f1045c26efb2a4907efb775abbd7a110b3645e8f",
+  "reviewedAt": "2026-11-30T14:56:23.852Z",
+  "reviewer": "Configured independent chapter reviewer"
+}

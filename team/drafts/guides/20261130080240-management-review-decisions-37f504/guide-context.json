@@ -9,18 +9,72 @@
     {
       "term": "Action owner",
       "definition": "The role accountable for carrying an assigned action forward."
+    },
+    {
+      "term": "Review sponsor",
+      "definition": "The role responsible for initiating and bounding a management review, identifying the questions to be resolved, and ensuring authority and evidence are in place before the review proceeds."
+    },
+    {
+      "term": "Scope statement",
+      "definition": "A concise written description of the activities, locations, responsibilities, period and decision authority covered by a management review, kept distinct from the eventual review findings."
+    },
+    {
+      "term": "Routine path",
+      "definition": "The planned route by which a review item enters the scheduled review cycle, is prepared by an identified contributor, and has its outcome recorded."
+    },
+    {
+      "term": "Exception path",
+      "definition": "The escalation route for a material issue that cannot wait for the routine review cycle, specifying whom to contact and what information must accompany the escalation."
+    },
+    {
+      "term": "Readiness check",
+      "definition": "A structured planning aid used to confirm that a decision item has a clear question, identified evidence with sources, described gaps and conflicts, and an identified decision maker before it proceeds to review."
     }
   ],
   "roles": [
     "Quality owner",
     "Process owner",
-    "Operator"
+    "Operator",
+    "Review sponsor",
+    "Purchasing representative",
+    "Production representative",
+    "Quality representative",
+    "Nominated alternate",
+    "Leader",
+    "Authorized decision maker",
+    "Contributor"
   ],
-  "recordNames": [],
+  "recordNames": [
+    "Scope statement",
+    "Review record",
+    "Preparation note",
+    "Evaluation result",
+    "Action plan"
+  ],
   "example": {
     "label": "Illustrative example",
     "description": "An unnamed Canadian manufacturer considers how to record a leadership decision and follow its actions through a review cycle; all situations and records are hypothetical."
   },
-  "reviewedChapters": [],
+  "reviewedChapters": [
+    {
+      "slug": "review-scope",
+      "title": "Define management review scope",
+      "summary": "The page covers define management review scope accurately and within its assigned boundaries. All four subsections are present and address the assigned workflow decisions, roles, records, exceptions and evaluation criteria. Sources are cited with appropriate caveats distinguishing educational guidance from mandatory requirements. Hypothetical examples are labelled. No unverified product features are asserted. No FAQ sections are included, which is correct because none are assigned. No out-of-scope chapter content is introduced. Links match the supplied research source URLs or the allowed internal site path. No significant repetition or readability problems were found.",
+      "bodyHash": "8210c1253c0d607af2e70e6edbff0eff54365dab80be1c293f3bd791586d7c04",
+      "decisions": [
+        "Determine the boundary of activities, locations, responsibilities and period under review",
+        "Determine how matters outside the boundary will be referred",
+        "Determine which participants provide evidence and which hold decision authority",
+        "Determine a nominated alternate when the usual decision maker is absent",
+        "Determine whether a decision has been made or remains a recommendation",
+        "Record competing positions and identify the next decision maker when leaders disagree",
+        "Determine routine review cycle timing based on governance arrangements and information availability",
+        "Determine the escalation path when waiting for a routine cycle would leave a material issue without a decision",
+        "Determine what information must accompany an escalation",
+        "Determine whether an item is ready, deferred for evidence, or escalated for a different decision",
+        "Determine whether to proceed with a limited decision, seek more information, or escalate when evidence is incomplete or conflicting"
+      ]
+    }
+  ],
   "researchHash": "e95a5fc85532137517e42c8912a6ed9bd8c3d13108bc399cf1773119c2503d26"
 }
