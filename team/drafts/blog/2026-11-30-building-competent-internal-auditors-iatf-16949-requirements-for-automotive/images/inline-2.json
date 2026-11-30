@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "3295a120d0a0b4ea5e3a7126e3e54cc4c00761d4c5171c0ea737bc8af91b4f36",
+  "source": "codex",
+  "sourceId": "5a21da2a963e0b047ddf491a911546e9bab06dec10d90bae3576fe63bbdadfb5",
+  "inputHash": "5a21da2a963e0b047ddf491a911546e9bab06dec10d90bae3576fe63bbdadfb5",
+  "alt": "A manufacturing quality lead in a high-visibility vest and safety glasses examines an industrial measurement station while holding an inspection instrument",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "6f275cfce584f5f05e3dd9f944feeb170f2c3393f3a87af3c7ead177e8473e69",
+  "request": {
+    "id": "inline-2",
+    "scene": "A manufacturing quality lead in a high-visibility vest and safety glasses examines an industrial measurement station while holding an inspection instrument",
+    "kind": "inline",
+    "alt": "A manufacturing quality lead in a high-visibility vest and safety glasses examines an industrial measurement station while holding an inspection instrument",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A manufacturing quality lead in a high-visibility vest and safety glasses examines an industrial measurement station while holding an inspection instrument.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T15:00:37.919Z"
+}
