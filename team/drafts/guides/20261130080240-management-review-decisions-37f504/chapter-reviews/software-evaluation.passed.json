@@ -1,0 +1,187 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "All six quality dimensions pass. The page covers evaluate decision tracking software within its assigned boundaries, addressing all four subsections (turn workflow needs into evaluation questions, test permissions and evidence traceability, examine exceptions using representative samples, compare supplier statements and support). Each subsection addresses the assigned workflow role (evaluation lead), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is correctly labelled as hypothetical and describes neither an actual customer nor a verified supplier implementation. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. All cited URLs match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+  "glossary": [
+    {
+      "term": "Evaluation lead",
+      "definition": "The role responsible for designing and conducting the software evaluation, framing workflow questions, coordinating demonstrations, recording observations and assigning follow-up for unresolved questions."
+    }
+  ],
+  "roles": [
+    "Evaluation lead",
+    "Contributor",
+    "Leader",
+    "Action owner",
+    "Review owner",
+    "Site contributor",
+    "Authorized participant",
+    "Authorized reviewer",
+    "Information owner",
+    "Administrator",
+    "Quality lead",
+    "Decision maker",
+    "Supplier representative"
+  ],
+  "recordNames": [
+    "Evaluation record",
+    "Comparison table",
+    "Supplier statement",
+    "Test record"
+  ],
+  "decisions": [
+    "Determine what a satisfactory demonstration would show and what remains unresolved if the demonstration cannot answer the evaluation question",
+    "Determine whether a demonstrated capability reflects the proposed configuration or a generic administrator setup and record unresolved requirements",
+    "Determine whether a permission arrangement appears to support the agreed access policy in the tested scenario",
+    "Determine which record is current, which is historical and who can explain a discrepancy",
+    "Determine how a restricted source is summarized for an action owner who cannot receive the underlying material",
+    "Determine whether a revised decision is distinguishable from a proposed edit awaiting approval and record the exact behavior observed",
+    "Determine what remains open when a source record is missing and who is expected to respond",
+    "Determine whether a demonstration result depends on administrator access that the proposed operating model does not assign to that role",
+    "Determine which configuration elements are necessary to reproduce the sample and whether any depend on an additional service",
+    "Determine whether an export preserves the decision date, current status and references to supporting material and can distinguish a superseded outcome from the current one",
+    "Determine how a restricted-access problem, missing source or failed export would be reported and by whom",
+    "Determine whether an unresolved question requires a follow-up demonstration, a review of written terms or a change to the proposed operating process before recommending to leadership"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Turn workflow needs into evaluation questions",
+        "section": "Turn workflow needs into evaluation questions"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Turn workflow needs into evaluation questions; semantic review verifies support",
+        "section": "Turn workflow needs into evaluation questions"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Test permissions and evidence traceability",
+        "section": "Test permissions and evidence traceability"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Test permissions and evidence traceability; semantic review verifies support",
+        "section": "Test permissions and evidence traceability"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Examine exceptions using representative samples",
+        "section": "Examine exceptions using representative samples"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Examine exceptions using representative samples; semantic review verifies support",
+        "section": "Examine exceptions using representative samples"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Compare supplier statements and support",
+        "section": "Compare supplier statements and support"
+      },
+      {
+        "id": "subsection-evidence",
+        "pass": true,
+        "message": "Cite assigned evidence in Compare supplier statements and support; semantic review verifies support",
+        "section": "Compare supplier statements and support"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "499a079886c12d66b4ea162684cc87a43395b99fb42bcda77b7224fbb3afcaeb",
+  "contentHash": "66819a22a7465fcbd77d21ef66999d2dc31e9d8cdf465e5434153ab63768e715",
+  "paragraphHashes": [
+    "229e041d783b38b37359c01cc7eed7ae2ba29eee73501814d1e121ef76cba8d6",
+    "d824408bbf389fd8e1c51942d58f190d078713e7cbc517bed9813fc9a060e386",
+    "2769810b468f3f382ef72c5ee022e08983cb459f6a68054231fd38cf6e2953bd",
+    "20673bcedba863dbd0c74aae73d7f26828ff226b378cad5831cb1584d4469999",
+    "d2aa5973efd9b2524d3a146b0a579eeffaded27b3752f16e3a26950ef5947ef9",
+    "696cdcf16f3c1b424f9ace6871fbace906e679308c6921089b66bd739579a357",
+    "318d602417a818bfca936a6f4927137573dd19ce60c4329dad7b6725d63b903c",
+    "7ca9b853fccce57b896bd93188d3a7b33e7b2a3090bcec29dc308f385c1d8d3c",
+    "5805635010d77286e48b484912eef352083dc4673f82caa4503b38da8afa83d2",
+    "320e09a87d3ca9c7c7a25ac1a88a819161df478b53fa1961cd4e72181755a21d",
+    "024d020668e71d40fe3ab4beaecd7c59647580c6653da027011542ba14b620ba",
+    "a1603f80b1de918ef93d3d37842ef4b68c6f8f4a237535d93b13f8016a3c8498",
+    "bba93631c4f1fd683ffb811cdccf3d154c5210cb25dd7a1e6edf123ee8cfb4ca",
+    "1e0c693bab2b5ca8f8100a30285cc05ee2801bb3ec9498e7046199e1b9c32300",
+    "ff85a5f3e68c54eeddf53fb8e4b468a0ac2ebea1e04bb8803dcb22da3bb099ba",
+    "dc0a96a5f24d53adafdd8f43e28c95894c076c7eb606d1fdb5b16ecfb98a57b3",
+    "c9d443af1abb63a66b54e76c6d3e6a2b87972a29400904b07417b4e6d60a59e3",
+    "6550f2a3dacd0c000ad5759ef722006774111db50359e9c3ad64086199a69d4f",
+    "237fe60057bcdd48d8d2134a2eabc14bb8613f21bc7698408dea4017c5e14dd5",
+    "c0d4f80094adbfafa5b7985ebfee1b9392dae0a5c0c39643a9a163be52805c04",
+    "f7e1bab215a1fa7b807b63cc533aed9f70d75615b61c7282af9b6032818bb226",
+    "a656fdbb591051ba115871df2f16d94e7d178459eb3752a9efb55b9f78e897fc",
+    "d1a8456544b64bcf1ea7dc2853d11593c27df2c542bb43a69f22ee5b436b43d7",
+    "4c91cc7f070151687c897b85d68bcef8528c9eef2a60b76b2ef99d306269ca36",
+    "3350b04420e43414a602a6f21a67396c77a1469258ba0b047c851de23da6a3d0",
+    "64b2df5fe76eb37f8c6a53cc7a1266f8a324bb4e294c0c92bef0d1eefb852021",
+    "b9ff3f76a52f7e0909ad6adb782a4c5f853c44a8ced0342530fb37dfdb1fb2e6",
+    "8b94cb7b73cd501ad239508ece6a812069c816ab535cabc200d45d68bf83ceca",
+    "56abf421038302f6db6f2e9e67027837f3ba2db9a258e302c94fcbd251c435b3",
+    "0d59c5cf76a2ef350f1d41007561fc6132d814b8952ecc0bc43ffc48b0893d7c",
+    "2b49441bb066efb37afb580310086263afc60247ef67ef321f6e8c00968024cc",
+    "c375e86f64c45b2b43a85d8638aff48a5daaab1fa57c1dd8977e40d2ad167c89",
+    "9ffeb3dbdf00082d0078a3885c8ab455a5a23f56370f2f5a1fd12e7340804f36"
+  ],
+  "outputContextHash": "2b33065f610d29925aea5e9a0933dfa58d41743bb1947047c33ba01d62b07ae4",
+  "reviewedAt": "2026-11-30T17:38:54.248Z",
+  "reviewer": "Configured independent chapter reviewer"
+}

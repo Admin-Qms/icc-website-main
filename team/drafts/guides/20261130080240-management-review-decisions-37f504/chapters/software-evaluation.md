@@ -72,7 +72,7 @@ Compare outcomes against criteria agreed before the demonstration. A participant
 
 ## Compare supplier statements and support
 
-A fair comparison records what each supplier says, what the team observed and what still needs confirmation. These are different forms of evidence. A supplier's description can help frame a test; an observed demonstration can show a particular path; a confirmed implementation arrangement depends on the agreed configuration, access model and responsibilities. Do not convert a promising statement into a claim that the organization's future installation will behave in a particular way.
+A comparison records what each supplier says, what the team observed and what still needs confirmation. These are different forms of evidence. A supplier's description can help frame a test; an observed demonstration can show a particular path; a confirmed implementation arrangement depends on the agreed configuration, access model and responsibilities. Do not convert a promising statement into a claim that the organization's future installation will behave in a particular way.
 
 The [ICC certification process page](https://isocertificationconsultants.ca/process/) describes a management review in its published certification process. It does not establish specific export formats, permissions or support commitments for an individual customer. Use the page as context for a conversation and request evidence for the exact behavior being evaluated. Keep the page's published description distinct from a supplier response about a proposed implementation.
 

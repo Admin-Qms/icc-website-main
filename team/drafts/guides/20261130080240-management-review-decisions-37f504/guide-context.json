@@ -53,6 +53,10 @@
     {
       "term": "Acceptance question",
       "definition": "A pre-agreed description of what a reviewer will look for, the scope of the evidence to be examined and the decision that follows an inconclusive or adverse result."
+    },
+    {
+      "term": "Evaluation lead",
+      "definition": "The role responsible for designing and conducting the software evaluation, framing workflow questions, coordinating demonstrations, recording observations and assigning follow-up for unresolved questions."
     }
   ],
   "roles": [
@@ -88,7 +92,12 @@
     "Records custodian",
     "Effectiveness verifier",
     "Authorized assessor",
-    "Authorized reviewer"
+    "Authorized reviewer",
+    "Evaluation lead",
+    "Site contributor",
+    "Information owner",
+    "Administrator",
+    "Supplier representative"
   ],
   "recordNames": [
     "Scope statement",
@@ -114,7 +123,11 @@
     "Effectiveness conclusion",
     "Assessment record",
     "Completion evidence",
-    "Effectiveness evidence"
+    "Effectiveness evidence",
+    "Evaluation record",
+    "Comparison table",
+    "Supplier statement",
+    "Test record"
   ],
   "example": {
     "label": "Illustrative example",
@@ -215,6 +228,26 @@
         "Determine whether a completed action with an inconclusive assessment needs further information or escalation rather than closure",
         "Determine who can authorize a revised action and what conditions must be confirmed before proceeding",
         "Determine whether a revised deadline is distinguishable from a decision to abandon or replace the action"
+      ]
+    },
+    {
+      "slug": "software-evaluation",
+      "title": "Evaluate decision tracking software",
+      "summary": "All six quality dimensions pass. The page covers evaluate decision tracking software within its assigned boundaries, addressing all four subsections (turn workflow needs into evaluation questions, test permissions and evidence traceability, examine exceptions using representative samples, compare supplier statements and support). Each subsection addresses the assigned workflow role (evaluation lead), inputs, decisions, records, exceptions and evaluation criteria. The three research sources are cited with appropriate caveats distinguishing the 2016 ISO APG educational guidance and the NIST laboratory example from universal requirements. The illustrative example in the first subsection is correctly labelled as hypothetical and describes neither an actual customer nor a verified supplier implementation. No unverified product features are asserted. No FAQ sections are present, which is correct because none are assigned. All cited URLs match the supplied research source URLs or the allowed internal site path. Terminology is consistent with the context glossary. No out-of-scope chapter content is introduced. No significant repetition or readability problems were found.",
+      "bodyHash": "707cbf7341bd747a7fe529e323e8e349261756c2cd561fb1557a5d29585d4d04",
+      "decisions": [
+        "Determine what a satisfactory demonstration would show and what remains unresolved if the demonstration cannot answer the evaluation question",
+        "Determine whether a demonstrated capability reflects the proposed configuration or a generic administrator setup and record unresolved requirements",
+        "Determine whether a permission arrangement appears to support the agreed access policy in the tested scenario",
+        "Determine which record is current, which is historical and who can explain a discrepancy",
+        "Determine how a restricted source is summarized for an action owner who cannot receive the underlying material",
+        "Determine whether a revised decision is distinguishable from a proposed edit awaiting approval and record the exact behavior observed",
+        "Determine what remains open when a source record is missing and who is expected to respond",
+        "Determine whether a demonstration result depends on administrator access that the proposed operating model does not assign to that role",
+        "Determine which configuration elements are necessary to reproduce the sample and whether any depend on an additional service",
+        "Determine whether an export preserves the decision date, current status and references to supporting material and can distinguish a superseded outcome from the current one",
+        "Determine how a restricted-access problem, missing source or failed export would be reported and by whom",
+        "Determine whether an unresolved question requires a follow-up demonstration, a review of written terms or a change to the proposed operating process before recommending to leadership"
       ]
     }
   ],
