@@ -34,7 +34,7 @@
     ]
   },
   "productionSlotId": "2026-W49-slot-1",
-  "stage": "ready-for-publication",
+  "stage": "locally-published",
   "pages": {
     "review-scope": {
       "hash": "dea80b225d74f535446c5ab7edfc5c96669ee85a5adb0c4cf67a65a4c2ad0ca0",
@@ -108,7 +108,7 @@
     }
   },
   "createdAt": "2026-11-30T08:02:40.875Z",
-  "updatedAt": "2026-11-30T18:28:45.687Z",
+  "updatedAt": "2026-11-30T18:29:15.205Z",
   "manifest": {
     "schemaVersion": 1,
     "topicId": "management-review-decisions",
@@ -3458,7 +3458,7 @@
     "reviewer": "Configured claude independent review",
     "reviewedAt": "2026-11-30T18:28:42.237Z"
   },
-  "generationCompletedAt": "2026-11-30T18:28:45.681Z",
+  "generationCompletedAt": "2026-11-30T18:29:14.772Z",
   "finalReport": {
     "pass": true,
     "checks": [
@@ -6418,5 +6418,123 @@
     ],
     "failures": [],
     "wordCount": 19915
+  },
+  "publishedFiles": [
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/guide.json",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/introduction.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/review-scope.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/input-evidence.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/leadership-decisions.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/action-accountability.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/effectiveness-verification.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/software-evaluation.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/history-migration.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/rollout-training.md",
+    "/workspace/icc-website-main/content/guides/management-review-decision-tracking-software/chapters/ongoing-review.md",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/management-review-decision-tracking-software.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/review-scope.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/input-evidence.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/leadership-decisions.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/action-accountability.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/effectiveness-verification.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/software-evaluation.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/history-migration.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/rollout-training.webp",
+    "/workspace/icc-website-main/public/images/guides/management-review-decision-tracking-software/ongoing-review.webp"
+  ],
+  "publishedManifest": {
+    "schemaVersion": 1,
+    "topicId": "management-review-decisions",
+    "slug": "management-review-decision-tracking-software",
+    "title": "Management review decision tracking software for Canadian operations",
+    "description": "A practical guide to management review decision tracking software: review inputs, leadership decisions, follow-up actions, effectiveness and implementation.",
+    "primaryKeyword": "management review decision tracking software",
+    "keywords": [
+      "management review decision tracking software",
+      "management review action records"
+    ],
+    "audience": "Canadian quality and operations teams",
+    "author": "ISO Certification Consultants Editorial Team",
+    "date": "2026-11-30",
+    "introductionFile": "introduction.md",
+    "chapters": [
+      {
+        "slug": "review-scope",
+        "file": "chapters/review-scope.md"
+      },
+      {
+        "slug": "input-evidence",
+        "file": "chapters/input-evidence.md"
+      },
+      {
+        "slug": "leadership-decisions",
+        "file": "chapters/leadership-decisions.md"
+      },
+      {
+        "slug": "action-accountability",
+        "file": "chapters/action-accountability.md"
+      },
+      {
+        "slug": "effectiveness-verification",
+        "file": "chapters/effectiveness-verification.md"
+      },
+      {
+        "slug": "software-evaluation",
+        "file": "chapters/software-evaluation.md"
+      },
+      {
+        "slug": "history-migration",
+        "file": "chapters/history-migration.md"
+      },
+      {
+        "slug": "rollout-training",
+        "file": "chapters/rollout-training.md"
+      },
+      {
+        "slug": "ongoing-review",
+        "file": "chapters/ongoing-review.md"
+      }
+    ],
+    "sources": [
+      {
+        "id": "icc-certification-process",
+        "title": "ISO certification process",
+        "publisher": "ISO Certification Consultants Inc.",
+        "url": "https://isocertificationconsultants.ca/process/",
+        "sourceType": "primary",
+        "retrievedAt": "2026-11-30T08:04:12.457649+00:00",
+        "supportedClaims": [
+          "ICC describes internal audit and management review as part of its certification process; its published description does not establish the configuration or behavior of a particular customer implementation."
+        ]
+      },
+      {
+        "id": "iso-apg-management-review",
+        "title": "ISO 9001 Auditing Practices Group: Policy, Objectives and Management Review",
+        "publisher": "ISO 9001 Auditing Practices Group",
+        "url": "https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-PolicyObjectivesManagementReview.pdf",
+        "sourceType": "primary",
+        "retrievedAt": "2026-11-30T08:04:12.457663+00:00",
+        "supportedClaims": [
+          "This 2016 educational auditing guidance discusses management review inputs, decisions and documented information; it is not endorsed ISO or IAF criteria or proof of the current standard edition.",
+          "The guidance describes management review outputs such as decisions about improvements, resources and plans, and notes that review records may take multiple forms."
+        ]
+      },
+      {
+        "id": "nist-management-review-outline",
+        "title": "Management Review Outline",
+        "publisher": "NIST Weights and Measures",
+        "url": "https://www.nist.gov/system/files/documents/2021/12/07/owm-mgmt-rev-outline-20211015.pdf",
+        "sourceType": "primary",
+        "retrievedAt": "2026-11-30T08:04:12.457666+00:00",
+        "supportedClaims": [
+          "The October 2021 NIST laboratory recognition outline lists previous management review outcomes, action status and effectiveness among report topics.",
+          "Its laboratory-specific example action plan includes an action description, assigned person, due date, completion and effectiveness evaluation; its laboratory recognition cadence is not a universal Canadian workplace requirement."
+        ]
+      }
+    ],
+    "capabilitySnapshotHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "researchSnapshotHash": "9df2a3aa5f0ea1b50e2eeacf3de691e5753a61dda39a655e029d4a735deac82c",
+    "productionSlotId": "2026-W49-slot-1",
+    "publishedAt": "2026-11-30T18:29:14.782Z"
   }
 }
