@@ -1,0 +1,20 @@
+{
+  "id": "review-scope",
+  "width": 1200,
+  "height": 675,
+  "sha256": "1879b1ff804c856465d4f413e6ed9307be9fb46b712bbd341c1ba1ea3f650fa3",
+  "source": "codex",
+  "sourceId": "e80c9d5956ead86efb47c6f6598d3f23fafce4eb4721689086a0e5efe618290e",
+  "inputHash": "e80c9d5956ead86efb47c6f6598d3f23fafce4eb4721689086a0e5efe618290e",
+  "alt": "quality lead studying production records beside an assembly line; authentic industrial setting, no readable text or logos",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "433de001f21c4c6eb632b89023553cf1ac4f28c44831ea7fdc84cd4a3c53d937",
+  "request": {
+    "id": "review-scope",
+    "scene": "quality lead studying production records beside an assembly line; authentic industrial setting, no readable text or logos",
+    "kind": "hero",
+    "alt": "quality lead studying production records beside an assembly line; authentic industrial setting, no readable text or logos",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: quality lead studying production records beside an assembly line; authentic industrial setting, no readable text or logos.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T18:09:28.028Z"
+}
