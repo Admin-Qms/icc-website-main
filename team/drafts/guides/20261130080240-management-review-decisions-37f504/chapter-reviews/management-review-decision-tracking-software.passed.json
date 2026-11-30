@@ -1,0 +1,131 @@
+{
+  "claims": "passed",
+  "scope": "passed",
+  "readability": "passed",
+  "links": "passed",
+  "repetition": "passed",
+  "faq": "passed",
+  "findings": [],
+  "summary": "The introduction page meets all six quality dimensions. All factual claims are supported by the supplied research sources and are cited with appropriate caveats distinguishing educational guidance from mandatory requirements. The page stays within its assigned scope (introducing the guide, its audience, an ordered chapter overview, and internal/primary links), with no unverified product promises or out-of-scope chapter content. The illustrative example is correctly labelled as hypothetical and references no real client or measured result. All three cited URLs match the supplied research source URLs; the internal path /process/ is an allowed site path. The ISO APG source is correctly described as a 2016 educational paper not endorsed by ISO or IAF. The NIST source is correctly scoped to laboratory recognition and not generalised to all Canadian manufacturers. The ICC source is correctly scoped to its published certification process description. No FAQ content appears, which is correct because no FAQ subsection is assigned to this introduction page. No significant repetition or readability problems were found. Terminology is consistent with the context glossary. The page is 1545 words against a 1500-word target, an acceptable variance.",
+  "glossary": [],
+  "roles": [
+    "Site contributor",
+    "Review owner",
+    "Leader",
+    "Action owner",
+    "Effectiveness assessor",
+    "Information owner"
+  ],
+  "recordNames": [
+    "Review record",
+    "Action record",
+    "Decision record",
+    "Controlled record"
+  ],
+  "decisions": [
+    "Determine whether the available records support a decision or whether an investigation is needed before a pilot can be authorized",
+    "Determine who supplies evidence, who is authorized to decide, and who will carry out follow-up",
+    "Agree what each participant needs to do and what evidence would answer the evaluation question before asking a supplier to demonstrate software",
+    "Agree who can hold expansion if a critical question remains unresolved and how the team will find an authorized fallback",
+    "Determine whether more evidence or another action is needed after reviewing the evidence of what occurred in the first cycle"
+  ],
+  "pass": true,
+  "deterministic": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "unresolved-marker",
+        "pass": true,
+        "message": "Resolve image and processing markers before review"
+      },
+      {
+        "id": "inline-image-provenance",
+        "pass": true,
+        "message": "Guide inline assets are not supported; use the managed hero image brief"
+      },
+      {
+        "id": "voice",
+        "pass": true,
+        "message": "All blocks use third-person voice"
+      },
+      {
+        "id": "fabricated-quotes",
+        "pass": true,
+        "message": "No fabricated quotes detected"
+      },
+      {
+        "id": "spelling",
+        "pass": true,
+        "message": "Use US spelling"
+      },
+      {
+        "id": "banned-filler",
+        "pass": true,
+        "message": "Remove banned filler"
+      },
+      {
+        "id": "single-h1",
+        "pass": true,
+        "message": "The page shell supplies H1"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: The operational problem",
+        "section": "The operational problem"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: How to use this guide",
+        "section": "How to use this guide"
+      },
+      {
+        "id": "subsection-coverage",
+        "pass": true,
+        "message": "Explain the assigned subsection with substantive content: Planning evaluation and implementation",
+        "section": "Planning evaluation and implementation"
+      },
+      {
+        "id": "useful-links",
+        "pass": true,
+        "message": "Each page needs at least one internal link (a site path or site URL) and one primary-source link"
+      }
+    ],
+    "failures": []
+  },
+  "glossaryVariantsIgnored": [],
+  "inputHash": "63bd072127d0c80c1b33c296dd80cd1cfd9236c30b133c2c69edc43bbbc372b2",
+  "contentHash": "a51ccd41c066cdac1b1773a97d6738f723f5c507730c7451252ccf98b4717e12",
+  "paragraphHashes": [
+    "b4e33a4f2d58fe827f7cdda681ec42c3a8bffff2fe72bd67d92ed866ec036046",
+    "9f8b500fe89e4cc05a7a0497d6c53f58bb6567f5457ff0f06329992452130bbc",
+    "33b52b4d74c99ceb3e11d7e8f220663674681910307956fd3f39483beb243435",
+    "3e3ed8685daecda88275690db667255e03cf00eac34e596a9474b3b5b67cad1e",
+    "901dc857ddbcf8e8df1554a5d829b2b78f5d680ba0e8fb9ddd559966a03a4865",
+    "d500d5a6c14c2ba94baaafd6b7553dd6b82d2a7f6e47612c5c1cc1627a157f31",
+    "cdc12bc579148103a6f2c2160e04c14e01a5ab05e9f3da3f0a150f19e5520b81",
+    "c1c0ea4341db501dc11ff4dcebe24b0fc2c16661dbb4ef3b42b0f992f8a8e0d6",
+    "69e32d09a4180522f8c2e6dfcb8b23cc42584a257c4bfad1594a3d5ff87429ae",
+    "f1e738161a7a4ec53202aac0ef3c844de52305b30c58a6922e517b890fc534b8",
+    "5fcf3dace740bc5881cd6f05695287044dcff6070abd4bc5748bd890f4f5c17a",
+    "c259ceec30cd1d5d52ea8dc19b03ee2e6db6b0ac0db1306193e41ea683f3818c",
+    "437593b6b7576396627eb524cbcb7f036f8f7385fe05b34194453c961d821ef3",
+    "9adc875d110465b8f435412d7f652635e8adac4b4f9a7ef52c7da25aa48b36d3",
+    "da6160b077b8c20d554ba6fb01ea9bae7009ebde432ac9821fb9e5fe404a3396",
+    "eabce7f76881a6b6bddbc8b1b53ee7222aeb749afc8088345a856c7a7159edfc",
+    "0124da23fbb341b2c78c5f88e69427fcf49b10529ae83b44828a6818ee715338",
+    "a3b59d5ddd1ae4a5b3811e0ff2d0635467c26b5b9980f454afb1e2084dcf6795",
+    "16acfa025e731fdc3fb16b57e01a2b593cd42fe5cca8ec424edaeee65728767f",
+    "4b64f939bdc35fcff0f89fb4d967d3b2eae9ab9ada0782ba843b16147be96d32",
+    "45bd1e59e7128430185d1fef4433dc93f799ed1a8d9c143fcfb9adfc45c93c2a",
+    "884bde2f2ad9730a8d20007e98fbb45560cbd998edcd775f8191c3cffb93b8cb",
+    "4d6c9c888899f0aef2f802fc262e25602273e91b3a7522ad27616fed3bce9108",
+    "1d252b6e74a95f5609a74c4c0da50c914ac099036e38962cd450b6b6eb3d3c73",
+    "0ffa82f7eff118ed3456ebd4eaf26e6a172e2ccc535ee9f489754bd48ceb39ca",
+    "dbbe36d16ad87d80f6209fcd998aa69abb30608cea0a9e6c50c592097100db93"
+  ],
+  "outputContextHash": "2beaf4545e5089d31df02bba8007b395808812c00c16862120debe104232be3c",
+  "reviewedAt": "2026-11-30T18:01:19.603Z",
+  "reviewer": "Configured independent chapter reviewer"
+}

@@ -105,7 +105,8 @@
     "Migration lead",
     "Rollout lead",
     "Records owner",
-    "Site leader"
+    "Site leader",
+    "Effectiveness assessor"
   ],
   "recordNames": [
     "Scope statement",
@@ -151,7 +152,8 @@
     "Expansion decision record",
     "Observation record",
     "Pilot record",
-    "Demonstration record"
+    "Demonstration record",
+    "Controlled record"
   ],
   "example": {
     "label": "Illustrative example",
@@ -348,6 +350,19 @@
         "Assign an owner and decide what evidence is needed before recommending implementation when a critical handoff or access question remains unresolved",
         "Agree who will receive outstanding questions and what evidence would resolve them before the session ends",
         "Record a follow-up demonstration as pending rather than treating the original as complete"
+      ]
+    },
+    {
+      "slug": "management-review-decision-tracking-software",
+      "title": "Management review decision tracking software for Canadian operations",
+      "summary": "The introduction page meets all six quality dimensions. All factual claims are supported by the supplied research sources and are cited with appropriate caveats distinguishing educational guidance from mandatory requirements. The page stays within its assigned scope (introducing the guide, its audience, an ordered chapter overview, and internal/primary links), with no unverified product promises or out-of-scope chapter content. The illustrative example is correctly labelled as hypothetical and references no real client or measured result. All three cited URLs match the supplied research source URLs; the internal path /process/ is an allowed site path. The ISO APG source is correctly described as a 2016 educational paper not endorsed by ISO or IAF. The NIST source is correctly scoped to laboratory recognition and not generalised to all Canadian manufacturers. The ICC source is correctly scoped to its published certification process description. No FAQ content appears, which is correct because no FAQ subsection is assigned to this introduction page. No significant repetition or readability problems were found. Terminology is consistent with the context glossary. The page is 1545 words against a 1500-word target, an acceptable variance.",
+      "bodyHash": "f7dfa6eaa223e37a1ef77ef7043b29f6760c5267d24f1e1ca2953111ab1ecab4",
+      "decisions": [
+        "Determine whether the available records support a decision or whether an investigation is needed before a pilot can be authorized",
+        "Determine who supplies evidence, who is authorized to decide, and who will carry out follow-up",
+        "Agree what each participant needs to do and what evidence would answer the evaluation question before asking a supplier to demonstrate software",
+        "Agree who can hold expansion if a critical question remains unresolved and how the team will find an authorized fallback",
+        "Determine whether more evidence or another action is needed after reviewing the evidence of what occurred in the first cycle"
       ]
     }
   ],
