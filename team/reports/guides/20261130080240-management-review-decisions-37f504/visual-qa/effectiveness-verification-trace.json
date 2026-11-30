@@ -1,0 +1,17 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed effectiveness-verification request",
+  "edit": "Edit this exact photograph. Add muted safety-orange high-visibility vests to every visible worker who lacks one. Keep all existing gloves and safety glasses. Make the clipboard paper blank and remove all text and logos. Preserve all people, machinery, setting, poses, lighting, palette and full wide frame.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-d4d439af-2a47-4147-8395-c1a146828ced.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/effectiveness-verification-attempt-0.png",
+      "sha256": "83c554836eba9fe94091e931bcf24a4399f4ba0f5545240e877dc58a2a04b229"
+    },
+    {
+      "source": "/workspace/generated_images/exec-66005d4c-b7ce-4792-a6cd-9a395fb6071e.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/effectiveness-verification-attempt-1.png",
+      "sha256": "6c4cf26ef7c78c1cf5e4e8ff7bd4e3b227d79f0f653b8337e24ad08f945fd1af"
+    }
+  ]
+}

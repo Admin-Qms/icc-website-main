@@ -1,0 +1,20 @@
+{
+  "id": "effectiveness-verification",
+  "width": 1200,
+  "height": 675,
+  "sha256": "680c57cfd1720e873431f014484588524deb0b2dc3b1c8d8bc66c6dcf957a419",
+  "source": "codex",
+  "sourceId": "6c4cf26ef7c78c1cf5e4e8ff7bd4e3b227d79f0f653b8337e24ad08f945fd1af",
+  "inputHash": "6c4cf26ef7c78c1cf5e4e8ff7bd4e3b227d79f0f653b8337e24ad08f945fd1af",
+  "alt": "inspector checking a completed inspection beside a production line; authentic industrial setting, no readable text or logos",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "bb8f4b72c65888c0977cf825ca472a148b1da878906f2be00f5e4dd2a36c04a1",
+  "request": {
+    "id": "effectiveness-verification",
+    "scene": "inspector checking a completed inspection beside a production line; authentic industrial setting, no readable text or logos",
+    "kind": "hero",
+    "alt": "inspector checking a completed inspection beside a production line; authentic industrial setting, no readable text or logos",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: inspector checking a completed inspection beside a production line; authentic industrial setting, no readable text or logos.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T18:18:54.666Z"
+}
