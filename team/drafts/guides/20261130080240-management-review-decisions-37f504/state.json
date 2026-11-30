@@ -56,10 +56,17 @@
       "readTime": 11,
       "status": "written",
       "checkpointedAt": "2026-11-30T15:22:39.385Z"
+    },
+    "action-accountability": {
+      "hash": "d271fd3f0c3a751291f98ae4aa8f3bfbcb6362ec242ae8c6344efea5de158353",
+      "wordCount": 2034,
+      "readTime": 11,
+      "status": "written",
+      "checkpointedAt": "2026-11-30T15:28:17.194Z"
     }
   },
   "createdAt": "2026-11-30T08:02:40.875Z",
-  "updatedAt": "2026-11-30T15:22:55.165Z",
+  "updatedAt": "2026-11-30T15:28:17.196Z",
   "manifest": {
     "schemaVersion": 1,
     "topicId": "management-review-decisions",
