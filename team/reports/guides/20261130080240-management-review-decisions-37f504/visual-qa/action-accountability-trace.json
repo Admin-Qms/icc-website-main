@@ -1,0 +1,17 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed action-accountability request",
+  "edit": "Edit this exact photograph. Add muted safety-orange high-visibility vests to every worker who lacks one. Put clearly visible dark work gloves on both hands of the central man holding the clipboard and the central woman pointing. Cover all fingers and palms. Make the clipboard paper blank and remove all text and logos. Preserve all people, safety glasses, machinery, setting, poses, lighting, palette and full wide frame.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-6702e5f5-a35a-4151-94f1-24fe3f0e8743.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/action-accountability-attempt-0.png",
+      "sha256": "c727dcffb6ba9c60ceb108041cff6c6dc6e7c9324032b01c42be470e30cd9da9"
+    },
+    {
+      "source": "/workspace/generated_images/exec-208506f0-1831-4258-babd-306bea61f773.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/action-accountability-attempt-1.png",
+      "sha256": "523c52f39227716e740fb71e20ee13bf1f1054ca399c32a7eea7330fc639bd52"
+    }
+  ]
+}

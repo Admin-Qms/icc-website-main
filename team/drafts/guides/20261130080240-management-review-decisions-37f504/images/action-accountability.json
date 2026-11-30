@@ -1,0 +1,20 @@
+{
+  "id": "action-accountability",
+  "width": 1200,
+  "height": 675,
+  "sha256": "0cf530a8db888f8e590fbf91f5475bffae6c76ec55e1f28b57527a19cbd17892",
+  "source": "codex",
+  "sourceId": "523c52f39227716e740fb71e20ee13bf1f1054ca399c32a7eea7330fc639bd52",
+  "inputHash": "523c52f39227716e740fb71e20ee13bf1f1054ca399c32a7eea7330fc639bd52",
+  "alt": "production team lead assigning follow-up beside a fabrication station; authentic industrial setting, no readable text or logos",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "262f1468e80b38cb2c1adb43736852f67f9a93980b7f821b80934f747699b639",
+  "request": {
+    "id": "action-accountability",
+    "scene": "production team lead assigning follow-up beside a fabrication station; authentic industrial setting, no readable text or logos",
+    "kind": "hero",
+    "alt": "production team lead assigning follow-up beside a fabrication station; authentic industrial setting, no readable text or logos",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: production team lead assigning follow-up beside a fabrication station; authentic industrial setting, no readable text or logos.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-11-30T18:17:08.156Z"
+}
