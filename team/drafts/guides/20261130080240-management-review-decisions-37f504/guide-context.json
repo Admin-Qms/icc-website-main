@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "topicId": "management-review-decisions",
+  "glossary": [
+    {
+      "term": "Review owner",
+      "definition": "The role coordinating the defined management review process."
+    },
+    {
+      "term": "Action owner",
+      "definition": "The role accountable for carrying an assigned action forward."
+    }
+  ],
+  "roles": [
+    "Quality owner",
+    "Process owner",
+    "Operator"
+  ],
+  "recordNames": [],
+  "example": {
+    "label": "Illustrative example",
+    "description": "An unnamed Canadian manufacturer considers how to record a leadership decision and follow its actions through a review cycle; all situations and records are hypothetical."
+  },
+  "reviewedChapters": [],
+  "researchHash": "e95a5fc85532137517e42c8912a6ed9bd8c3d13108bc399cf1773119c2503d26"
+}
