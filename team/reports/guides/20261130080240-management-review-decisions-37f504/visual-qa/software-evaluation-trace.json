@@ -1,0 +1,17 @@
+{
+  "status": "nonauthoritative visual QA",
+  "initial": "exact managed software-evaluation request",
+  "edit": "Edit this exact photograph. Add muted safety-orange high-visibility vests to all visible workers who lack them, and make the open binder pages completely blank with no writing, diagrams or markings. Preserve all people, gloves, safety glasses, machinery, setting, poses, lighting, palette and full wide frame. No logos or text.",
+  "artifacts": [
+    {
+      "source": "/workspace/generated_images/exec-e288d204-b2e5-44bb-837b-7fc4d5bbf2bd.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/software-evaluation-attempt-0.png",
+      "sha256": "901cfd93cbf566b78b6cb96a43f73016fe6b5799acd6b41f254136f721792cbd"
+    },
+    {
+      "source": "/workspace/generated_images/exec-9d7f52b7-8143-4be0-bd97-2b9b139059db.png",
+      "qa": "team/reports/guides/20261130080240-management-review-decisions-37f504/visual-qa/software-evaluation-attempt-1.png",
+      "sha256": "97b064435a41f082b1052e9bd2fc9361b3b95c7359a836863c8bc026552d417f"
+    }
+  ]
+}
