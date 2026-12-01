@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "ba1f57f9c901286d0270722ad03f8e441515d1331ae566065ff216fd3d4a8d31",
+  "source": "codex",
+  "sourceId": "07314e40765c77e19df845e4d2374c7e582302441a53a000c36e0e70e4a93af4",
+  "inputHash": "07314e40765c77e19df845e4d2374c7e582302441a53a000c36e0e70e4a93af4",
+  "alt": "A sanitation technician in a hairnet and protective clothing cleaning a stainless steel food processing machine on a production line",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "f0669f485a60e9e013a9918ffba0108e0f4d818547891b1278a5234e7cfcf3b3",
+  "request": {
+    "id": "inline-1",
+    "scene": "A sanitation technician in a hairnet and protective clothing cleaning a stainless steel food processing machine on a production line",
+    "kind": "inline",
+    "alt": "A sanitation technician in a hairnet and protective clothing cleaning a stainless steel food processing machine on a production line",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A sanitation technician in a hairnet and protective clothing cleaning a stainless steel food processing machine on a production line.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-01T15:32:31.208Z"
+}
