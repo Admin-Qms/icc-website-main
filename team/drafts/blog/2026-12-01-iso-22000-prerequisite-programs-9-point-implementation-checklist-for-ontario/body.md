@@ -38,8 +38,6 @@ Environmental monitoring, where appropriate, should answer a defined question ab
 
 > **Important:** A report from a service provider is an input to the plant's process, not a replacement for deciding and recording the response to a relevant finding.
 
-A useful review asks whether findings reach the people who can act. For example, a maintenance issue at a building entry may require a different response from a hygiene concern inside a production area. Record the decision, the action owner and how completion will be checked.
-
 ## 3. Set personnel hygiene and competence expectations
 
 Define the hygiene practices needed for the areas and tasks people perform. The program may address entry arrangements, protective clothing, hand hygiene and behavior around exposed product, as appropriate to the facility. Contractors and visitors who enter controlled areas need instructions that fit their access and activities.
@@ -47,8 +45,6 @@ Define the hygiene practices needed for the areas and tasks people perform. The 
 **Training should connect the rule to the actual task.** An employee needs to know where the applicable instruction is located, what to do if a condition cannot be met and whom to notify. The organization should determine the competence needed for relevant food safety work and keep the evidence required by its system.
 
 A signature on a training sheet can record participation, but it may not answer whether the person can apply the instruction at the workstation. Observation, discussion or another suitable assessment can help a supervisor identify a gap. Any reassessment should reflect the role, the change and the organization's arrangements.
-
-For a new temporary worker, an effective handoff includes the access rules for the assigned area and a clear contact for questions. If a visitor's planned route changes, the responsible person should consider whether different protective clothing or access restrictions apply before entry.
 
 ## 4. Control suppliers and incoming ingredients
 
@@ -78,8 +74,6 @@ A label check is meaningful only when the correct approved information is availa
 
 **Illustrative example:** An unnamed plant introduces a revised ingredient specification. The responsible team reviews the information against its product and label controls before the material is used. This is a hypothetical decision path; the exact assessment depends on the product and applicable legal requirements.
 
-Do not treat an allergen program as a standalone form owned by one department. Purchasing, production, sanitation and label control may each hold information needed for the assessment. A change notification should identify who reviews those interfaces and how the decision is communicated.
-
 ## 7. Link identification and traceability records
 
 Determine how the plant identifies materials and finished products through its process, including the records needed to connect relevant inputs and outputs. The method should work during the activity, not only when someone later assembles a report. Responsibilities for recording, reviewing and retrieving information need to be clear.
@@ -93,8 +87,6 @@ If a record is missing or an identifier is unclear, the organization should foll
 For each program, identify the approved instruction, its owner and the information people need at the point of use. A document list can help locate the current version, but the review should also check whether an obsolete copy remains in use. Make responsibilities for approval and communication clear before a change takes effect.
 
 **Review frequency should follow applicable requirements and the organization's own assessment.** Product changes, equipment modifications, supplier information, verification results or incidents may also make an earlier review necessary. A calendar entry alone cannot show whether the program remains suitable after a significant change.
-
-The food safety team should identify how changes are assessed across programs. For example, new equipment may affect maintenance, cleaning instructions, employee training and measurement arrangements. Record the decision and owners so that the production team can see when the related actions are complete.
 
 ## 9. Verify that the programs work as intended
 
