@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "0225e4f3153cd21d41a373c06ecb6366976b99ee57821ee18a1d02b3edb6050b",
+  "source": "codex",
+  "sourceId": "f0e298f2813022a7049254428c539e448a606ccd088dbebb0a38db10ec61c9fb",
+  "inputHash": "f0e298f2813022a7049254428c539e448a606ccd088dbebb0a38db10ec61c9fb",
+  "alt": "ISO 22000 Prerequisite Programs: 9-Point Implementation Checklist for Ontario Food Manufacturers",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "a463dd9d3fdf100c4a9c983a2b1037134bfdbb86bfd912626d0c0d8610999802",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iso 22000 prerequisite programs examples",
+    "kind": "hero",
+    "alt": "ISO 22000 Prerequisite Programs: 9-Point Implementation Checklist for Ontario Food Manufacturers",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iso 22000 prerequisite programs examples.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-01T15:31:14.620Z"
+}
