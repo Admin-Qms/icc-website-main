@@ -223,13 +223,28 @@ async function pickKeyword() {
     else if (isExcludedTopic(result.title)) problem = "AS9100 and ISO 27001 are not covered on the blog.";
     else if (result.slug.length < 6) problem = "The title is too short to form a URL.";
     else if (slugExists(result.slug)) problem = `The title produces the URL "${result.slug}", which is already published. Use a different title.`;
-    else if (typeof result.metaDescription !== 'string' || result.metaDescription.length < 120 || result.metaDescription.length > 160) problem = 'The meta description must contain 120–160 characters before it becomes fixed metadata.';
-    else if (!keywordCovered(queued, result.metaDescription)) problem = 'The meta description must cover the primary keyword.';
-    else if (!require('./contentQA').checkVoice([{ _type: 'block', children: [{ text: result.metaDescription }] }]).pass) problem = 'The meta description must not use first-person voice.';
     else {
-      result.primaryKeyword = queued;
-      problem = "";
-      break;
+      const problems = [];
+      if (!keywordCovered(queued, result.title)) {
+        problems.push(`The title must cover "${queued}". Include the significant words in a natural headline.`);
+      }
+      const description = result.metaDescription;
+      if (typeof description !== "string") {
+        problems.push("The meta description must be text with 120–160 characters.");
+      } else {
+        if (description.length < 120 || description.length > 160) {
+          problems.push(`The meta description must contain 120–160 characters (received ${description.length}).`);
+        }
+        if (!keywordCovered(queued, description)) problems.push("The meta description must cover the primary keyword.");
+        if (!require("./contentQA").checkVoice([{ _type: "block", children: [{ text: description }] }]).pass) {
+          problems.push("The meta description must not use first-person voice.");
+        }
+      }
+      problem = problems.join(" ");
+      if (!problem) {
+        result.primaryKeyword = queued;
+        break;
+      }
     }
     log("keywordResearcher", "pick-rejected", problem);
   }
