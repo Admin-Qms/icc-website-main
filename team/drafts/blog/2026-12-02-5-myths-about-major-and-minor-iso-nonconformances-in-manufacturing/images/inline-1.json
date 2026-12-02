@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "2c7dcfa758d847dc75d2f84dd7d5fbd81008eacd617c94cf0f830fb127458c1a",
+  "source": "codex",
+  "sourceId": "6b7cd7a5a7dfaac212225d9ff5051a7639d6f0e5958b6339f7abae8415862fdc",
+  "inputHash": "6b7cd7a5a7dfaac212225d9ff5051a7639d6f0e5958b6339f7abae8415862fdc",
+  "alt": "A quality auditor in safety glasses and a high-visibility vest examines an inspection instrument beside a manufacturing production line",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "bf51800e066ca30414a4cc18e03a860cd5a4e70c55a9ff4a55860f6e877e22ac",
+  "request": {
+    "id": "inline-1",
+    "scene": "A quality auditor in safety glasses and a high-visibility vest examines an inspection instrument beside a manufacturing production line",
+    "kind": "inline",
+    "alt": "A quality auditor in safety glasses and a high-visibility vest examines an inspection instrument beside a manufacturing production line",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A quality auditor in safety glasses and a high-visibility vest examines an inspection instrument beside a manufacturing production line.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-02T17:00:58.291Z"
+}
