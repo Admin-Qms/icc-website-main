@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "380e14382f101ed6d21a82ce50fe307f526e09fcdd95da1788831965c2231f4a",
+  "source": "codex",
+  "sourceId": "299adc7768371db97fea8b466ba270bdd1a480cf9ff4d44d14b7dd5dbbb9c398",
+  "inputHash": "299adc7768371db97fea8b466ba270bdd1a480cf9ff4d44d14b7dd5dbbb9c398",
+  "alt": "5 Myths About Major and Minor ISO Nonconformances in Manufacturing.",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "c5b7b48f9c4e16138ce1fea1f9d065c608b97c25181c352bfe3810f9832a5d44",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iso nonconformance major vs minor",
+    "kind": "hero",
+    "alt": "5 Myths About Major and Minor ISO Nonconformances in Manufacturing.",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iso nonconformance major vs minor.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-02T16:58:40.901Z"
+}
