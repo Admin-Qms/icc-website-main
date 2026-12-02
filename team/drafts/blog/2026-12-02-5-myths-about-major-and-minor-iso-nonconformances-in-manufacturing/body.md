@@ -32,8 +32,6 @@ Correction and corrective action answer different questions. Correction addresse
 
 **Do not confuse a completed task with a proven effective action.** If the response is to revise an instruction, evidence of the revision alone may not establish that the people performing the work can access and use it. The organization should decide what follow-up is appropriate to the cause and the process.
 
-A simple response can be sufficient for a limited issue when supported by the facts. An owner, a documented decision and an effectiveness check appropriate to the finding are more useful than an extensive form filled with assumptions. If the investigation reveals a wider issue, the response should reflect the additional evidence.
-
 A practical response can follow these steps:
 
 - **Contain the immediate issue.** Identify any affected work or product and apply the organization's existing control process.
@@ -64,8 +62,6 @@ Auditors evaluate evidence against criteria; they may need additional informatio
 A difference in interpretation is not resolved by choosing the label that feels least disruptive. Ask the auditor to explain the criterion, the objective evidence, the extent of the observed gap and the rule used for classification. If the organization believes a finding is factually incorrect, it should use the audit or certification body's established process to raise that concern.
 
 > **Important:** A finding should describe what was observed against an applicable requirement. A proposed action or a statement about an employee's intentions is not a substitute for evidence.
-
-An internal audit team should also define how it records and communicates findings. Its categories may serve the organization's own management process and should not be presented as identical to a certification body's grades unless the governing criteria actually align. Consistent wording helps the process owner understand what needs investigation.
 
 **Illustrative example:** An unnamed fabricator finds that a record mentioned during an audit was stored in a different controlled location. The auditor reviews the record and confirms whether it applies to the activity sampled before finalizing the finding. The example is hypothetical; the outcome depends on the actual criteria and evidence.
 
@@ -99,13 +95,9 @@ The [six-stage certification process](/process) gives context for the wider cert
 
 ## Keep findings and follow-up visible
 
-A quality manager may need to coordinate production, maintenance, purchasing and management for one finding. A clear owner can keep those handoffs moving, but each action still needs someone with the authority and information to carry it out. Review open actions at a suitable interval and escalate a missed commitment through the organization's process.
-
 When a finding concerns a controlled instruction, keep the approved revision and the communication or training evidence linked to the investigation. When it concerns a supplier, retain the relevant supplier response and the manufacturer's own review. The evidence should explain the decision without implying that an external party accepted the finding or action unless that acceptance actually occurred.
 
 A review should also distinguish status from effectiveness. A task can be marked complete because a procedure was updated; an effectiveness check asks whether the updated process works in the intended conditions. Agree the evidence needed for that check before the action is closed, and record the result.
-
-An internal audit can later examine whether the revised process is operating as planned. That follow-up should have a defined scope and an appropriately impartial reviewer. It is not a reason to delay an immediate response to a nonconforming product or a customer concern.
 
 ## Frequently Asked Questions
 

@@ -1,10 +1,10 @@
-# Brief: 5 ISO Nonconformance Myths That Derail Quality Systems in Ontario Manufacturing
+# Brief: 5 Myths About Major and Minor ISO Nonconformances in Manufacturing.
 
-Write the article as `body.md` in this folder, then publish it with `node team/pm.js blog publish --fixture drafts/blog/2026-12-02-5-iso-nonconformance-myths-that-derail-quality-systems-in-ontario-manufacturing/draft.json`.
+Write the article as `body.md` in this folder, then publish it with `node team/pm.js blog publish --fixture drafts/blog/2026-12-02-5-myths-about-major-and-minor-iso-nonconformances-in-manufacturing/draft.json`.
 
 ## The article
 
-- **Title (fixed):** 5 ISO Nonconformance Myths That Derail Quality Systems in Ontario Manufacturing
+- **Title (fixed):** 5 Myths About Major and Minor ISO Nonconformances in Manufacturing.
 - **Meta description (fixed):** Understand major vs minor nonconformances in ISO 9001. Learn classification rules, corrective action requirements, and audit reporting standards.
 - **Primary keyword (the topic):** iso nonconformance major vs minor
 - **Related topics to cover (not phrases to insert):** Classification and severity levels; Documentation and evidence requirements; Corrective action timelines; Audit reporting standards; Real-world manufacturing examples
