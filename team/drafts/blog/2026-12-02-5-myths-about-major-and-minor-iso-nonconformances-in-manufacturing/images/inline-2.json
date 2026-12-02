@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "33342e5aa594c7854a400a6fd919b1de50193742beb3d8b33caaca10bd5d3cda",
+  "source": "codex",
+  "sourceId": "9bff7c8cd6f747cd01961d1a9eb0170de86e3a5857b6e9f0275d24b6a44bcd85",
+  "inputHash": "9bff7c8cd6f747cd01961d1a9eb0170de86e3a5857b6e9f0275d24b6a44bcd85",
+  "alt": "A manufacturing quality specialist in safety glasses and a high-visibility vest checks a machined component at an inspection station",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "8bc909bc9d7adacdf35734a839263cc226ca044d7a786d9b98e5d72e1f907b6f",
+  "request": {
+    "id": "inline-2",
+    "scene": "A manufacturing quality specialist in safety glasses and a high-visibility vest checks a machined component at an inspection station",
+    "kind": "inline",
+    "alt": "A manufacturing quality specialist in safety glasses and a high-visibility vest checks a machined component at an inspection station",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A manufacturing quality specialist in safety glasses and a high-visibility vest checks a machined component at an inspection station.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-02T17:03:09.450Z"
+}
