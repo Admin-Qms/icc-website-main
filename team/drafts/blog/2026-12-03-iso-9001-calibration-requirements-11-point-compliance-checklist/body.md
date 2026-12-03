@@ -4,7 +4,7 @@
 > - Keep identification, status, results and follow-up evidence connected to the device and its intended use.
 > - When a device is unsuitable, assess previous results and affected product under the organization's process.
 
-A measuring instrument can be available at a workstation and still be unsuitable for the decision being made. Calibration requirements in an ISO 9001 manufacturing system start with the measurement: what must be verified, how reliable the result needs to be and whether the equipment can support that result.
+A shared gauge can pass its scheduled check yet be used for two acceptance decisions with different tolerances. The quality team needs to know whether its verified capability supports both uses before an operator relies on either result. Calibration requirements in an ISO 9001 manufacturing system start with that intended measurement and its criteria.
 
 This checklist helps a manufacturer organize its equipment controls and evidence. It does not prescribe one calibration interval, laboratory accreditation rule or record-retention period for every device. Customer, regulatory and organizational requirements may add obligations to the applicable quality management system criteria.
 
@@ -24,7 +24,7 @@ The person responsible for the process should be able to explain the required ca
 
 Give relevant equipment a way to be distinguished from other devices. A register can include a unique identifier, location, responsible owner, intended use and the current control status. The identifier on a record should match the instrument being used or stored.
 
-Include portable and shared equipment in the review. A device that moves between departments can be missed if each team assumes another team owns its schedule. Assign responsibility for changes in location, removal from service and replacement.
+Include portable and shared equipment in the review. A gauge that moves between inspection and production can be missed if neither team owns its schedule. Assign a custodian to record its location, restrictions and removal from service; a fixed workstation instrument can instead be linked to that station and its owner.
 
 **Illustrative example:** An unnamed Ontario machine shop uses a shared measuring instrument at several stations. The quality team records its identifier, assigns a custodian and defines how users check its status before use. This is a hypothetical example; the actual controls depend on the device and intended measurement.
 
@@ -36,11 +36,13 @@ The organization should determine the required measurement capability and the cr
 
 > **Important:** Calibration, verification and adjustment are different activities. A calibration result describes a relationship between indications and reference values; it does not automatically establish that a device meets the user's acceptance criteria.
 
-When the standard requires measurement traceability, or the organization considers it essential to confidence in valid results, the applicable arrangements for references, identification, safeguarding and handling need attention. Confirm the wording of the edition and requirements that apply to the organization's system rather than relying on a generic checklist.
+When traceability is required or essential to confidence in valid results, identify the reference used and preserve the device identification, safeguarding and handling arrangements that support that result. Confirm the wording of the edition and requirements that apply to the organization's system rather than relying on a generic checklist.
 
 ## 4. Set and review calibration or verification intervals
 
 The organization should establish when the relevant control is performed and review whether the interval remains appropriate. Consider the instrument's use, stability, environment, history, manufacturer information and any customer or legal conditions. The interval is a decision supported by those factors, not an automatic one-year rule for every device.
+
+**Illustrative example:** An unnamed manufacturer finds that a portable gauge has repeatedly required adjustment at its scheduled checks. Its quality team reviews the interval, usage and results before deciding whether a shorter interval or another action is warranted. This example is hypothetical; the actual decision depends on evidence and applicable requirements.
 
 A schedule needs an owner and a response for overdue equipment. The status should be visible to the person who might use the device, and the plant should define what happens when a scheduled service cannot be completed. Moving a date in a calendar is not by itself evidence that the instrument remains suitable.
 
@@ -57,13 +59,13 @@ A manufacturer may use an external provider or perform suitable work internally,
 
 The [ISO/IEC 17025:2017 standard page](https://www.iso.org/standard/66912.html) describes the standard for the competence of testing and calibration laboratories. The [International Laboratory Accreditation Cooperation](https://ilac.org/) provides information about laboratory accreditation and its international arrangements. When evaluating an accredited provider, check the actual scope for the measurement, range and capability needed.
 
-A quotation or certificate should be reviewed against the intended service. Confirm what will be measured, the relevant range, the reference arrangements and the information the organization needs back. If work is performed internally, identify the people, reference equipment, method and records needed to support the result.
+A job shop seeking a service for an internal bore measurement should check that the laboratory scope covers that measurement and its required range; a high-volume line may need to assess a different instrument and range. Confirm the reference arrangements and the information needed back before the work is ordered. If work is performed internally, identify the people, reference equipment, method and records needed to support the result.
 
 **Accreditation is not a substitute for checking scope.** A laboratory may be accredited for some activities but not the specific calibration a manufacturer needs. The organization remains responsible for determining whether the selected service supports its measurement decision.
 
 ## 6. Define methods and acceptance criteria
 
-Document the method or otherwise make the necessary instructions available to the person performing or reviewing the work. The arrangement should identify the instrument, relevant measurement points, reference resources and acceptance criteria appropriate to the intended use. Where an external provider performs the work, agree which decisions belong to the provider and which remain with the manufacturer.
+The person reviewing a caliper report needs its identifier, the measurement points tested and the limits for the actual production decision. Make the method and those criteria available to the reviewer, together with the reference resources relevant to the work. Where an external provider performs the work, agree which decisions belong to the provider and which remain with the manufacturer.
 
 A calibration result can show an error or correction at a measurement point. The manufacturer should compare the available result with the criterion applicable to its process and determine whether the device can be used. If the information is insufficient for that decision, obtain clarification rather than treating the document's presence as acceptance.
 
@@ -120,4 +122,4 @@ Before the next production or audit review, confirm that the team can answer the
 - Where are the method, acceptance criteria and service results available to the reviewer?
 - Can the organization assess the effect of an unreliable device on prior results and affected product?
 
-Calibration schedules, device status and follow-up actions can be difficult to coordinate when records are scattered across a plant. ISO Certification Consultants' compliance management software helps organize equipment information and actions; [book a demo](/contact/) to see how the team could keep those decisions visible.
+When a portable gauge moves between stations, the next operator needs to see its current status and whether its approved range fits the planned acceptance check. ISO Certification Consultants' compliance management software helps organize equipment information and actions; [book a demo](/contact/) to explore that handoff.
