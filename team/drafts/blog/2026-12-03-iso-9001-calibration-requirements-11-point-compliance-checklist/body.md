@@ -115,11 +115,11 @@ An internal review can follow a sample from the measurement requirement to the i
 
 ## Quick-reference review
 
-Before the next production or audit review, confirm that the team can answer these questions:
+Confirm these points before review:
 
-- Which measurements support product or process conformity, and what equipment is used?
-- Who owns the equipment status, interval decision and follow-up when a device is unsuitable?
-- Where are the method, acceptance criteria and service results available to the reviewer?
-- Can the organization assess the effect of an unreliable device on prior results and affected product?
+- Which measurements establish conformity, and which devices support them?
+- Who owns status, intervals and follow-up for unsuitable devices?
+- Where can reviewers find methods, criteria and service results?
+- How will an unreliable device affect prior results and product?
 
 When a portable gauge moves between stations, the next operator needs to see its current status and whether its approved range fits the planned acceptance check. ISO Certification Consultants' compliance management software helps organize equipment information and actions; [book a demo](/contact/) to explore that handoff.
