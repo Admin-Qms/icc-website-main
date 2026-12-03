@@ -37,6 +37,7 @@ const { hasLLMKey } = require("../shared/claude");
 
 const MAX_REWRITES = 2; // targeted patch passes before the run gives up
 const MAX_INLINE_IMAGES = 2;
+const MAX_BLOG_BRIEF_WORDS = 2100;
 
 // The Markdown posts are the record of what has been published — there is no
 // separate published-articles.json to keep in step.
@@ -159,6 +160,7 @@ function savePreview(post) {
 
 async function publishDaily(options = {}) {
   const { dryRun = false, force = false, fixture = null, textOnly = false } = options;
+  const cloudRun = process.env.ICC_CLOUD_ROUTINE === "1";
   const startTime = Date.now();
   const date = todayLocal();
   log("contentManager", "pipeline-v3", `starting daily blog publish${dryRun ? " (dry run)" : ""}${fixture ? ` from ${fixture}` : ""}`);
@@ -175,7 +177,7 @@ async function publishDaily(options = {}) {
 
   try {
     ensureDirs();
-    if (process.env.ICC_CLOUD_ROUTINE === '1') {
+    if (cloudRun) {
       if (!fixture) return fail('Cloud session requires a saved draft fixture; API writing is disabled');
       const saved = JSON.parse(fs.readFileSync(path.resolve(fixture), 'utf8'));
       if (saved.slotDate !== date) return fail('Saved blog slot is expired or missing; prepare the current Toronto daily slot');
@@ -196,6 +198,16 @@ async function publishDaily(options = {}) {
 
     if (fixture) {
       ({ keywordBrief, article, hero: localHero } = loadFixture(fixture));
+      if (cloudRun) {
+        const wordCount = countWords(normalizeBody(article.body, article.title));
+        const excess = wordCount - MAX_BLOG_BRIEF_WORDS;
+        if (excess > 0) {
+          return fail(`Draft is ${wordCount.toLocaleString("en-US")} words, ${excess.toLocaleString("en-US")} over the ${MAX_BLOG_BRIEF_WORDS.toLocaleString("en-US")}-word brief limit. Shorten the draft before review or images.`, {
+            wordCount,
+            maxWords: MAX_BLOG_BRIEF_WORDS,
+          });
+        }
+      }
       context = await contextLoader.loadContext(keywordBrief);
       log("contentManager", "draft", `"${article.title}" — ${article.wordCount} words`);
 
@@ -689,7 +701,7 @@ async function prepareBrief(options = {}) {
     `- **Article type:** ${type} — ${ARTICLE_STRUCTURES[type] || ARTICLE_STRUCTURES["deep-guide"]}`,
     `- **Search intent:** ${keywordBrief.searchIntent || "informational"}`,
     `- **Target city, if one fits:** ${keywordBrief.targetCity || "none — Ontario in general"}`,
-    `- **Length:** 1,800-2,100 words`,
+    `- **Length:** 1,800-${MAX_BLOG_BRIEF_WORDS.toLocaleString("en-US")} words`,
     "",
     "### Section outline",
     "",
