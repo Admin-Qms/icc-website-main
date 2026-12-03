@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "1e7671075d4def60c39c595c2f70b13a48037d89e2fadba149c1a7fc479ef886",
+  "source": "codex",
+  "sourceId": "cc138bf69963c7e13f2b0627edbf3597e70929f0a4889dc9476305032bd210dc",
+  "inputHash": "cc138bf69963c7e13f2b0627edbf3597e70929f0a4889dc9476305032bd210dc",
+  "alt": "ISO 9001 Calibration Requirements: 11-Point Compliance Checklist for Manufacturers",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "894cbf7aa9d4cf1559456447a597d0329a57fccbaa1ceb31fe9adf194e9e93ef",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to calibration requirements iso 9001 manufacturing",
+    "kind": "hero",
+    "alt": "ISO 9001 Calibration Requirements: 11-Point Compliance Checklist for Manufacturers",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to calibration requirements iso 9001 manufacturing.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-03T09:16:04.431Z"
+}
