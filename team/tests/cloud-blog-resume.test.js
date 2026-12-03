@@ -39,3 +39,25 @@ test('cloud publication refuses an expired slot and never invokes an API writer 
   const absent = await manager.publishDaily({ dryRun: true });
   assert.equal(absent.success, false); assert.match(absent.reason, /fixture|session/i);
 });
+
+test('the 2,120-word cloud draft is stopped before review or image work', async () => {
+  const folder = path.join(process.env.BLOG_DRAFT_DIR, `${date}-calibration-budget`);
+  fs.mkdirSync(folder, { recursive: true });
+  const fixture = path.join(folder, 'draft.json');
+  const body = Array(2120).fill('calibration').join(' ') + '\n\n[IMAGE: Technician checks a gauge.]';
+  fs.writeFileSync(path.join(folder, 'body.md'), body);
+  fs.writeFileSync(fixture, JSON.stringify({
+    title: 'ISO 9001 Calibration Requirements: 11-Point Compliance Checklist for Manufacturers',
+    primaryKeyword: 'iso 9001 calibration requirements',
+    metaDescription: 'Review ISO 9001 calibration requirements for manufacturing teams, including equipment selection, verification records and measurement decisions.',
+    slug: 'iso-9001-calibration-requirements-11-point-compliance-checklist',
+    slotDate: date,
+    bodyFile: 'body.md',
+  }));
+  for (const textOnly of [true, false]) {
+    const result = await manager.publishDaily({ fixture, dryRun: true, textOnly });
+    assert.equal(result.success, false);
+    assert.match(result.reason, /2,120 words.*20 over.*2,100-word/i);
+  }
+  assert.equal(fs.readFileSync(path.join(folder, 'body.md'), 'utf8'), body);
+});
