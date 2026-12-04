@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const config = require('../shared/guideConfig');
 const defaultStore = require('../shared/guideStore');
 const researcher = require('./keywordResearcher');
-const { createGuideOutline, validateGuideOutline } = require('./guideOutline');
+const { createGuideOutline, parseScoutOutlineChapters, validateGuideOutline } = require('./guideOutline');
 const { prepareResearchSnapshot, validateResearchPack, capabilityEntries, allowedSourceUrls } = require('./guideResearch');
 const { readGuideFiles, readInside } = require('../../../lib/guide-files.cjs');
 const { hashGuideInputs, hashValue, countGuideWords, parseGuidePage } = require('../../../lib/guide-contract.cjs');
@@ -71,7 +71,9 @@ function createGuideManager({ store = defaultStore, model, reviewer, editModel, 
   function writeBrief(job, topic) {
     const queries = researcher.guideResearchQueries(topic);
     const approvedSources = Array.isArray(topic.sources) && topic.sources.length ? `## Approved sources\n\nThese link-bank URLs were fetched and reviewed for this topic; retrieve them first.\n\n${topic.sources.map(url => `- ${url}`).join('\n')}\n\n` : '';
-    store.atomic(path.join(job.directory, 'brief.md'), `# Guide assignment: ${topic.topic}\n\nAudience: ${topic.audience}\nProblem: ${topic.problem}\n\n${approvedSources}## Research queries\n\n${queries.map(q => `- ${q.query} — primary domains: ${q.domains.join(', ')}`).join('\n')}\n\nRetrieve primary sources, checkpoint research through guide research, then use the final chapter briefs. No chapter is authorized before evidence is ready.\n`);
+    const chapters = parseScoutOutlineChapters(topic.outlineChapters);
+    const approvedScope = chapters ? `## Reviewed operational scope\n\n${chapters.map(chapter => `- ${chapter.title}\n${chapter.subsections.map(title => `  - ${title}`).join('\n')}`).join('\n')}\n\n` : '';
+    store.atomic(path.join(job.directory, 'brief.md'), `# Guide assignment: ${topic.topic}\n\nAudience: ${topic.audience}\nProblem: ${topic.problem}\n\n${approvedSources}${approvedScope}## Research queries\n\n${queries.map(q => `- ${q.query} — primary domains: ${q.domains.join(', ')}`).join('\n')}\n\nRetrieve primary sources, checkpoint research through guide research, then use the final chapter briefs. No chapter is authorized before evidence is ready.\n`);
     return queries;
   }
   function checkpointResearch(id, pack, { refresh = false } = {}) {

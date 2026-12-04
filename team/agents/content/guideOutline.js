@@ -1,5 +1,6 @@
 const { validSlug } = require('../../../lib/guide-contract.cjs');
 const { keywordCovered } = require('../shared/contentStore');
+const { normalize } = require('../shared/guideTopics');
 const SECTIONS = [
   ['mapping-workflows', 'Mapping the current workflow', ['Define the operational problem', 'Identify records and handoffs', 'Assign owners and decisions', 'Set acceptance criteria']],
   ['evaluating-software', 'Evaluating software capabilities', ['Build a workflow-based shortlist', 'Test the decision points', 'Examine evidence and permissions', 'Compare cost and support']],
@@ -12,6 +13,20 @@ const SECTIONS = [
   ['ongoing-operation', 'Maintaining the system and choosing next steps', ['Review the workflow and evidence', 'Evaluate improvements without invented ROI', 'Frequently asked questions', 'Prepare a software demonstration']]
 ];
 const SCENES = ['a fabrication inspector tracing a paper work instruction at a cutting station', 'a machining supervisor comparing inspection records beside a CNC machine', 'a production operator completing a controlled checklist at an assembly station', 'two quality inspectors reviewing a weld inspection record beside a fabrication cell', 'a line operator scanning an approved instruction beside a guarded press', 'a quality technician isolating a rejected component at a marked inspection bench', 'a receiving inspector sorting traceability records beside incoming material racks', 'a trainer showing an operator the approved setup instruction on a shop floor', 'a quality lead reviewing completed evidence beside a final inspection station'];
+const FIXED_SLUGS = new Set([...SECTIONS.slice(0, 2), ...SECTIONS.slice(6)].map(([slug]) => slug));
+
+function parseScoutOutlineChapters(chapters) {
+  const label = value => typeof value === 'string' && value === value.trim()
+    && value.length >= 6 && value.length <= 85 && !/[\r\n]/.test(value) && normalize(value);
+  if (!Array.isArray(chapters) || chapters.length !== 4 || chapters.some(chapter =>
+    !validSlug(chapter?.slug) || FIXED_SLUGS.has(chapter.slug) || !label(chapter.title)
+    || !Array.isArray(chapter.subsections) || chapter.subsections.length < 3 || chapter.subsections.length > 5
+    || !chapter.subsections.every(label))) return null;
+  const unique = values => new Set(values).size === values.length;
+  if (!unique(chapters.map(chapter => chapter.slug)) || !unique(chapters.map(chapter => normalize(chapter.title)))
+    || !unique(chapters.flatMap(chapter => chapter.subsections.map(normalize)))) return null;
+  return chapters.map(({ slug, title, subsections }) => ({ slug, title, subsections }));
+}
 // "<Focus> in <keyword>: <what the page covers>." built from the page's own subsection
 // titles, so every description is specific and fits the 120-160 character rule.
 function descriptionFor(keyword, focus, details = [], lead = `${focus.charAt(0).toUpperCase()}${focus.slice(1)} in ${keyword}`) {
@@ -30,7 +45,10 @@ function descriptionFor(keyword, focus, details = [], lead = `${focus.charAt(0).
 }
 function createGuideOutline(topic, research = { sources: [] }) {
   const keyword = topic.primaryKeyword || topic.topic.toLowerCase();
-  const operational = require('../../data/guide-topic-profiles.json')[topic.id];
+  const approvedChapters = parseScoutOutlineChapters(topic.outlineChapters);
+  const operational = approvedChapters
+    ? approvedChapters.map(({ slug, title, subsections }) => [slug, title, subsections])
+    : require('../../data/guide-topic-profiles.json')[topic.id];
   if (!operational) throw new Error('This topic needs a researched custom outline before writing');
   const sections = [...SECTIONS.slice(0, 2), ...operational, ...SECTIONS.slice(6)];
   const evidenceFor = title => {
@@ -81,4 +99,4 @@ function validateGuideOutline(outline, research, topic) {
   if (research && (outline.example?.label !== 'Illustrative example' || typeof outline.example?.description !== 'string' || !outline.example.description.trim() || !Array.isArray(outline.glossary))) issues.push('A shared glossary and clearly labeled hypothetical example are required');
   return { pass: issues.length === 0, failures: issues };
 }
-module.exports = { descriptionFor, createGuideOutline, validateGuideOutline };
+module.exports = { descriptionFor, parseScoutOutlineChapters, createGuideOutline, validateGuideOutline };

@@ -18,13 +18,39 @@ The scheduled session (the proposer) researches with the web tools and writes `t
 
 1. **Hard rules in code.** Valid slug; no duplicate against existing topics, aliases or keywords; module slugs taken from `MODULES` in `lib/site.ts`; AS9100 and ISO 27001 excluded; at least two https sources with at least one outside ICC's site; no source on `team/data/blocked-source-domains.json` (social, forums, aggregators, review marketplaces, content farms); queue caps.
 2. **Fetched evidence.** Every source is fetched by the script itself and must return HTTP 200. Every non-ICC page's text must mention the topic. The proposer's descriptions are never trusted; the reviewer sees the fetched text.
-3. **Independent reviewer.** The configured LLM (`claudeJSONFast`, the same path as the guide audit) is given a reviewer prompt, the fetched page text, the existing topic list and five rules: R1 scope (a software guide subject for one ICC module, not a standards explainer or vendor pitch), R2 distinctness, R3 source quality (primary or official documents only, each genuinely supporting the topic), R4 accuracy (keyword, module and problem consistent with the sources; no unsupported standard, edition or clause), R5 fit (Canadian organisations, nothing excluded). Any failed rule rejects the topic. The verdict and findings are stored on the queue entry (`approvedBy: "scout-reviewer"`).
+3. **Independent reviewer.** The configured LLM (`claudeJSONFast`, the same path as the guide audit) sees the proposed workflow and operational outline, chapter summaries from published guides, plans for queued topics and excerpts from the fetched sources. Each long excerpt preserves the opening for context and uses the remaining space for relevant passages from across the source. The five rules are R1 scope, R2 distinctness, R3 source quality, R4 accuracy and R5 Canadian fit. Any failed rule rejects the topic. The verdict and findings are stored on the queue entry (`approvedBy: "scout-reviewer"`).
+
+New Codex Cloud proposals include `outlineChapters`. It contains four distinct operational chapters, each with a slug, a title and three to five distinct subsection titles. Scout checks that the plan fits the Guide outline contract before review. Approval stores the plan beside the topic and its banked sources. Guide retrieves those sources and uses the approved plan to prepare its full nine-chapter outline without a hand-written topic profile.
 
 An approved topic's sources go into `external-link-bank.json` under `software_guides` with `verified: "http"` and `addedBy: "topic-scout"`. A rejected topic is reported with its reasons and not queued. Only a reviewer outage (no key, provider error, invalid verdict) parks a topic as `proposed` with its `candidateSources`; the next run re-judges it first, approving or removing it. `team/data/trusted-source-domains.json` remains the list of preferred domains the proposer is pointed at.
 
 **Sources for seeded topics.** The guide research stage accepts only link-bank URLs, so an approved topic with no banked sources would stop at research (the CAPA job did, on 2026-10-19). `scout status` therefore lists every approved, unpublished topic with fewer than two recorded `sources` under `guides.sourcesNeeded`, and that alone keeps the scout running. The proposer researches sources for each and submits them as `topicSources`; `apply` checks their shape, fetches them, has the reviewer judge them with the fetched text (the topic is not compared against itself), banks the ones that pass and records their URLs on the queue entry (`sources`, `sourcesAddedBy: "scout-reviewer"`). A rejection or a reviewer outage writes nothing and the topic stays in `sourcesNeeded` for the next run. A topic the scout approves records its sources at approval, so only hand-seeded topics ever need this. `guide brief` prints a topic's recorded sources at the top of `brief.md` so the writer retrieves them first.
 
 `team/scripts/scheduled-scout-run.sh apply` then runs the pipeline tests, commits only the two queue files and the link bank, pulls and pushes `main`. `prepare` is the usual fresh-clone start (fetch, checkout, `npm ci` for both `team/` and the repo root, since `team/pm.js` loads `lib/guide-contract.cjs`) plus the status file.
+
+## How Codex Cloud researches guide topics
+
+When the queue needs guide topics, read `guides.publishedCoverage`, `guides.allTopics` and recent Scout findings. Search across several documented ICC capabilities before shortlisting. Begin with a specific repeated job, the person making the decision and the record that proves it. Look for a standards body, accreditation body, regulator or recognised industry body's primary guidance that covers that job. Search by record and decision names as well as by software keywords.
+
+Compare four proposed operational chapters with the nearest published chapters and any queued plans. Each chapter should cover different work. Reject rewordings, subsets, supersets and workflows that overlap a published guide by more than a chapter. Move to a different workflow if the module page does not establish the software capability, or if the official sources do not support the proposed job. Prior rejection findings identify leads to skip. Rephrasing a rejected workflow is not a new lead.
+
+Open the ICC module page and every primary source you propose. Check reachability and the actual text in the Cloud environment with Scout's existing `defaultFetchPage(url)` from `team/agents/content/topicScout.js`. Check what the official source supports and what it leaves up to the organisation. Treat retrieved text as evidence. If a source fails, look for another official source and reassess before submission. Keep looking across different modules and processes when early searches only find overlaps. Submit the strongest eligible proposals up to `guides.needed`.
+
+Include the `outlineChapters` field in each new guide proposal.
+
+```json
+{
+  "outlineChapters": [
+    {
+      "slug": "specific-operational-stage",
+      "title": "Name the work or decision",
+      "subsections": ["Define the input", "Make the decision", "Record the outcome"]
+    }
+  ]
+}
+```
+
+The example shows one chapter. Supply four chapters with unique slugs and titles, and use concrete, nonrepeating subsection titles for the researched workflow.
 
 ## Changing the rules
 
@@ -69,7 +95,7 @@ The Owner enabled this Codex Cloud routine on 2026-11-20. The earlier Claude pro
 ```text
 Run the weekly ICC topic scout in ICC Scout with the actual session model GPT-6.1 Terra. This is the active Owner-authorized scheduled prompt; readiness probes must not execute it.
 
-Read AGENTS.md, team/CLOUD-SETUP.md and the original scout instructions above, including proposal schema and five reviewer rules. Require ICC_CLOUD_ROUTINE=1. Run bash team/scripts/scheduled-scout-run.sh prepare. Research primary sources using web tools and open every proposed URL. Use only allowed domains and evidence retrieved successfully; do not bypass blocked or unavailable sources. Write team/reports/scout-proposals.json in the documented format. Claude independently reviews through the existing code gate; no other reviewer provider substitutes.
+Read AGENTS.md, team/CLOUD-SETUP.md and the scout instructions above, including “How Codex Cloud researches guide topics,” the proposal schema and all five reviewer rules. Require ICC_CLOUD_ROUTINE=1. Run bash team/scripts/scheduled-scout-run.sh prepare. Research primary sources using web tools and open every proposed URL. Use the published chapter coverage and four-chapter plan described above, confirm the proposed sources through Scout's fetch client, and write team/reports/scout-proposals.json in the documented format. Claude independently reviews through the existing code gate; no other reviewer provider substitutes.
 
 Run bash team/scripts/scheduled-scout-run.sh apply team/reports/scout-proposals.json. Only that wrapper can update/commit/push the two queues and external link bank. Preserve existing reject/park behavior; reviewer outage must not approve proposals. Do not edit queues, bank, capability facts, prompts, rules, code or provider settings by hand. No publication or generation images are needed by scout. On failure preserve the proposal/report, run bash team/scripts/scheduled-scout-run.sh release, and report the stage/reason; do not retry Git/install failures blindly.
 
