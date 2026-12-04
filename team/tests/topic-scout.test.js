@@ -55,6 +55,52 @@ test('a topic the reviewer passes is approved and its new sources are banked, wi
   assert.equal(entry.approval, 'approved'); assert.equal(entry.approvedBy, 'scout-reviewer'); assert.equal(entry.priority, 1); assert.deepEqual(entry.reviewRules, passAll);
   assert.equal(bank(paths).length, 3); assert.equal(bank(paths)[1].verified, 'http'); assert.equal(bank(paths)[1].addedBy, 'topic-scout');
 });
+test('Scout passes late source evidence and published chapter coverage to review and hands the approved plan to Guide', async t => {
+  const { scout, paths } = setup(t, { guideQueue: [{ id: 'maintenance-tracking', topic: 'Maintenance tracking software', approval: 'approved' }] });
+  const existing = path.join(paths.CONTENT_DIR, 'maintenance-tracking');
+  fs.mkdirSync(path.join(existing, 'chapters'), { recursive: true });
+  fs.writeFileSync(path.join(existing, 'guide.json'), JSON.stringify({
+    topicId: 'maintenance-tracking', slug: 'maintenance-tracking', title: 'Maintenance tracking software',
+    chapters: [{ slug: 'service-tickets', file: 'chapters/service-tickets.md' }],
+  }));
+  fs.writeFileSync(path.join(existing, 'chapters/service-tickets.md'), [
+    '---', 'slug: service-tickets', 'title: Close service tickets',
+    'description: Verify repair completion and record the release decision.',
+    'primaryKeyword: maintenance tracking software', 'author: ICC', 'imageBrief: A maintenance bench',
+    'date: 2026-11-30', '---', 'Verify repair completion before returning an asset to service.',
+  ].join('\n'));
+  const outlineChapters = [
+    { slug: 'instrument-register', title: 'Build the instrument register', subsections: ['Identify the instrument', 'Record its range', 'Assign a custodian'] },
+    { slug: 'calibration-intervals', title: 'Set calibration intervals', subsections: ['Record the interval basis', 'Set the first due date', 'Adjust the recheck interval'] },
+    { slug: 'certificate-verification', title: 'Verify calibration certificates', subsections: ['Check reported uncertainty', 'Compare measured values', 'Record the certificate decision'] },
+    { slug: 'out-of-tolerance', title: 'Respond to out-of-tolerance results', subsections: ['Assess affected readings', 'Quarantine the gauge', 'Establish return criteria'] },
+  ];
+  const marker = 'Certificate verification: compare the calibration uncertainty and measured values for each instrument.';
+  const fetchPage = async () => ({ ok: true, status: 200, text: `Calibration software guidance. ${'Other administrative material. '.repeat(650)}${marker}` });
+  const reviewer = async (_system, user) => {
+    const request = JSON.parse(user);
+    assert.match(request.sources[0].fetchedText, /Certificate verification: compare the calibration uncertainty/);
+    assert.match(request.sources[0].fetchedText, /Calibration software guidance/);
+    assert.ok(request.sources[0].fetchedText.length <= 6000);
+    assert.deepEqual(request.existingTopics[0].chapters, [{ title: 'Close service tickets', description: 'Verify repair completion and record the release decision.' }]);
+    assert.deepEqual(request.proposal.outlineChapters, outlineChapters);
+    return approveAll();
+  };
+  assert.equal(scout.scoutStatus().guides.publishedCoverage[0].chapters[0].title, 'Close service tickets');
+  const report = await scout.applyProposals({ guideTopics: [topic({ outlineChapters })] }, { fetchPage, reviewer });
+  assert.deepEqual(report.guideTopics.approved, ['calibration-software']);
+  const entry = queue(paths).find(q => q.id === 'calibration-software');
+  assert.deepEqual(entry.outlineChapters, outlineChapters);
+  const { designGuideOutline } = require('../agents/content/outlineArchitect');
+  const { validateGuideOutline } = require('../agents/content/guideOutline');
+  const research = { sources: [{ id: 'primary-guidance', supportedClaims: [marker] }] };
+  const { createGuideOutline } = require('../agents/content/guideOutline');
+  const changedScope = createGuideOutline(entry, research);
+  changedScope.chapters[2].slug = 'unsupported-workflow';
+  const outline = await designGuideOutline(entry, research, { call: async () => changedScope, log: () => {} });
+  assert.equal(validateGuideOutline(outline, research, entry).pass, true);
+  assert.deepEqual(outline.chapters.slice(2, 6).map(chapter => chapter.slug), outlineChapters.map(chapter => chapter.slug));
+});
 test('a topic the reviewer fails on any rule is rejected with its findings and nothing is written', async t => {
   const { scout, paths } = setup(t);
   const reviewer = async () => ({ rules: { ...passAll, R3_SOURCES: 'fail' }, findings: ['R3_SOURCES: the second page is vendor marketing.'] });
@@ -91,6 +137,7 @@ test('a reviewer outage parks the topic as proposed and the next run re-reviews 
   const third = await scout.applyProposals({}, { fetchPage: relevantPage, reviewer: approveAll });
   assert.deepEqual(third.guideTopics.approved, ['calibration-software']); assert.equal(third.bankAdded.length, 2);
   assert.equal(queue(paths)[0].approval, 'approved'); assert.equal(queue(paths)[0].candidateSources, undefined);
+  assert.deepEqual(queue(paths)[0].sources, topic().sources.map(source => source.url));
 });
 test('a parked topic the reviewer later rejects is removed from the queue', async t => {
   const { scout, paths } = setup(t, { guideQueue: [{ id: 'parked-topic', topic: 'Parked', primaryKeyword: 'parked keyword', moduleSlugs: ['document-control'], approval: 'proposed', candidateSources: [{ url: 'https://www.iso.org/p', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/document-control/', name: 'n', context: 'c' }] }] });

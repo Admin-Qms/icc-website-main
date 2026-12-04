@@ -69,7 +69,13 @@ function scoutFixture() {
   fs.writeFileSync(paths.BLOCKED_DOMAINS_PATH, JSON.stringify({ domains: [] }));
   fs.writeFileSync(paths.SITE_TS_PATH, 'export const MODULES: Module[] = [\n { slug: "calibration-maintenance" }\n];\nexport const PAIN_POINTS = [];\n');
   const topic = { id: 'calibration-software', topic: 'Calibration management software', primaryKeyword: 'calibration software', audience: 'Canadian quality teams',
-    problem: 'Tracking gauge calibration due dates', moduleSlugs: ['calibration-maintenance'], sources: [
+    problem: 'Tracking gauge calibration due dates', moduleSlugs: ['calibration-maintenance'],
+    outlineChapters: [
+      { slug: 'identify-gauges', title: 'Identify and register gauges', subsections: ['Label each gauge', 'Record the gauge range', 'Assign gauge ownership'] },
+      { slug: 'schedule-checks', title: 'Schedule calibration checks', subsections: ['Set the initial interval', 'Arrange vendor service', 'Resolve overdue checks'] },
+      { slug: 'review-certs', title: 'Review calibration certificates', subsections: ['Read measurement results', 'Compare acceptance criteria', 'Record the review decision'] },
+      { slug: 'control-exceptions', title: 'Control calibration exceptions', subsections: ['Identify affected readings', 'Withdraw failed equipment', 'Authorize return to use'] },
+    ], sources: [
       { url: 'https://www.iso.org/standard/calibration-page', name: 'ISO page', context: 'Calibration guidance.' },
       { url: 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/', name: 'ICC module', context: 'Calibration workflow.' },
     ] };
@@ -77,6 +83,16 @@ function scoutFixture() {
 }
 const fetchPage = async url => ({ ok: true, status: 200, text: `Guidance on calibration of measuring equipment and management software for ${url}` });
 const rules = Object.fromEntries(Object.keys(REVIEW_RULES).map(key => [key, 'pass']));
+
+test('Cloud Scout refuses a new topic without four independently reviewable operational chapters', async () => {
+  const { scout, topic } = scoutFixture();
+  const proposals = { guideTopics: [{ ...topic, outlineChapters: topic.outlineChapters.slice(0, 3) }] };
+  const report = await scout.applyProposals(proposals, {
+    fetchPage: async () => assert.fail('The incomplete scope must fail before source retrieval'),
+  });
+  assert.equal(report.changed, false);
+  assert.match(report.guideTopics.rejected[0].reasons[0], /four distinct outlineChapters/);
+});
 
 test('Cloud Scout strict reviewer preserves approve, reject and unavailable parking outcomes', async () => {
   for (const outcome of ['approve', 'reject', 'json', 'refusal', 'truncated', 'outage', 'hybrid']) {
