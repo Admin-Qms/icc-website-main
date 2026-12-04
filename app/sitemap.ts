@@ -25,8 +25,7 @@ const PRIORITY: Record<string, number> = {
   "/privacy": 0.2,
   "/terms": 0.2,
 };
-// The campaign page is distributed by email and opts out of indexing.
-const OMIT_FROM_STATIC_ROUTES = new Set(["/blog", "/guides", "/demo"]);
+const LISTED_ELSEWHERE = new Set(["/blog", "/guides"]);
 
 function findStaticPages(
   dir = path.join(process.cwd(), "app"),
@@ -58,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // are not consistently accurate.
 
   const staticRoutes = findStaticPages()
-    .filter((p) => !OMIT_FROM_STATIC_ROUTES.has(p))
+    .filter((p) => !LISTED_ELSEWHERE.has(p))
     .map((p) => ({ path: p, priority: PRIORITY[p] ?? 0.7 }))
     .sort((x, y) => y.priority - x.priority || x.path.localeCompare(y.path))
     .map((r) => ({

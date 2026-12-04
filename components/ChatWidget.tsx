@@ -325,7 +325,7 @@ export function ChatWidget() {
   }
 
   return (
-    <div ref={rootRef} data-site-chat className="fixed bottom-3 right-3 z-[60] sm:bottom-6 sm:right-6">
+    <div ref={rootRef} className="fixed bottom-3 right-3 z-[60] sm:bottom-6 sm:right-6">
       {!open && (
         <div className="flex items-center gap-1.5 rounded-full border border-teal-200 bg-white p-1.5 shadow-[0_14px_38px_-14px_rgba(22,43,77,0.55)] sm:gap-2 sm:p-2">
           <AssistantAvatar small />

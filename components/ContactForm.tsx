@@ -12,18 +12,11 @@ export function ContactForm({
   compact = false,
   title,
   submitLabel = "Send message",
-  variant = "standard",
-  campaignTopic,
-  onClearCampaignTopic,
 }: {
   compact?: boolean;
   title?: string;
   submitLabel?: string;
-  variant?: "standard" | "campaign";
-  campaignTopic?: string;
-  onClearCampaignTopic?: () => void;
 }) {
-  const campaign = variant === "campaign";
   const [status, setStatus] = useState<Status>("idle");
   const id = useId();
   // The Vercel function keeps email credentials and the recipient on the server.
@@ -58,9 +51,7 @@ export function ContactForm({
       });
       const result = (await res.json()) as { success?: boolean };
       const sent = res.ok && Boolean(result.success);
-      if (sent) {
-        trackLead(campaign ? "demo_landing" : compact ? "contact_form_compact" : "contact_form");
-      }
+      if (sent) trackLead(compact ? "contact_form_compact" : "contact_form");
       setStatus(sent ? "done" : "error");
     } catch {
       setStatus("error");
@@ -77,9 +68,7 @@ export function ContactForm({
             {title}
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            {campaign
-              ? "Leave your details and we’ll email you to find a time that works for your team."
-              : "Tell us your standard and we will set up a short call to show you the platform."}
+            Tell us your standard and we will set up a short call to show you the platform.
           </p>
         </div>
       )}
@@ -87,10 +76,9 @@ export function ContactForm({
         {status === "done" ? (
           <motion.div
             key="done"
-            role="status"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className={`flex flex-col items-center justify-center text-center ${campaign ? "min-h-[340px]" : "min-h-[420px]"}`}
+            className="flex min-h-[420px] flex-col items-center justify-center text-center"
           >
             <motion.span
               initial={{ scale: 0 }}
@@ -101,7 +89,7 @@ export function ContactForm({
               <Check className="h-8 w-8" />
             </motion.span>
             <h3 className="mt-5 font-heading text-2xl font-bold text-navy-900">
-              {campaign ? "Demo request received" : "Message received"}
+              Message received
             </h3>
             <p className="mt-3 max-w-sm text-slate-600">
               Thanks, your request is in. We will reply within one
@@ -113,7 +101,7 @@ export function ContactForm({
             key="form"
             aria-label={title || "Contact form"}
             onSubmit={onSubmit}
-            initial={campaign ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={compact ? "space-y-4" : "space-y-5"}
@@ -127,28 +115,10 @@ export function ContactForm({
               className="hidden"
               aria-hidden
             />
-            {campaign && campaignTopic && (
-              <div className="flex items-center justify-between gap-3 rounded-lg bg-teal-50 px-3 py-2">
-                <input type="hidden" name="message" value={`Demo focus: ${campaignTopic}`} />
-                <p className="text-sm text-teal-900">
-                  <span className="mr-2">Demo focus</span>
-                  <strong>{campaignTopic}</strong>
-                </p>
-                <button
-                  type="button"
-                  onClick={onClearCampaignTopic}
-                  className="rounded px-1 text-xs font-semibold text-teal-700 underline underline-offset-2"
-                  aria-label="Clear demo focus"
-                >
-                  Clear
-                </button>
-              </div>
-            )}
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 label="Full name"
                 name="name"
-                autoComplete="name"
                 maxLength={100}
                 required
                 placeholder="Jordan Smith"
@@ -157,66 +127,58 @@ export function ContactForm({
                 label="Work email"
                 name="email"
                 type="email"
-                autoComplete="email"
                 maxLength={254}
                 required
                 placeholder="jordan@company.com"
               />
             </div>
-            <div className={campaign ? undefined : "grid gap-4 sm:grid-cols-2"}>
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 label="Company"
                 name="company"
-                autoComplete="organization"
                 maxLength={160}
                 required
                 placeholder="Acme Industries Ltd."
               />
-              {!campaign && (
-                <Field
-                  label="Phone number (optional)"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  maxLength={40}
-                  placeholder="+1 (416) 555-0123"
-                />
-              )}
+              <Field
+                label="Phone number (optional)"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                maxLength={40}
+                placeholder="+1 (416) 555-0123"
+              />
             </div>
-            {!campaign && (
-              <>
-                <div>
-                  <Label htmlFor={`${id}-standard`}>Standard of interest</Label>
-                  <select
-                    id={`${id}-standard`}
-                    name="standard"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
-                    defaultValue=""
-                  >
-                    <option value="" disabled>
-                      Select a standard
-                    </option>
-                    {STANDARDS.map((s) => (
-                      <option key={s.slug} value={s.code}>
-                        {s.code} — {s.name}
-                      </option>
-                    ))}
-                    <option value="not-sure">Not sure yet</option>
-                  </select>
-                </div>
-                <div>
-                  <Label htmlFor={`${id}-message`}>Anything we should know? (optional)</Label>
-                  <textarea
-                    id={`${id}-message`}
-                    name="message"
-                    maxLength={5000}
-                    rows={compact ? 2 : 4}
-                    placeholder="For example: first audit in March, 40 people, documents in shared folders"
-                    className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
-                  />
-                </div>
-              </>
-            )}
+            <div>
+              <Label htmlFor={`${id}-standard`}>Standard of interest</Label>
+              <select
+                id={`${id}-standard`}
+                name="standard"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  Select a standard
+                </option>
+                {STANDARDS.map((s) => (
+                  <option key={s.slug} value={s.code}>
+                    {s.code} — {s.name}
+                  </option>
+                ))}
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <Label htmlFor={`${id}-message`}>Anything we should know? (optional)</Label>
+              <textarea
+                id={`${id}-message`}
+                name="message"
+                maxLength={5000}
+                rows={compact ? 2 : 4}
+                placeholder="For example: first audit in March, 40 people, documents in shared folders"
+                className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+              />
+            </div>
             {status === "error" && (
               <p
                 role="alert"
@@ -235,7 +197,7 @@ export function ContactForm({
             <button
               type="submit"
               disabled={status === "submitting"}
-              className={`w-full disabled:cursor-not-allowed disabled:opacity-60 ${campaign ? "btn icc-campaign-cta" : "btn-primary"}`}
+              className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "submitting"
                 ? "Sending…"
@@ -245,9 +207,7 @@ export function ContactForm({
               {status !== "submitting" && <ArrowRight className="h-4 w-4" />}
             </button>
             <p className="text-center text-xs text-slate-500">
-              {campaign
-                ? "Expect a reply within one business day."
-                : "We reply within one business day. No spam, ever."}
+              We reply within one business day. No spam, ever.
             </p>
           </motion.form>
         )}
