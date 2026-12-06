@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "5194f53d721598ed98cd6a67865bc0996b1519a4fb8b00e2354ec827e44d9b0f",
+  "source": "codex",
+  "sourceId": "15e0fb3285e595dd3eae4e86133322fb409f6f7cc9a954bf6742a020d99a3139",
+  "inputHash": "15e0fb3285e595dd3eae4e86133322fb409f6f7cc9a954bf6742a020d99a3139",
+  "alt": "ISO 13485 Internal Audit Checklist: 12 Critical Items for Medical Device Manufacturers",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "2b44ae1645d9feec6a96a0b320d6ceb6983d261d5514ff5bb7164858d4fc10cc",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iso 13485 internal audit checklist",
+    "kind": "hero",
+    "alt": "ISO 13485 Internal Audit Checklist: 12 Critical Items for Medical Device Manufacturers",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iso 13485 internal audit checklist.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-06T09:05:53.104Z"
+}
