@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "bcdf25f104eda6f8c472958a925ceaa44630e339fe718cac7d3ff2d507867617",
+  "source": "codex",
+  "sourceId": "b312c33795f7746e5eae066d20fa9193b1b844013670d032c79c963a3cc5d6f1",
+  "inputHash": "b312c33795f7746e5eae066d20fa9193b1b844013670d032c79c963a3cc5d6f1",
+  "alt": "A medical device manufacturing quality auditor in safety glasses and protective workwear examines a production workstation in a clean industrial facility",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "73137cb428e760a4df2b35f630485bed03fd4f33343d8c0c48692f365ab49a7b",
+  "request": {
+    "id": "inline-1",
+    "scene": "A medical device manufacturing quality auditor in safety glasses and protective workwear examines a production workstation in a clean industrial facility",
+    "kind": "inline",
+    "alt": "A medical device manufacturing quality auditor in safety glasses and protective workwear examines a production workstation in a clean industrial facility",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A medical device manufacturing quality auditor in safety glasses and protective workwear examines a production workstation in a clean industrial facility.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-06T09:07:08.005Z"
+}
