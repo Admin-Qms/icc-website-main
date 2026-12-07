@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "cbc92123678d996e20621173e4bc12eb918f60266344dcb416cdc6ef7f3bc8b8",
+  "source": "codex",
+  "sourceId": "7b50ef4a5149f3ea6e90e031f059443a8b52c74f3db5ce27b60654a534038283",
+  "inputHash": "7b50ef4a5149f3ea6e90e031f059443a8b52c74f3db5ce27b60654a534038283",
+  "alt": "an automotive quality auditor in protective workwear checks a production control at a machining workstation",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "fb0ab5a4bcf19a842d7ae2a63c7b71462f90e2cdb826a5bea59b6818938ac538",
+  "request": {
+    "id": "inline-2",
+    "scene": "an automotive quality auditor in protective workwear checks a production control at a machining workstation",
+    "kind": "inline",
+    "alt": "an automotive quality auditor in protective workwear checks a production control at a machining workstation",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: an automotive quality auditor in protective workwear checks a production control at a machining workstation.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-07T09:10:30.500Z"
+}
