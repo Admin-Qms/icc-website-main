@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "c9038a543b11478dfa9f0f0bd16fcd859043b289ae9339ff9f6ddbd33757257b",
+  "source": "codex",
+  "sourceId": "37c70114cd72d3a09a35976eef4e0f3882c71d235e00107ebf459eb33e8caa1b",
+  "inputHash": "37c70114cd72d3a09a35976eef4e0f3882c71d235e00107ebf459eb33e8caa1b",
+  "alt": "The Manufacturing Process Audit Playbook: IATF 16949 Requirements for Ontario Automotive Suppliers",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "1d9c38a431e09163c71572f7f14503365ab8a5192e3c8c95e9fcb26e8805a9ce",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iatf 16949 manufacturing process audit requirements",
+    "kind": "hero",
+    "alt": "The Manufacturing Process Audit Playbook: IATF 16949 Requirements for Ontario Automotive Suppliers",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iatf 16949 manufacturing process audit requirements.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-07T09:05:52.887Z"
+}
