@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "063d6b7f345c4606226458cddd2b9f32bff4557a0009817b509d388409d69e63",
+  "source": "codex",
+  "sourceId": "9d308514b86522953b7c10ce21347be694a6a1e18ac5965afc8536708579a7a9",
+  "inputHash": "9d308514b86522953b7c10ce21347be694a6a1e18ac5965afc8536708579a7a9",
+  "alt": "ISO 9001 Gap Analysis Checklist: 11 Critical Items for Ontario Manufacturers Before Certification",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "3e1bda0d4185bdf2a8564c4e72d2e3225518e3d78a88c620925521665daf3a33",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iso 9001 gap analysis checklist ontario manufacturing",
+    "kind": "hero",
+    "alt": "ISO 9001 Gap Analysis Checklist: 11 Critical Items for Ontario Manufacturers Before Certification",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iso 9001 gap analysis checklist ontario manufacturing.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-10T12:41:14.952Z"
+}
