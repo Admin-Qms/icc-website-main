@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "ef086c6999ad64f68bc66eef7abc34b4d9d0a96541f46441a7d2222559f55089",
+  "source": "codex",
+  "sourceId": "141be751225bf59ea4e6c8b2c27316bc0b72063ac60d88e32f936fd863d0b630",
+  "inputHash": "141be751225bf59ea4e6c8b2c27316bc0b72063ac60d88e32f936fd863d0b630",
+  "alt": "a quality inspector wearing safety glasses and protective workwear examines a metal component beside a guarded manufacturing workstation",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "b162b3da0da6151e4cbbaa072761fe044a2fadea136b4d94b0e84b3d12d96131",
+  "request": {
+    "id": "inline-1",
+    "scene": "a quality inspector wearing safety glasses and protective workwear examines a metal component beside a guarded manufacturing workstation",
+    "kind": "inline",
+    "alt": "a quality inspector wearing safety glasses and protective workwear examines a metal component beside a guarded manufacturing workstation",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a quality inspector wearing safety glasses and protective workwear examines a metal component beside a guarded manufacturing workstation.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-10T12:42:53.487Z"
+}
