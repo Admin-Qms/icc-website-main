@@ -124,11 +124,13 @@ test('Cloud Scout restricts overlap citations to the current comparison catalog 
     assert.deepEqual(schema.properties.overlapEvidence.items.properties.topicId.enum, ['metrology-workflow']);
     const catalog = JSON.parse(user);
     assert.equal(catalog.existingTopics[0].state, 'queued');
-    assert.equal(Boolean(catalog.correction), calls === 1);
-    const topicId = calls++ === 0 ? 'invented-standards-guide' : 'metrology-workflow';
-    return reply({ rules: { ...rules, R2_DISTINCT: 'fail' }, findings: [], overlapEvidence: [
-      { topicId, kind: 'workflow', chapterSlugs: [], reason: 'Both plans schedule the same instrument checks.' },
-    ] });
+    const first = calls++ === 0;
+    assert.deepEqual(schema.required, first ? ['rules', 'findings', 'overlapEvidence'] : ['verdict', 'overlapEvidence']);
+    const overlapEvidence = [{
+      topicId: first ? 'invented-standards-guide' : 'metrology-workflow',
+      kind: 'workflow', chapterSlugs: [], reason: 'Both plans schedule the same instrument checks.',
+    }];
+    return reply(first ? { rules: { ...rules, R2_DISTINCT: 'fail' }, findings: [], overlapEvidence } : { verdict: 'fail', overlapEvidence });
   };
   const report = await f.scout.applyProposals({ guideTopics: [f.topic] }, { fetchPage });
   assert.equal(calls, 2);

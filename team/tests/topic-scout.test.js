@@ -59,7 +59,7 @@ test('an overlap verdict must cite real published or queued topics and their act
   const requests = [];
   const reviewer = async (_system, user) => {
     requests.push(JSON.parse(user));
-    return requests.length === 1 ? reply({ ...good, topicId: 'imaginary-standards-guide' }) : reply(good);
+    return requests.length === 1 ? reply({ ...good, topicId: 'imaginary-standards-guide' }) : { verdict: 'fail', overlapEvidence: [good] };
   };
   const result = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer });
   assert.equal(requests.length, 2);
@@ -68,6 +68,8 @@ test('an overlap verdict must cite real published or queued topics and their act
   ]);
   assert.deepEqual(requests[0].existingTopics[0].chapters.map(entry => entry.slug), good.chapterSlugs);
   assert.deepEqual(requests[0].existingTopics[0].chapters[0].subsections, ['Check who owns the decision']);
+  assert.deepEqual(requests[1].existingTopics, requests[0].existingTopics);
+  assert.equal(requests[1].sources, undefined);
   assert.match(result.guideTopics.rejected[0].reasons.join(' '), /Published document control software.*Route document reviews.*Release approved revisions/);
   assert.doesNotMatch(JSON.stringify(result), /imaginary-standards-guide/);
   assert.deepEqual(result.guideTopics.approved, []);
@@ -81,9 +83,8 @@ test('unverifiable overlap evidence stays unapproved and leaves sources outside 
     let calls = 0;
     const reviewer = async () => {
       calls++;
-      return { rules: { ...passAll, R2_DISTINCT: 'fail' }, findings: [], overlapEvidence: [
-        { topicId: 'document-control', kind: 'chapters', chapterSlugs, reason: 'Overlap with operational chapters.' },
-      ] };
+      const overlapEvidence = [{ topicId: 'document-control', kind: 'chapters', chapterSlugs, reason: 'Overlap with operational chapters.' }];
+      return calls === 1 ? { rules: { ...passAll, R2_DISTINCT: 'fail' }, findings: [], overlapEvidence } : { verdict: 'fail', overlapEvidence };
     };
     const result = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer, dryRun: true });
     assert.equal(calls, 2);
@@ -101,14 +102,14 @@ test('an overlap correction cannot clear a separate independent failure', async 
   const rules = { ...passAll, R1_SCOPE: 'fail', R2_DISTINCT: 'fail' };
   const findings = ['R1_SCOPE: The proposal is a standards explainer.'];
   const bad = { rules, findings, overlapEvidence: [{ topicId: 'made-up', kind: 'workflow', chapterSlugs: [], reason: 'Same workflow.' }] };
-  for (const corrected of [{ rules: { ...rules, R2_DISTINCT: 'pass' }, findings, overlapEvidence: [] }, await approveAll()]) {
+  for (const corrected of [{ verdict: 'pass', overlapEvidence: [] }, { verdict: 'pass', overlapEvidence: [], rules: passAll }]) {
     let calls = 0;
     const reviewer = async () => calls++ === 0 ? bad : corrected;
     const report = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer, dryRun: true });
     assert.equal(calls, 2);
     assert.deepEqual(report.guideTopics.approved, []);
-    if (corrected.rules.R1_SCOPE === 'fail') assert.deepEqual(report.guideTopics.rejected[0].reasons, findings);
-    else assert.match(report.guideTopics.pendingReview[0].findings.join(' '), /changed unrelated findings/);
+    if (!corrected.rules) assert.deepEqual(report.guideTopics.rejected[0].reasons, findings);
+    else assert.match(report.guideTopics.pendingReview[0].findings.join(' '), /unverifiable overlap/);
   }
 });
 
