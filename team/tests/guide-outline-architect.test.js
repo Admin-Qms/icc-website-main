@@ -50,3 +50,18 @@ test('a valid top-level proposal passes through unchanged', async () => {
   const outline = await designGuideOutline(topic, research, { ...silent, call: async () => proposal });
   assert.deepEqual(outline, proposal);
 });
+
+test('the architect retries a standards-first introduction even when it names the approved keyword', async () => {
+  const seed = createGuideOutline(topic, research);
+  const standardsFirst = { ...seed, title: 'ISO 9001 Corrective Action Requirements and CAPA Software' };
+  const platformFirst = { ...seed, title: 'CAPA Software for ISO 9001 Corrective Actions' };
+  const rejected = validateGuideOutline(standardsFirst, research, topic);
+  assert.deepEqual(rejected.failures, ['Introduction title must lead with QMS software or workflow automation']);
+  let calls = 0;
+  const outline = await designGuideOutline(topic, research, {
+    ...silent,
+    call: async () => (++calls === 1 ? standardsFirst : platformFirst),
+  });
+  assert.equal(calls, 2);
+  assert.equal(outline.title, platformFirst.title);
+});

@@ -4,6 +4,7 @@ const { claudeCallFast: claudeCall } = require("../shared/claude");
 const { log } = require("../shared/logger");
 const { KEYWORD_QUEUE_PATH } = require("../shared/config");
 const { listPosts, slugify, slugExists, keywordCovered } = require("../shared/contentStore");
+const { hasPlatformTopicIntent, isPlatformFirstTitle } = require("./platformTopicIntent");
 
 const QUEUE_PATH = KEYWORD_QUEUE_PATH;
 
@@ -28,18 +29,20 @@ const ONTARIO_CITIES = [
   "Guelph", "Cambridge", "Barrie", "Oshawa", "Markham",
 ];
 
-const SYSTEM_PROMPT = `You are an expert SEO keyword researcher specializing in ISO consulting for Ontario manufacturers. You operate at an IQ of 148 (top 0.1% of cognitive ability) — bringing exceptional analytical depth, first-principles reasoning, and pattern recognition that far exceeds industry norms. Your outputs reflect genius-level precision, insight, and strategic thinking. Your job is to pick the best keyword AND article type for today's blog post.
+const SYSTEM_PROMPT = `You are an SEO keyword researcher for quality management software and workflow automation for Canadian manufacturers. Pick the best software-intent keyword and article type for today's blog post.
+
+First identify what the buyer wants to do in the ICC platform. Lead the title and outline with the software, automation, or buying decision, then show its practical benefit. Use a supported workflow such as document approvals, audit evidence, instrument calibration, inspections or corrective actions. An ISO or IATF standard can give context after the platform angle. Do not promise that software makes certification decisions or replaces accountable sign-offs. Include a direct buyer question in the outline, a real workflow the article can walk through and a concrete reason to see a demo.
 
 CRITICAL: The current year is ${CURRENT_YEAR}. Year references should use ${CURRENT_YEAR} where natural — but do NOT force "${CURRENT_YEAR}" into every title.
 
 ═══ ARTICLE TYPES — You must pick one ═══
 
 1. deep-guide — Comprehensive how-to covering a topic in depth (5-6 sections)
-2. comparison — Standard vs standard, or approach vs approach (side-by-side with decision framework)
+2. comparison — Manual vs software-assisted work, or two workflow approaches (side-by-side with decision framework)
 3. checklist — 7-12 numbered actionable items with explanations
-4. industry-spotlight — Deep dive into one industry's specific ISO challenges and requirements
-5. myth-buster — Debunk 5-7 common misconceptions about an ISO topic
-6. trend-opinion — Emerging trends, expert perspective on what's changing in quality management
+4. industry-spotlight — Deep dive into what quality software can do for one industry's workflow
+5. myth-buster — Debunk 5-7 misconceptions about quality software and automation
+6. trend-opinion — Explain a quality software trend and what a buyer can verify
 7. how-to — Tactical step-by-step guide (5-7 clear steps)
 
 Never propose a case study, client story or "journey" of a named company — the site does not publish invented companies or results.
@@ -53,13 +56,13 @@ BANNED title patterns (DO NOT USE):
 - Titles must NOT all end with "for ${CURRENT_YEAR}" — vary placement or omit year
 
 Title MUST match the article type:
-- myth-buster: "5 ISO 9001 Myths That Cost Manufacturers Money"
-- checklist: "10-Point Internal Audit Readiness Checklist for Manufacturers"
-- how-to: "How to Run Your First ISO Internal Audit in 7 Steps"
-- comparison: "ISO 9001 vs IATF 16949: Which Does Your Auto Parts Plant Need?"
-- industry-spotlight: "What ISO 13485 Asks of Ontario Medical Device Contract Manufacturers"
-- trend-opinion: "How AI Is Changing Quality Management in Ontario Manufacturing"
-- deep-guide: "The Quality Manager's Playbook for ISO 14001 Implementation"
+- myth-buster: "5 QMS Automation Myths That Keep Quality Teams on Spreadsheets"
+- checklist: "Internal Audit Software: 7 Checks to Run Before You Buy"
+- how-to: "How to Automate Drawing Approvals on the Shop Floor"
+- comparison: "Calibration Management Software vs Spreadsheets: What Changes on the Floor?"
+- industry-spotlight: "QMS Software for Machine Shops: Stop Chasing Paperwork"
+- trend-opinion: "Quality Workflow Automation: What Still Needs a Person to Sign Off?"
+- deep-guide: "Corrective Action Software: From Containment to a Verified Fix"
 
 ═══ GEOGRAPHIC FOCUS — Ontario (Month 1) ═══
 
@@ -156,14 +159,14 @@ async function pickKeyword() {
   log("keywordResearcher", "pick", "selecting today's keyword");
 
   const published = loadPublished();
-  const available = availableKeywords();
+  const available = availableKeywords().filter(hasPlatformTopicIntent);
 
   if (available.length < 14) {
-    log("keywordResearcher", "LOW-QUEUE", `only ${available.length} keywords left — add more to memory/keyword-queue.json`);
+    log("keywordResearcher", "LOW-QUEUE", `only ${available.length} software or automation keywords left — use Scout to replenish the queue`);
   }
 
   if (available.length === 0) {
-    throw new Error("Keyword queue exhausted — all keywords have been published");
+    throw new Error("No unpublished software or automation keywords are available for the daily blog; replenish the queue through Scout.");
   }
 
   // Analyze recent topics to enforce standard diversity
@@ -228,6 +231,9 @@ async function pickKeyword() {
       if (!keywordCovered(queued, result.title)) {
         problems.push(`The title must cover "${queued}". Include the significant words in a natural headline.`);
       }
+      if (!isPlatformFirstTitle(result.title)) {
+        problems.push("Lead the title with the software or automation workflow before any standard or certification reference.");
+      }
       const description = result.metaDescription;
       if (typeof description !== "string") {
         problems.push("The meta description must be text with 120–160 characters.");
@@ -236,6 +242,7 @@ async function pickKeyword() {
           problems.push(`The meta description must contain 120–160 characters (received ${description.length}).`);
         }
         if (!keywordCovered(queued, description)) problems.push("The meta description must cover the primary keyword.");
+        if (!isPlatformFirstTitle(description)) problems.push("Lead the meta description with the software or automation workflow.");
         if (!require("./contentQA").checkVoice([{ _type: "block", children: [{ text: description }] }]).pass) {
           problems.push("The meta description must not use first-person voice.");
         }
@@ -328,7 +335,7 @@ function addKeyword(keyword) {
 function getQueueStatus() {
   const { queue } = loadQueue();
   const published = loadPublished();
-  const remaining = availableKeywords();
+  const remaining = availableKeywords().filter(hasPlatformTopicIntent);
   return { total: queue.length, published: published.length, remaining: remaining.length, next: remaining.slice(0, 14) };
 }
 

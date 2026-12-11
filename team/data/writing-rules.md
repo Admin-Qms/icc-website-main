@@ -1,6 +1,6 @@
 # Writing rules for blog articles
 
-These rules apply to every article, whoever writes it: the API writer (`articleWriter.js`) builds its prompt from this file, and a Claude session writing from a brief reads it directly. The quality gate (`contentQA.validateLocal`) enforces the parts that can be checked by machine; the rest is on the writer.
+These rules apply to every article. The API writer (`articleWriter.js`) builds its prompt from this file, and Codex and Claude sessions writing from a brief both follow it. The quality gate (`contentQA.validateLocal`) enforces the parts that can be checked by machine.
 
 ## Reader and voice
 
@@ -9,6 +9,14 @@ These rules apply to every article, whoever writes it: the API writer (`articleW
 - **Third person or direct address only.** Refer to the company as "ISO Certification Consultants" (plural name, plural verb: "ISO Certification Consultants work with…"); address the reader as "you". Never "we", "our", "us", "I", "my", including in FAQ questions and the closing call to action.
 - **US spelling throughout:** organization, analyze, center, defense, program, license (noun and verb), color, labor, behavior, catalog, gray, meter, liter, judgment, enrollment, fulfill, traveled, labeled, modeled. Proper names keep their own spelling (Canadian Centre for Occupational Health and Safety, Ministry of Labour).
 - Plain English. Short paragraphs, two to four sentences. One idea per paragraph.
+
+## Design the article for the reader’s next decision
+
+- Think like a marketing designer before writing. Identify who searched, what they need to decide, what ICC’s platform helps them do, and what evidence would make a demo worth their time. In the opening, answer “What’s in it for me?” with a recognizable problem and a specific payoff. Keep it short and simple.
+- Match the layout to the topic. A shop-floor case can use a short sequence showing what happened and how the workflow helped. A comparison can lead with a side-by-side decision table. A how-to can use steps the reader can follow. An ROI article can show a worked estimate with visible assumptions. Use the sections and formats that make the reader’s decision easier.
+- Let readers scan on a phone. Use headings that name the outcome, short paragraphs, and lists where the reader needs to compare or act. Show a relevant workflow or an explicitly illustrative case. Tie platform claims to supported capabilities and customer results to evidence.
+- Give buyers one primary action, **Book a demo**. On buyer-focused layouts, place the button near the opening and repeat it after the article earns the ask. Tell the reader what they will see in the demo and what example to bring. Keep the closing invitation linked to `/contact/` in the article body.
+- Measure confirmed demo bookings from blog traffic as the main outcome. Record completed demo requests separately from confirmed bookings. Use search click-through and article-to-demo clicks to diagnose where readers drop off. Work toward at least two qualified blog leads a week.
 
 ## Length and structure
 
@@ -80,6 +88,7 @@ The brief may include a DIVERSITY BRIEF listing openings, closings, cost figures
 
 ## Self-check before handing the article over
 
+- [ ] Opening makes the reader’s payoff clear, section formats suit the topic, and the demo invitation says what the buyer will see.
 - [ ] 1,800-2,100 words; no `#` heading; starts with Key Takeaways; ends with a closing paragraph that contains "demo" and links `/contact/`
 - [ ] No first person anywhere, including FAQ questions
 - [ ] US spelling

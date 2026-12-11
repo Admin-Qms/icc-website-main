@@ -18,6 +18,7 @@ const {
 } = require("../shared/contentStore");
 const keywordResearcher = require("./keywordResearcher");
 const articleWriter = require("./articleWriter");
+const { hasPlatformTopicIntent, isPlatformFirstTitle } = require("./platformTopicIntent");
 const contextLoader = require("./contextLoader");
 const contentCleaner = require("./contentCleaner");
 const imageAgent = require("./imageAgent");
@@ -666,7 +667,13 @@ async function prepareBrief(options = {}) {
       if (!fs.existsSync(draftPath)) continue;
       const draft = JSON.parse(fs.readFileSync(draftPath, 'utf8'));
       if (draft.slotDate && draft.slotDate < date && !publishedSlots.has(draft.slotDate)) missedSlots.push(draft.slotDate);
-      if (draft.slotDate === date) resumed = { success: true, resumed: true, folder, draftPath, briefPath: path.join(folder, 'brief.md'), title: draft.title, primaryKeyword: draft.primaryKeyword, slug: draft.slug, articleType: draft.articleType };
+      if (draft.slotDate === date) {
+        if (hasPlatformTopicIntent(draft.primaryKeyword) && isPlatformFirstTitle(draft.title)) {
+          resumed = { success: true, resumed: true, folder, draftPath, briefPath: path.join(folder, 'brief.md'), title: draft.title, primaryKeyword: draft.primaryKeyword, slug: draft.slug, articleType: draft.articleType };
+        } else {
+          log('contentManager', 'brief', `Retained standards-first draft for ${date}; selecting a software or automation assignment for this slot.`);
+        }
+      }
     }
   }
 

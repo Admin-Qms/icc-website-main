@@ -22,7 +22,8 @@ const guideConfig = require('../shared/guideConfig');
 const { KEYWORD_QUEUE_PATH, CLOUD_ROUTINE } = require('../shared/config');
 const { topicReviewSchema, exactKeys } = require('./reviewContracts');
 const { listPosts, normalizeUrl } = require('../shared/contentStore');
-const { normalize } = require('../shared/guideTopics');
+const { normalize, isPlatformGuideTopic } = require('../shared/guideTopics');
+const { hasPlatformTopicIntent } = require('./platformTopicIntent');
 const { parseGuidePage, validSlug } = require('../../../lib/guide-contract.cjs');
 const { readInside } = require('../../../lib/guide-files.cjs');
 const { createGuideOutline, parseScoutOutlineChapters, validateGuideOutline } = require('./guideOutline');
@@ -121,12 +122,12 @@ function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPost
     const blog = read(paths.KEYWORD_QUEUE_PATH);
     const published = listPublishedPosts();
     const publishedKeywords = new Set(published.map(p => String(p.primaryKeyword || '').toLowerCase()));
-    const remaining = blog.queue.filter(k => !publishedKeywords.has(k.toLowerCase()) && !EXCLUDED_TOPIC_RE.test(k));
+    const remaining = blog.queue.filter(k => !publishedKeywords.has(k.toLowerCase()) && !EXCLUDED_TOPIC_RE.test(k) && hasPlatformTopicIntent(k));
     const guide = read(paths.GUIDE_QUEUE_PATH);
     const publishedCoverage = publishedGuideCoverage();
     const publishedGuides = new Set(publishedCoverage.map(guide => guide.id));
-    const approvedEligible = guide.queue.filter(q => q.approval === 'approved' && !publishedGuides.has(q.id));
-    const pending = guide.queue.filter(q => q.approval === 'proposed');
+    const approvedEligible = guide.queue.filter(q => q.approval === 'approved' && !publishedGuides.has(q.id) && isPlatformGuideTopic(q));
+    const pending = guide.queue.filter(q => q.approval === 'proposed' && isPlatformGuideTopic(q));
     // Approved topics seeded by hand have no recorded sources; the guide research stage
     // accepts only link-bank URLs, so such a topic's run would stop at research.
     const sourcesNeeded = approvedEligible.filter(q => recordedSources(q).length < MIN_TOPIC_SOURCES)
@@ -134,7 +135,7 @@ function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPost
     const bank = read(paths.LINK_BANK_PATH);
     return {
       blog: { remaining: remaining.length, lowWater: BLOG_LOW_WATER, needed: remaining.length < BLOG_LOW_WATER ? BLOG_TOP_UP_TO - remaining.length : 0,
-        queued: remaining, recentlyPublished: published.slice(-14).map(p => p.primaryKeyword).filter(Boolean), excluded: 'AS9100 and ISO 27001 topics are skipped' },
+        queued: remaining, recentlyPublished: published.slice(-14).map(p => p.primaryKeyword).filter(Boolean), excluded: 'Standards-only, AS9100 and ISO 27001 topics are skipped' },
       guides: { approvedEligible: approvedEligible.map(q => q.id), pendingReview: pending.map(q => q.id), published: [...publishedGuides], publishedCoverage,
         needed: approvedEligible.length + pending.length < GUIDE_LOW_WATER ? Math.min(GUIDE_MAX_PER_RUN, Math.max(0, GUIDE_MAX_PENDING - pending.length)) : 0,
         sourcesNeeded, minSourcesPerTopic: MIN_TOPIC_SOURCES,
@@ -200,6 +201,7 @@ function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPost
       const keyword = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
       if (keyword.length < 8 || keyword.length > 80 || !/^[a-z0-9 ,:'-]+$/.test(keyword)) { reject('blogKeywords', raw, 'keyword must be 8–80 plain characters'); continue; }
       if (EXCLUDED_TOPIC_RE.test(keyword)) { reject('blogKeywords', raw, 'AS9100 and ISO 27001 are not covered on the blog'); continue; }
+      if (!hasPlatformTopicIntent(keyword)) { reject('blogKeywords', raw, 'keyword must express software or automation intent'); continue; }
       if (existing.has(keyword) || publishedKeywords.has(keyword)) { reject('blogKeywords', raw, 'already queued or published'); continue; }
       if (blogRoom <= 0) { reject('blogKeywords', raw, 'blog queue does not need more keywords this run'); continue; }
       blog.queue.push(keyword); existing.add(keyword); report.blogKeywords.added.push(keyword); blogRoom--;
@@ -230,7 +232,7 @@ function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPost
     const approvalStamp = review => ({ approval: 'approved', approvedBy: 'scout-reviewer', approvedAt: now.toISOString(), reviewRules: review.rules, reviewFindings: review.findings });
 
     // Topics parked earlier because the reviewer was unavailable are judged first.
-    for (const entry of guide.queue.filter(q => q.approval === 'proposed' && Array.isArray(q.candidateSources))) {
+    for (const entry of guide.queue.filter(q => q.approval === 'proposed' && isPlatformGuideTopic(q) && Array.isArray(q.candidateSources))) {
       const review = await judgeTopic(entry, entry.candidateSources, context().filter(c => c.id !== entry.id), judge);
       report.guideTopics.reReviewed.push({ id: entry.id, verdict: review.verdict, findings: review.findings });
       if (review.verdict === 'approve') {
@@ -251,6 +253,7 @@ function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPost
       const text = ['topic', 'primaryKeyword', 'audience', 'problem'].every(k => typeof t?.[k] === 'string' && t[k].trim());
       if (!validSlug(t?.id) || !text) { reject('guideTopics', label, 'id (6–80 char slug), topic, primaryKeyword, audience and problem are required'); continue; }
       if (EXCLUDED_TOPIC_RE.test(`${t.topic} ${t.primaryKeyword}`)) { reject('guideTopics', label, 'AS9100 and ISO 27001 are not covered'); continue; }
+      if (!isPlatformGuideTopic(t)) { reject('guideTopics', label, 'the primary keyword and topic title must lead with software or automation'); continue; }
       const names = [t.id, t.topic, t.primaryKeyword, ...(Array.isArray(t.aliases) ? t.aliases : [])].map(normalize);
       if (names.some(n => taken.has(n))) { reject('guideTopics', label, 'duplicates an existing topic, alias or keyword'); continue; }
       const slugs = Array.isArray(t.moduleSlugs) ? t.moduleSlugs : [];
@@ -291,7 +294,7 @@ function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPost
     for (const p of Array.isArray(proposals?.topicSources) ? proposals.topicSources : []) {
       const topicId = String(p?.topicId || '');
       const entry = guide.queue.find(q => q.id === topicId);
-      if (!entry || entry.approval !== 'approved') { reject('topicSources', topicId || '(unnamed)', 'topicId must name an approved topic in the guide queue'); continue; }
+      if (!entry || entry.approval !== 'approved' || !isPlatformGuideTopic(entry)) { reject('topicSources', topicId || '(unnamed)', 'topicId must name an approved software or automation topic in the guide queue'); continue; }
       if (publishedGuides.has(entry.id)) { reject('topicSources', topicId, 'topic is already published'); continue; }
       if (recordedSources(entry).length >= MIN_TOPIC_SOURCES || stockedThisRun.has(entry.id)) { reject('topicSources', topicId, 'topic already has its sources recorded'); continue; }
       const sources = Array.isArray(p.sources) ? p.sources : [];

@@ -45,11 +45,13 @@ test("a second run the same day is skipped, and --force cannot overwrite the pos
   assert.equal(fs.readFileSync(path.join(process.env.BLOG_CONTENT_DIR, `${SLUG}.md`), "utf-8"), before);
 });
 
-test("the published keyword leaves the queue", () => {
+test("queue status counts only eligible software and automation topics", () => {
   const { getQueueStatus } = require("../agents/content/keywordResearcher");
+  const { hasPlatformTopicIntent } = require("../agents/content/platformTopicIntent");
   const status = getQueueStatus();
   assert.equal(status.published, 1);
-  assert.equal(status.remaining, status.total - 1);
+  assert.ok(status.remaining > 0 && status.remaining < status.total);
+  assert.ok(status.next.every(hasPlatformTopicIntent));
   assert.ok(!status.next.includes("iso certification audit stage 1 vs stage 2"));
 });
 

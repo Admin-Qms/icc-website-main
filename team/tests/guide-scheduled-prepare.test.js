@@ -59,6 +59,8 @@ test('a brief lists the approved sources recorded on its topic so the writer ret
   assert.ok(stocked, 'the real queue has an approved topic with recorded sources');
   const result = manager.prepareGuide({ topicId: stocked.id });
   const brief = fs.readFileSync(path.join(store.loadJob(result.job.id).directory, 'brief.md'), 'utf8');
+  assert.ok(brief.includes(`Primary keyword: ${stocked.primaryKeyword}`));
+  assert.match(brief, /Lead with the software workflow/);
   assert.match(brief, /## Approved sources/);
   for (const url of stocked.sources) assert.ok(brief.includes(`- ${url}`), url);
   assert.ok(brief.indexOf('## Approved sources') < brief.indexOf('## Research queries'));

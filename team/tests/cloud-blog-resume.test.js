@@ -11,10 +11,14 @@ const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', yea
 test('a same-slot cloud brief resumes saved text and images before spending on a new topic', async () => {
   const folder = path.join(process.env.BLOG_DRAFT_DIR, `${date}-saved`);
   fs.mkdirSync(path.join(folder, 'images'), { recursive: true });
-  const draft = { title: 'Saved assignment', primaryKeyword: 'saved assignment', slotDate: date, slug: 'saved-assignment', bodyFile: 'body.md' };
+  const draft = { title: 'Saved QMS Software Assignment', primaryKeyword: 'qms software', slotDate: date, slug: 'saved-assignment', bodyFile: 'body.md' };
   fs.writeFileSync(path.join(folder, 'draft.json'), JSON.stringify(draft));
   fs.writeFileSync(path.join(folder, 'body.md'), 'Saved reviewed content');
   fs.writeFileSync(path.join(folder, 'images/hero.webp'), Buffer.from('saved bytes'));
+  const standardsDraft = path.join(process.env.BLOG_DRAFT_DIR, `${date}-standards-draft`);
+  fs.mkdirSync(standardsDraft, { recursive: true });
+  const legacyDraft = JSON.stringify({ ...draft, title: 'ISO 9001 requirements', primaryKeyword: 'iso 9001 requirements' });
+  fs.writeFileSync(path.join(standardsDraft, 'draft.json'), legacyDraft);
   const missed = path.join(process.env.BLOG_DRAFT_DIR, '2000-01-01-missed');
   fs.mkdirSync(missed, { recursive: true });
   fs.writeFileSync(path.join(missed, 'draft.json'), JSON.stringify({ ...draft, slotDate: '2000-01-01' }));
@@ -29,6 +33,7 @@ test('a same-slot cloud brief resumes saved text and images before spending on a
   assert.equal(result.folder, folder);
   assert.equal(fs.readFileSync(path.join(folder, 'body.md'), 'utf8'), 'Saved reviewed content');
   assert.deepEqual(fs.readFileSync(path.join(folder, 'images/hero.webp')), Buffer.from('saved bytes'));
+  assert.equal(fs.readFileSync(path.join(standardsDraft, 'draft.json'), 'utf8'), legacyDraft);
 });
 
 test('cloud publication refuses an expired slot and never invokes an API writer without its saved fixture', async () => {

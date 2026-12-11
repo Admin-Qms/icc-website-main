@@ -19,9 +19,9 @@ function setup(t, { blogQueue = [], guideQueue = [], published = [] } = {}) {
 }
 const queue = p => JSON.parse(fs.readFileSync(p.GUIDE_QUEUE_PATH, 'utf8')).queue;
 const bank = p => JSON.parse(fs.readFileSync(p.LINK_BANK_PATH, 'utf8')).industries.software_guides;
-const fullBlogQueue = Array.from({ length: 20 }, (_, i) => `iso 9001 topic number ${i}`);
+const fullBlogQueue = Array.from({ length: 20 }, (_, i) => `qms software topic number ${i}`);
 const stockedSources = ['https://www.iso.org/standard/9001', 'https://isocertificationconsultants.ca/solutions/document-control/'];
-const fullGuideQueue = ['a-topic-one', 'a-topic-two', 'a-topic-three', 'a-topic-four'].map((id, i) => ({ id, topic: id, approval: 'approved', priority: i + 1, sources: stockedSources }));
+const fullGuideQueue = ['a-topic-one', 'a-topic-two', 'a-topic-three', 'a-topic-four'].map((id, i) => ({ id, topic: `Software topic ${i}`, primaryKeyword: `quality software ${i}`, approval: 'approved', priority: i + 1, sources: stockedSources }));
 const topic = (overrides = {}) => ({ id: 'calibration-software', topic: 'Calibration management software', primaryKeyword: 'calibration software', audience: 'Canadian quality teams', problem: 'Tracking gauge calibration due dates', moduleSlugs: ['calibration-maintenance'],
   sources: [{ url: 'https://www.iso.org/standard/calibration-page', name: 'ISO page', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/', name: 'ICC module', context: 'c' }], ...overrides });
 const relevantPage = async url => ({ ok: true, status: 200, text: `Guidance on calibration of measuring equipment and management software for ${url}` });
@@ -34,8 +34,8 @@ test('status reports nothing needed when both queues are stocked and nothing awa
   assert.equal(status.nothingNeeded, true); assert.equal(status.blog.needed, 0); assert.equal(status.guides.needed, 0);
   assert.deepEqual(Object.keys(status.guides.reviewRules), Object.keys(REVIEW_RULES));
 });
-test('status counts only unpublished approved guide topics and unpublished, non-excluded blog keywords', t => {
-  const { scout, paths } = setup(t, { blogQueue: ['iso 9001 one', 'as9100 excluded', 'published one'], guideQueue: [...fullGuideQueue, { id: 'waiting-topic', topic: 'w', approval: 'proposed' }], published: [{ primaryKeyword: 'published one' }] });
+test('status counts only unpublished software-intent guide topics and blog keywords', t => {
+  const { scout, paths } = setup(t, { blogQueue: ['iso 9001 one', 'qms software', 'as9100 software', 'published software'], guideQueue: [...fullGuideQueue, { id: 'waiting-topic', topic: 'Workflow software', primaryKeyword: 'workflow software', approval: 'proposed' }, { id: 'legacy-topic', topic: 'ISO 9001 requirements', primaryKeyword: 'iso 9001 requirements', approval: 'approved' }], published: [{ primaryKeyword: 'published software' }] });
   fs.mkdirSync(path.join(paths.CONTENT_DIR, 'a-topic-one-software'), { recursive: true });
   fs.writeFileSync(path.join(paths.CONTENT_DIR, 'a-topic-one-software', 'guide.json'), JSON.stringify({ topicId: 'a-topic-one' }));
   const status = scout.scoutStatus();
@@ -112,9 +112,9 @@ test('a topic the reviewer fails on any rule is rejected with its findings and n
 test('blocked domains, unreachable pages and pages that do not mention the topic are rejected before the reviewer runs', async t => {
   const { scout } = setup(t);
   let reviewerCalls = 0; const reviewer = async () => { reviewerCalls++; return { rules: passAll, findings: [] }; };
-  const blocked = topic({ id: 'blocked-topic', topic: 'Blocked', primaryKeyword: 'blocked keyword', sources: [{ url: 'https://www.reddit.com/r/qms', name: 'n', context: 'c' }, { url: 'https://www.iso.org/x', name: 'n', context: 'c' }] });
-  const dead = topic({ id: 'dead-link-topic', topic: 'Dead link', primaryKeyword: 'dead link keyword', sources: [{ url: 'https://www.iso.org/standard/dead-page', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/', name: 'n', context: 'c' }] });
-  const offTopic = topic({ id: 'off-topic-topic', topic: 'Off topic', primaryKeyword: 'off topic keyword' });
+  const blocked = topic({ id: 'blocked-topic', topic: 'Blocked software', primaryKeyword: 'blocked software keyword', sources: [{ url: 'https://www.reddit.com/r/qms', name: 'n', context: 'c' }, { url: 'https://www.iso.org/x', name: 'n', context: 'c' }] });
+  const dead = topic({ id: 'dead-link-topic', topic: 'Dead link software', primaryKeyword: 'dead link software keyword', sources: [{ url: 'https://www.iso.org/standard/dead-page', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/', name: 'n', context: 'c' }] });
+  const offTopic = topic({ id: 'off-topic-topic', topic: 'Off topic software', primaryKeyword: 'off topic software keyword' });
   const fetchPage = async url => url.includes('dead-page') ? { ok: false, text: '' } : { ok: true, text: 'This page is about welding procedures only.' };
   const report = await scout.applyProposals({ guideTopics: [blocked, dead, offTopic] }, { fetchPage, reviewer });
   assert.equal(reviewerCalls, 0);
@@ -140,9 +140,9 @@ test('a reviewer outage parks the topic as proposed and the next run re-reviews 
   assert.deepEqual(queue(paths)[0].sources, topic().sources.map(source => source.url));
 });
 test('a parked topic the reviewer later rejects is removed from the queue', async t => {
-  const { scout, paths } = setup(t, { guideQueue: [{ id: 'parked-topic', topic: 'Parked', primaryKeyword: 'parked keyword', moduleSlugs: ['document-control'], approval: 'proposed', candidateSources: [{ url: 'https://www.iso.org/p', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/document-control/', name: 'n', context: 'c' }] }] });
+  const { scout, paths } = setup(t, { guideQueue: [{ id: 'parked-topic', topic: 'Parked software', primaryKeyword: 'parked software', moduleSlugs: ['document-control'], approval: 'proposed', candidateSources: [{ url: 'https://www.iso.org/p', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/document-control/', name: 'n', context: 'c' }] }] });
   const reviewer = async () => ({ rules: { ...passAll, R1_SCOPE: 'fail' }, findings: ['R1_SCOPE: this is a standards explainer.'] });
-  const report = await scout.applyProposals({}, { fetchPage: async () => ({ ok: true, text: 'parked keyword guidance' }), reviewer });
+  const report = await scout.applyProposals({}, { fetchPage: async () => ({ ok: true, text: 'parked software guidance' }), reviewer });
   assert.equal(report.guideTopics.reReviewed[0].verdict, 'reject'); assert.equal(report.changed, true);
   assert.deepEqual(queue(paths), []);
 });
@@ -150,8 +150,8 @@ test('invalid, duplicate, excluded and surplus proposals are rejected with reaso
   const { scout, paths } = setup(t, { blogQueue: fullBlogQueue, guideQueue: fullGuideQueue });
   const before = fs.readFileSync(paths.GUIDE_QUEUE_PATH, 'utf8');
   const report = await scout.applyProposals({
-    blogKeywords: ['iso 9001 topic number 1', 'iso 27001 controls list', 'x', 'iatf 16949 layered process audit'],
-    guideTopics: [topic({ id: 'bad' }), topic({ id: 'a-topic-one-alias', topic: 'a-topic-one' }), topic({ moduleSlugs: ['payroll'] }), topic({ sources: [{ url: 'https://isocertificationconsultants.ca/x/', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/y/', name: 'n', context: 'c' }] }), topic()],
+    blogKeywords: ['qms software topic number 1', 'iso 27001 controls list', 'x', 'calibration automation workflows'],
+    guideTopics: [topic({ id: 'bad' }), topic({ id: 'a-topic-one-alias', aliases: ['a-topic-one'] }), topic({ moduleSlugs: ['payroll'] }), topic({ sources: [{ url: 'https://isocertificationconsultants.ca/x/', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/y/', name: 'n', context: 'c' }] }), topic()],
   }, { fetchPage: relevantPage, reviewer: approveAll });
   assert.equal(report.changed, false);
   assert.deepEqual(report.blogKeywords.rejected.map(r => r.reasons[0]), ['already queued or published', 'AS9100 and ISO 27001 are not covered on the blog', 'keyword must be 8–80 plain characters', 'blog queue does not need more keywords this run']);
@@ -161,8 +161,8 @@ test('invalid, duplicate, excluded and surplus proposals are rejected with reaso
   assert.equal(fs.readFileSync(paths.GUIDE_QUEUE_PATH, 'utf8'), before);
 });
 test('blog keywords top the queue up to four weeks and no further', async t => {
-  const { scout, paths } = setup(t, { blogQueue: ['iso 9001 remaining one'] });
-  const proposals = Array.from({ length: 40 }, (_, i) => `iso 14001 scout keyword ${i}`);
+  const { scout, paths } = setup(t, { blogQueue: ['qms software remaining one'] });
+  const proposals = Array.from({ length: 40 }, (_, i) => `qms automation scout keyword ${i}`);
   const report = await scout.applyProposals({ blogKeywords: proposals });
   assert.equal(report.blogKeywords.added.length, 27); assert.equal(report.blogKeywords.rejected.length, 13);
   assert.equal(JSON.parse(fs.readFileSync(paths.KEYWORD_QUEUE_PATH, 'utf8')).queue.length, 28);
@@ -170,9 +170,23 @@ test('blog keywords top the queue up to four weeks and no further', async t => {
 });
 test('dry run reports without writing', async t => {
   const { scout, paths } = setup(t, { blogQueue: [] });
-  const report = await scout.applyProposals({ blogKeywords: ['iso 45001 hazard register'] }, { dryRun: true });
-  assert.deepEqual(report.blogKeywords.added, ['iso 45001 hazard register']);
+  const report = await scout.applyProposals({ blogKeywords: ['hazard register software'] }, { dryRun: true });
+  assert.deepEqual(report.blogKeywords.added, ['hazard register software']);
   assert.equal(JSON.parse(fs.readFileSync(paths.KEYWORD_QUEUE_PATH, 'utf8')).queue.length, 0);
+});
+
+test('Scout rejects standards-first proposals before fetching or requesting review', async t => {
+  const { scout } = setup(t);
+  const report = await scout.applyProposals({
+    blogKeywords: ['iso 9001 certification requirements'],
+    guideTopics: [topic({ topic: 'ISO 9001 Calibration Requirements With Software' })],
+  }, {
+    fetchPage: async () => assert.fail('standards-first proposal reached source fetching'),
+    reviewer: async () => assert.fail('standards-first proposal reached independent review'),
+  });
+  assert.match(report.blogKeywords.rejected[0].reasons[0], /software or automation intent/);
+  assert.match(report.guideTopics.rejected[0].reasons[0], /lead with software or automation/);
+  assert.equal(report.changed, false);
 });
 test('the real module slug list, trusted and blocked domains load from the repository', () => {
   const real = require('../agents/content/topicScout');
@@ -192,7 +206,7 @@ const capaSources = [{ url: 'https://www.iso.org/standard/capa-guidance', name: 
 const capaPage = async url => ({ ok: true, status: 200, text: `CAPA software workflows: corrective action and nonconformity guidance for ${url}` });
 
 test('status lists approved unpublished topics with fewer than two recorded sources, and that alone keeps the scout running', t => {
-  const { scout } = setup(t, { blogQueue: fullBlogQueue, guideQueue: [...fullGuideQueue, seeded, { ...seeded, id: 'one-source-topic', topic: 'One source topic', sources: ['https://www.iso.org/standard/9001'] }] });
+  const { scout } = setup(t, { blogQueue: fullBlogQueue, guideQueue: [...fullGuideQueue, seeded, { ...seeded, id: 'one-source-topic', topic: 'One source software topic', sources: ['https://www.iso.org/standard/9001'] }] });
   const status = scout.scoutStatus();
   assert.deepEqual(status.guides.sourcesNeeded.map(s => s.id), ['capa-workflows', 'one-source-topic']);
   assert.deepEqual(Object.keys(status.guides.sourcesNeeded[0]).sort(), ['id', 'moduleSlugs', 'primaryKeyword', 'problem', 'recordedSources', 'topic']);
@@ -218,7 +232,7 @@ test('sources the reviewer passes are banked and recorded on the approved topic'
   assert.deepEqual(scout.scoutStatus().guides.sourcesNeeded, []);
 });
 test('source proposals for unknown, unapproved, published or already stocked topics are rejected and nothing is written', async t => {
-  const { scout, paths } = setup(t, { blogQueue: fullBlogQueue, guideQueue: [...fullGuideQueue, seeded, { ...seeded, id: 'waiting-topic', topic: 'Waiting topic', approval: 'proposed' }] });
+  const { scout, paths } = setup(t, { blogQueue: fullBlogQueue, guideQueue: [...fullGuideQueue, seeded, { ...seeded, id: 'waiting-topic', topic: 'Waiting software topic', approval: 'proposed' }] });
   const report = await scout.applyProposals({ topicSources: [
     { topicId: 'no-such-topic', sources: capaSources }, { topicId: 'waiting-topic', sources: capaSources }, { topicId: 'a-topic-one', sources: capaSources },
     { topicId: 'capa-workflows', sources: [capaSources[1]] }, { topicId: 'capa-workflows', sources: [capaSources[1], { ...capaSources[1], url: 'https://isocertificationconsultants.ca/other/' }] },

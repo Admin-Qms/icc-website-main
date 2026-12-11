@@ -1,6 +1,7 @@
 const { validSlug } = require('../../../lib/guide-contract.cjs');
 const { keywordCovered } = require('../shared/contentStore');
 const { normalize } = require('../shared/guideTopics');
+const { hasPlatformTopicIntent, isPlatformFirstTitle } = require('./platformTopicIntent');
 const SECTIONS = [
   ['mapping-workflows', 'Mapping the current workflow', ['Define the operational problem', 'Identify records and handoffs', 'Assign owners and decisions', 'Set acceptance criteria']],
   ['evaluating-software', 'Evaluating software capabilities', ['Build a workflow-based shortlist', 'Test the decision points', 'Examine evidence and permissions', 'Compare cost and support']],
@@ -82,6 +83,7 @@ function validateGuideOutline(outline, research, topic) {
   const keyword = topic?.primaryKeyword || outline.primaryKeyword;
   if (keyword) {
     if (!keywordCovered(keyword, outline.title) || !keywordCovered(keyword, outline.description)) issues.push(`Introduction title and description must name the keyword "${keyword}"`);
+    if (hasPlatformTopicIntent(keyword) && !isPlatformFirstTitle(outline.title)) issues.push('Introduction title must lead with QMS software or workflow automation');
     for (const c of outline.chapters) if (c && !keywordCovered(keyword, c.title) && !keywordCovered(keyword, c.description)) issues.push(`Chapter title or description must name the keyword "${keyword}": ${c.slug}`);
   }
   if (outline.chapters?.length !== 9) issues.push('Nine chapters required');

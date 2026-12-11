@@ -5,20 +5,27 @@ const fs = require('node:fs'); const path = require('node:path');
 const { root } = require('./helpers/env');
 const config = require('../agents/shared/config');
 const queue = path.join(root, 'keywords.json');
+const standardsKeyword = 'iso nonconformance major vs minor';
 const nonconformance = {
-  primaryKeyword: 'iso nonconformance major vs minor',
-  title: '5 ISO Nonconformance Myths That Derail Quality Systems in Ontario Manufacturing',
-  metaDescription: 'Understand major vs minor nonconformances in ISO 9001. Learn classification rules, corrective action requirements, and audit reporting standards.',
+  primaryKeyword: 'nonconformance tracking software',
+  title: '5 Nonconformance Myths That Derail Quality Systems in Ontario Manufacturing',
+  metaDescription: 'Use nonconformance tracking software to capture affected products, assign corrective actions, and review the evidence before closing a finding.',
 };
-fs.writeFileSync(queue, JSON.stringify({ queue: ['iso 17025 measurement uncertainty requirements', nonconformance.primaryKeyword] }));
+const keywords = ['gauge calibration tracking software', nonconformance.primaryKeyword, standardsKeyword];
+const writeQueue = values => fs.writeFileSync(queue, JSON.stringify({ queue: values }));
+writeQueue(keywords);
 config.KEYWORD_QUEUE_PATH = queue;
 let replies = [];
+let candidatePrompt = '';
 const api = require('../agents/shared/claude');
-api.claudeCallFast = async () => JSON.stringify(replies.shift());
+api.claudeCallFast = async (_system, prompt) => {
+  candidatePrompt = prompt;
+  return JSON.stringify(replies.shift());
+};
 const { pickKeyword } = require('../agents/content/keywordResearcher');
-const valid = () => ({ primaryKeyword: 'iso 17025 measurement uncertainty requirements', title: 'ISO 17025 Measurement Uncertainty Requirements for Testing Labs', metaDescription: 'Review ISO 17025 measurement uncertainty requirements, build supported uncertainty budgets, and check testing records before accreditation review.' });
-test('the title from the December 2 brief must be corrected before the keyword assignment is returned', async () => {
-  const corrected = { ...nonconformance, title: '5 Myths About Major and Minor ISO Nonconformances in Manufacturing' };
+const valid = () => ({ primaryKeyword: 'gauge calibration tracking software', title: 'Gauge Calibration Tracking Software for Testing Labs', metaDescription: 'Use gauge calibration tracking software to check instrument status, retrieve certificates, and schedule calibration reviews across your testing labs.' });
+test('the title must cover the selected software keyword before the assignment is frozen', async () => {
+  const corrected = { ...nonconformance, title: '5 Myths About Nonconformance Tracking Software in Manufacturing' };
   replies = [nonconformance, corrected];
   const result = await pickKeyword();
   assert.equal(result.title, corrected.title);
@@ -29,14 +36,14 @@ test('exhausted keyword attempts report both an off-topic title and measured des
   const invalid = { ...nonconformance, metaDescription: 'Too short' };
   replies = [invalid, invalid];
   await assert.rejects(pickKeyword(), error => {
-    assert.match(error.message, /title must cover "iso nonconformance major vs minor"/i);
+    assert.match(error.message, /title must cover "nonconformance tracking software"/i);
     assert.match(error.message, /description must contain 120–160 characters.*received 9/i);
     return true;
   });
 });
 test('an invalid model meta description is rejected before it can become a fixed assignment', async () => {
-  const bad = { ...valid(), metaDescription: 'ISO 17025 measurement uncertainty requirements guide. Essential checklist for testing labs establishing uncertainty budgets and maintaining accreditation compliance.' };
-  assert.equal(bad.metaDescription.length, 165);
+  const bad = { ...valid(), metaDescription: valid().metaDescription + ' Compare additional maintenance options.' };
+  assert.ok(bad.metaDescription.length > 160);
   replies = [bad, valid()];
   const result = await pickKeyword();
   assert.equal(result.metaDescription, valid().metaDescription);
@@ -52,11 +59,32 @@ test('a description missing the primary topic is rejected before freezing', asyn
 });
 
 test('country US and labeled Class I metadata retain the canonical voice exceptions', async () => {
-  const allowed = { ...valid(), metaDescription: 'Review ISO 17025 measurement uncertainty requirements for US testing labs, including Class I device examples and supported calibration records.' };
+  const allowed = { ...valid(), metaDescription: 'Use gauge calibration tracking software at US testing labs to review calibration records for Class I devices and see which instruments are due.' };
   replies = [allowed, valid()];
   assert.equal((await pickKeyword()).metaDescription, allowed.metaDescription);
 });
 test('actual first-person metadata is rejected before freezing', async () => {
-  replies = [{ ...valid(), metaDescription: 'We review ISO 17025 measurement uncertainty requirements, supported budgets and calibration records for testing laboratories and accreditation.' }, valid()];
+  replies = [{ ...valid(), metaDescription: 'We use gauge calibration tracking software to review certificates, find due dates, and check the records kept for testing lab instruments.' }, valid()];
   assert.equal((await pickKeyword()).metaDescription, valid().metaDescription);
+});
+
+test('standards-only queue entries and a standards-first title cannot become a daily brief', async () => {
+  replies = [{ ...valid(), primaryKeyword: standardsKeyword }, valid()];
+  assert.equal((await pickKeyword()).primaryKeyword, valid().primaryKeyword);
+  assert.doesNotMatch(candidatePrompt.split('Already published')[0], new RegExp(standardsKeyword));
+
+  const title = 'ISO 17025 Compliance With Gauge Calibration Tracking Software';
+  replies = [{ ...valid(), title }, { ...valid(), title }];
+  await assert.rejects(pickKeyword(), /Lead the title with the software or automation/);
+});
+
+test('standards-only inventory fails before requesting a keyword model', async () => {
+  writeQueue([standardsKeyword]);
+  candidatePrompt = '';
+  try {
+    await assert.rejects(pickKeyword(), /No unpublished software or automation keywords/);
+    assert.equal(candidatePrompt, '');
+  } finally {
+    writeQueue(keywords);
+  }
 });

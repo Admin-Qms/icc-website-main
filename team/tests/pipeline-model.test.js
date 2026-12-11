@@ -9,10 +9,10 @@ const assert = require("node:assert/strict");
 const path = require("path");
 const sharp = require("sharp");
 
-const KEYWORD = "iso 9001 internal audit checklist";
-const TITLE = "An ISO 9001 Internal Audit Checklist for Hamilton Machine Shops";
+const KEYWORD = "qms software for machine shops";
+const TITLE = "QMS Software for Hamilton Machine Shops";
 const FIRST_PERSON = "We always recommend starting the audit programme early.";
-const PASTED_KEYWORD = "Keep an **iso 9001 internal audit checklist** at every workstation and analyse the colour of the tags.";
+const PASTED_KEYWORD = "Use **qms software for machine shops** to share an iso 9001 internal audit checklist and analyse the colour of the tags.";
 
 const calls = [];
 let draft = "";
@@ -29,7 +29,7 @@ function reply(system, user) {
       articleType: "case-study",
       searchIntent: "informational",
       title: TITLE,
-      metaDescription: "An ISO 9001 internal audit checklist for machine shops: what to check, which records to pull and how to report findings clearly.",
+      metaDescription: "Use QMS software for machine shops to plan internal audits, find the records needed on the shop floor, and assign follow-up to a named owner.",
       h2Structure: ["Why Internal Audits Matter"],
       faqQuestions: ["How often should a shop audit?"],
       targetCity: "Hamilton",
@@ -138,12 +138,12 @@ test("a flawed model draft is repaired, illustrated and published", async () => 
   assert.ok(result.files.every((f) => f.startsWith(root)));
 
   const post = store.getPost(result.slug);
-  assert.equal(post.slug, "an-iso-9001-internal-audit-checklist-for-hamilton-machine-shops");
+  assert.equal(post.slug, "qms-software-for-hamilton-machine-shops");
   assert.equal(post.targetCity, "Hamilton");
   assert.ok(!/^# /m.test(post.body), "the H1 was removed");
   assert.ok(!post.body.includes("Here is the cleaned article"), "model preamble was removed");
   assert.ok(!post.body.includes(FIRST_PERSON), "first person was patched out");
-  assert.ok(!post.body.includes("**iso 9001 internal audit checklist**"), "the pasted bold keyword was unbolded");
+  assert.ok(!post.body.toLowerCase().includes(`**${KEYWORD}**`), "the pasted bold keyword was unbolded");
   assert.ok(post.body.includes("ISO 9001 internal audit checklist"), "the standard name was capitalized");
   assert.ok(post.body.includes("analyze the color"), "British spelling was changed to US");
   assert.match(post.body, /^## /m);
@@ -164,6 +164,8 @@ test("a flawed model draft is repaired, illustrated and published", async () => 
     const meta = await sharp(path.join(process.env.BLOG_IMAGE_DIR, "..", "..", img.src.replace("/images/", "images/"))).metadata();
     assert.deepEqual([meta.width, meta.height], [1200, 675]);
   }
+  const { getQueueStatus } = require("../agents/content/keywordResearcher");
+  assert.ok(!getQueueStatus().next.includes(KEYWORD), "the published software keyword was removed from available topics");
 });
 
 test("an image already used by a post is not accepted again", async () => {

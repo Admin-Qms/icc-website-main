@@ -48,7 +48,7 @@ Exit code 0 means published (or nothing to do today); 1 means the run failed and
 ## What a run does
 
 1. One article per day unless `--force`.
-2. Picks the next topic from `memory/keyword-queue.json`.
+2. Picks an unpublished QMS software or automation keyword from `memory/keyword-queue.json`. The title and description lead with the software workflow before the brief is frozen. Scout counts and replenishes eligible keywords.
 3. Loads context: real site pages to link to, approved outside links, current standard editions, recent posts to avoid repeating.
 4. Writes, cleans, grammar-checks and originality-checks the article.
 5. Runs the text quality gate, with up to two targeted fix passes. A failure stops here.
