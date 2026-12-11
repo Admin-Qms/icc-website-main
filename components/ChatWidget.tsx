@@ -10,6 +10,7 @@ import { ANTHONY_MANNELLA } from "@/lib/people";
 import { chatReplyMarkdown, safeSiteHref } from "@/lib/chatLinks";
 import { CHAT_HISTORY_KEY, CHAT_HISTORY_TTL_MS, lastFiveExchanges, modelMessagesFromHistory, readStoredChatHistory, serializeChatHistory } from "@/lib/chatHistory";
 import { ChatRequestError, requestChat } from "@/lib/chatClient";
+import { LeadCapture } from "./LeadCapture";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -80,6 +81,7 @@ export function ChatWidget() {
   const [mobileViewport, setMobileViewport] = useState<{ height: number; top: number } | null>(null);
   const [unreadReply, setUnreadReply] = useState(false);
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
+  const [followUp, setFollowUp] = useState<"closed" | "open" | "sent">("closed");
   const expiresAtRef = useRef<number | null>(null);
   const sendingRef = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -461,7 +463,35 @@ export function ChatWidget() {
 
           {unreadReply && <button type="button" onClick={showReply} className="min-h-11 shrink-0 border-t border-teal-200 bg-teal-50 px-3 text-sm font-semibold text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">View new reply</button>}
 
-          <div className="shrink-0 bg-slate-50 px-3 py-2.5">
+          {followUp === "open" && (
+            <div className="max-h-[55%] shrink-0 overflow-y-auto border-t border-slate-200 bg-white px-3 py-3">
+              <p className="mb-2 text-xs leading-5 text-slate-600">
+                Leave your details and a person from the team will reply by email within one business day, with this conversation in hand.
+              </p>
+              <LeadCapture
+                dense
+                request="chat"
+                source="chat_follow_up"
+                message={() => messages.map((m) => `${m.role === "user" ? "Visitor" : "AI Assistant"}: ${m.content}`).join("\n\n")}
+                submitLabel="Send to the team"
+                note="Used only to reply to you. No newsletter, no sharing."
+                onDone={() => setFollowUp("sent")}
+              />
+            </div>
+          )}
+
+          <div className="flex shrink-0 flex-wrap items-center gap-2 bg-slate-50 px-3 py-2.5">
+            {messages.some((m) => m.role === "assistant") && followUp !== "sent" && (
+              <button
+                type="button"
+                onClick={() => setFollowUp(followUp === "open" ? "closed" : "open")}
+                aria-expanded={followUp === "open"}
+                className="inline-flex min-h-11 items-center rounded-full border border-teal-300 bg-white px-3 py-1.5 text-xs font-semibold text-teal-800 transition hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:min-h-9"
+              >
+                {followUp === "open" ? "Hide follow-up form" : "Email me a follow-up"}
+              </button>
+            )}
+            {followUp === "sent" && <span role="status" className="text-xs font-semibold text-teal-800">Sent. The team will reply by email.</span>}
             <Link
               href="/contact/"
               onClick={closeChat}

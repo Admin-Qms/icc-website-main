@@ -4,6 +4,7 @@ import { PageHeader, SectionHeading, CTASection } from "@/components/ui";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion";
 import { Icon, ArrowRight, Check } from "@/components/Icons";
 import { PLATFORM, DIFFERENTIATORS, AI_PRINCIPLES, SITE } from "@/lib/site";
+import { SolutionTeam } from "@/components/SolutionTeam";
 import { pageTitle } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/blog";
 import { PlatformLoop } from "@/components/loops";
@@ -148,14 +149,16 @@ export default function PlatformPage() {
         </div>
       </section>
 
+      <SolutionTeam tone="soft" />
+
       {/* hybrid */}
       <section className="bg-white py-16 lg:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading
-              eyebrow="Optional consulting"
-              title="Experts when you want them"
-              intro="Use the software on its own, or bring in our certified consultants to set it up with you and guide you to certification. Either way the work is done and defensible, because the software holds the evidence. The certification body certifies; we prepare you."
+              eyebrow="Consulting included"
+              title="Experts beside you, from onboarding to every audit"
+              intro="Your domain expert manages your standards and compliance requirements with you, and your project manager makes sure onboarding is smooth and every document is moved into, or created in, the platform. The certification body certifies; we prepare you and keep you ready."
             />
           </div>
           <Stagger className="grid gap-4 sm:grid-cols-2">

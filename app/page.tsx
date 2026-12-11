@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Hero } from "@/components/home/Hero";
 import { Benefits } from "@/components/home/Benefits";
 import { CustomerLogos } from "@/components/home/CustomerLogos";
+import { SolutionTeam } from "@/components/SolutionTeam";
 import { SectionHeading, CTASection } from "@/components/ui";
 import { Check } from "@/components/Icons";
 import { ANTHONY_MANNELLA } from "@/lib/people";
@@ -37,6 +38,8 @@ export default function Home() {
       <CustomerLogos />
 
       <Benefits />
+
+      <SolutionTeam tone="soft" />
 
       {/* BUILT BY ISO AUDITORS */}
       <section className="border-b border-slate-200 bg-white py-16 lg:py-24">

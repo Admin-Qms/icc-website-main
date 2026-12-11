@@ -46,6 +46,8 @@ export function Footer() {
                 {m.name}
               </FooterLink>
             ))}
+            <FooterLink href="/software/iso-9001-software">ISO 9001 software</FooterLink>
+            <FooterLink href="/software">Software by standard →</FooterLink>
             <FooterLink href="/solutions">All software modules →</FooterLink>
           </FooterCol>
 

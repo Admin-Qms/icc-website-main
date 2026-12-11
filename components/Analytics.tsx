@@ -19,7 +19,18 @@ export function Analytics() {
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 var host = location.hostname.replace(/^www\\./, '');
-if (host === '${SITE.domain}') gtag('config', '${GA_MEASUREMENT_ID}');`}
+if (host === '${SITE.domain}') {
+  gtag('config', '${GA_MEASUREMENT_ID}');
+  // One listener records every click towards a lead: phone, email and contact-page links.
+  document.addEventListener('click', function (event) {
+    var link = event.target instanceof Element && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var name = /^tel:/.test(href) ? 'phone_click' : /^mailto:/.test(href) ? 'email_click'
+      : /^\/contact\/?(?:[?#]|$)/.test(href) ? 'contact_cta_click' : '';
+    if (name) gtag('event', name, { link_text: (link.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+  }, true);
+}`}
       </Script>
     </>
   );

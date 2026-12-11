@@ -21,6 +21,9 @@ import {
 } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 import { pageTitle } from "@/lib/seo";
+import { seoOverride } from "@/lib/seo-overrides";
+import { getChecklist } from "@/lib/checklists";
+import { ChecklistOffer } from "@/components/ChecklistOffer";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -30,9 +33,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = getPost(params.slug);
   if (!post) return {};
   const url = `/blog/${post.slug}`;
+  const seo = seoOverride(`${url}/`);
   return {
-    title: pageTitle(post.title),
-    description: post.description,
+    title: pageTitle(seo?.title ?? post.title),
+    description: seo?.description ?? post.description,
     keywords: post.keywords,
     alternates: { canonical: url },
     // A child openGraph replaces the layout's, so site-level fields are restated.
@@ -66,6 +70,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const toc = getHeadings(post.body).filter((h) => h.depth === 2);
   const faq = splitFaq(post.body);
   const related = getRelatedPosts(post);
+  const checklist = getChecklist(post.slug);
   const url = `${SITE.url}/blog/${post.slug}/`;
 
   const jsonLd = {
@@ -138,6 +143,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 <figcaption className="mt-2 text-xs text-slate-500">Photo: {post.image.credit}</figcaption>
               )}
             </figure>
+
+            {checklist && <ChecklistOffer slug={checklist.slug} title={checklist.title} itemCount={checklist.items.length} />}
 
             <div className="mt-10">
               <Markdown>{faq.main}</Markdown>

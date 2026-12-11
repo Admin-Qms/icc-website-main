@@ -3,7 +3,13 @@ import { SITE, STANDARDS } from "../lib/site.ts";
 
 const MAX_BODY_BYTES = 24_000;
 const WINDOW_MS = 10 * 60_000;
-const REQUEST_LABELS: Record<string, string> = { demo: "Demo", consultation: "Consultation", assessment: "Assessment" };
+const REQUEST_LABELS: Record<string, string> = {
+  demo: "Demo",
+  consultation: "Consultation",
+  assessment: "Assessment",
+  download: "Checklist download",
+  chat: "Chat follow-up",
+};
 // Best-effort per-instance protection; Vercel Firewall can enforce a shared limit.
 const clients = new Map<string, { count: number; resetAt: number }>();
 
@@ -104,7 +110,7 @@ export default {
       reply_to: enquiry.email,
       subject: `${requestLabel} request — ${standard} — ${enquiry.company}`,
       text: [
-        `New enquiry from ${SITE.url}/contact/`,
+        `New ${requestLabel.toLowerCase()} lead from ${SITE.url}`,
         `Name: ${enquiry.name}`,
         `Email: ${enquiry.email}`,
         `Phone: ${enquiry.phone || "Not provided"}`,
