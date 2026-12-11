@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iatf-16949",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "What does IATF 16949 certification require?",
+    answer:
+      "IATF 16949 certification requires a site that manufactures automotive production or service parts, a quality system meeting both ISO 9001:2015 and IATF 16949:2016, customer-specific requirements built in, linked core tool records such as PFMEA, control plan and PPAP, a full internal audit program and a management review, then Stage 1 and Stage 2 audits by an IATF-recognized certification body.",
+  },
   overview: [
     "IATF 16949 is the quality management system standard for automotive production and service part suppliers, published by the International Automotive Task Force (IATF), a group of vehicle manufacturers and their trade associations. It is not a stand-alone standard: it supplements ISO 9001:2015 and is implemented together with it.",
     "IATF 16949:2016 is the current edition. The IATF has announced a second edition in development, but it has not been published, and IATF 16949:2016 remains the standard certification audits use. Only certification bodies recognized by the IATF can issue an IATF 16949 certificate, and each certificate can be checked by its IATF number in the IATF customer portal.",
@@ -94,6 +99,16 @@ const copy: PageCopy = {
       question: "Is a new edition of IATF 16949 coming?",
       answer:
         "The IATF has announced that a second edition is in development, but it has not been published. IATF 16949:2016 remains the valid standard, and certification audits continue against it. Until the IATF publishes the new edition and its transition rules, there is nothing to change in your system on account of it. Building to the current edition is the right course.",
+    },
+    {
+      question: "How long does IATF 16949 certification take?",
+      answer:
+        "From a standing start, IATF 16949 certification typically takes nine to fifteen months, and a plant with a working ISO 9001 system and current PPAP records can often move faster. The calendar is set by evidence. Before the initial audit, the certification body expects the system to have run long enough to produce performance data, such as customer scorecards and delivery and quality trends, along with a complete internal audit program covering the system, manufacturing processes and products, and a management review. Ask the certification body early how much performance history it will want to see. Headcount, shifts and remote support locations also move the date.",
+    },
+    {
+      question: "What happens at the Stage 1 and Stage 2 certification audits?",
+      answer:
+        "Under the IATF Rules 6th Edition, Stage 1 is a readiness review. The auditor checks whether the site is ready for Stage 2, looking at the scope, customer-specific requirements, performance data, the internal audit program and the management review, and the certification body decides whether to proceed or repeat Stage 1. Stage 2 audits implementation and effectiveness, following part numbers from launch records to the production line across shifts. Any nonconformities raised must be closed, or verified as fully resolved, within 90 days of the last audit day before a certificate can be issued.",
     },
   ],
 };

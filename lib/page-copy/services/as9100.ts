@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "as9100",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get AS9100 certified in Canada?",
+    answer:
+      "To get AS9100 certified in Canada, a company builds a quality system that meets AS9100D, which contains ISO 9001:2015 plus aerospace requirements such as configuration management and counterfeit part prevention, runs it to produce records, then passes Stage 1 and Stage 2 audits by a certification body accredited for the aerospace scheme. The certificate is then listed in OASIS.",
+  },
   overview: [
     "AS9100 is the quality management system standard for organizations that design, produce or support products for the aviation, space and defense industries. It is developed by the International Aerospace Quality Group (IAQG) and published in the Americas by SAE International. It contains every requirement of ISO 9001:2015 and adds requirements specific to aerospace work.",
     "AS9100D, released in September 2016, is the current revision. A successor revision is in development at the IAQG but has not been published, so certification audits continue against AS9100D. Customer and regulatory requirements sit alongside it, and where they conflict with the standard, the customer or regulatory requirement takes precedence.",
@@ -96,6 +101,16 @@ const copy: PageCopy = {
       question: "Do you need AS9100 to supply the aerospace industry?",
       answer:
         "It depends on the customer. No Canadian law requires AS9100, but aerospace primes and larger suppliers commonly make it a condition of their approved supplier lists and flow it down through purchase orders. Some buyers accept ISO 9001 for lower-risk items. If a customer asks for it, [talk to a consultant](/contact/) about the scope and timeline before the next quote is due.",
+    },
+    {
+      question: "How long does AS9100 certification take?",
+      answer:
+        "For a shop that already runs a working ISO 9001 system, AS9100 certification typically takes six to nine months. A shop starting without a certified system should plan for nine to twelve months or more. Headcount, the number of sites, design responsibility and in-house special processes all move the date. Certification bodies typically want the system running, with an internal audit covering the aerospace requirements and a management review completed, before the Stage 2 audit, so records such as first article inspections and configuration changes need time to build up.",
+    },
+    {
+      question: "Who issues the AS9100 certificate?",
+      answer:
+        "A certification body accredited for the IAQG aerospace scheme issues it. In Canada, the Standards Council of Canada runs an accreditation program, recognized by the IAQG, for the bodies that audit AS9100. The certification body audits to AS9101 under the certification requirements of AS9104/1 and enters the certificate in the IAQG's OASIS database. Confirm a body's aerospace accreditation before signing with it, because aerospace customers check OASIS, and a certificate that is not listed there will not be treated as valid.",
     },
   ],
 };

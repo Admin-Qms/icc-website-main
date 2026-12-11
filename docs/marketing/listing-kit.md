@@ -1,90 +1,48 @@
-# Software directory and Google Business Profile kit
+# Google presence kit
 
-Copy-ready text for listing the platform where software buyers and AI assistants look. Software buyers compare on G2, Capterra, Software Advice and GetApp, and those sites are often cited in AI answers. The Owner creates each account, accepts the terms and handles verification codes. Nothing here has been submitted.
+Manufacturers find suppliers through Google, not software directories, so this kit covers Google only (Owner, 2026-12-11: no G2, Capterra or similar directories). The Owner already runs the Google Analytics and Google Ads accounts; this file is copy and steps for the Google Business Profile and Google reviews. Nothing here has been submitted.
 
-The offer is a complete solution (Owner, 2026-12-11): the platform plus a domain expert who manages the client's standards and compliance requirements, and a project manager who runs onboarding and moves or creates every document in the platform. Say this in every listing.
+The offer is a complete solution (Owner, 2026-12-11): the platform plus a domain expert who manages the client's standards and compliance requirements, and a project manager who runs onboarding and moves or creates every document in the platform. Say this everywhere.
 
-Rules for every listing (Owner decisions): call the product "compliance management software" (no product brand name, no app web address), no pricing until the Owner decides to show it, and describe AI only as drafting that a person reviews. Link every listing to `https://isocertificationconsultants.ca/` or a page on it.
+Rules (Owner decisions): call the product "compliance management software" (no product brand name, no app web address), no pricing until the Owner decides to show it, and describe AI only as drafting that a person reviews. Link to `https://isocertificationconsultants.ca/` or a page on it.
 
-## 1. Which listings, in order
+## 1. Google Business Profile
 
-| Listing | Why | Cost to list | Owner steps |
-|---|---|---|---|
-| Google Business Profile | Shows in Google Maps and local results; feeds Gemini and AI Overviews | Free | Create or claim at business.google.com, verify by postcard, phone or video |
-| G2 | Where most B2B software buyers check reviews; widely cited by AI answers | Free basic profile | Claim a seller profile at sell.g2.com, then invite reviewers |
-| Capterra, Software Advice, GetApp | One Gartner Digital Markets vendor account lists on all three | Free listing; paid clicks optional | Sign up at digitalmarkets.gartner.com, then add the product |
-| Clutch / GoodFirms | Already in the 2026-03 AI-visibility plan; lower priority for software than for services | Free | Profile plus reviews |
-
-## 2. Product listing text (G2, Capterra and the rest)
-
-**Product category:** Quality Management (QMS) software. Secondary: Compliance Management, Audit Management, Document Control, CAPA.
-
-**Tagline (up to 80 characters):**
-Compliance software plus a domain expert and onboarding project manager.
-
-**Short description (about 250 characters):**
-Compliance management software for ISO 9001, IATF 16949, AS9100 and ISO 13485. Documents, audits, corrective actions, training, suppliers and assets in one place, configured to how your plant runs and built by ISO lead auditors.
-
-**Long description:**
-Quality and operations teams at manufacturers use the platform to stay audit-ready without spreadsheets and binders. Every clause of your standard sits in a Standards workspace with its status, coverage and linked evidence. Documents carry approvals and revisions, and the current version is the one people see on the floor. Internal audits run from a schedule, with findings recorded against the clause. Findings become nonconformances with containment, root cause analysis (8D, 5 Whys, Fishbone, Fault tree) and an effectiveness check before closure. Training records, competency, supplier approvals, SCARs, PPAP and calibration due dates live in the same system, so an auditor can follow one record from finding to fix.
-
-It comes with people, not just a login. A domain expert in your standard manages your standards and compliance requirements with you, and an onboarding project manager plans the rollout, moves your existing documents and records into the platform or creates the ones you are missing, and trains your team.
-
-ISO 9001, IATF 16949, AS9100, ISO 13485, ISO 14001, ISO 45001, ISO 27001, ISO 22000 and ISO/IEC 17025 are in the catalog. ISO 22301, customer-specific requirements and internal standards are imported as custom standards. An optional AI Assistant answers questions about your system and can draft documents, and a person always reviews and signs off.
-
-**Key features (pick from this list where the form asks):**
-- Clause-by-clause standards tracking with linked evidence
-- Document control with approvals, revisions and periodic review
-- Internal audit scheduling, checklists and findings
-- Nonconformance, corrective action and effectiveness verification
-- Supplier quality: approval, SCAR, PPAP and FAI
-- Training, competency matrix and renewal dates
-- Calibration and maintenance scheduling
-- Process mapping with owners
-- Safety incidents and near misses
-- Management review with tracked decisions
-- AI Assistant with person-reviewed drafting
-
-**Who it is for:** manufacturers and service companies in Canada and the US, from about 20 to several hundred people, preparing for or maintaining ISO certification.
-
-**Deployment:** cloud, web browser. (Add phone and tablet apps here only once the site describes them.)
-
-**Pricing field:** "Contact vendor" until the Owner decides otherwise.
-
-**Screenshots:** reuse the module images already on the site (`public/images/platform/`), one per module. No customer names or data in them.
-
-## 3. Google Business Profile
+Shows the company in Google Maps and local results for searches like "ISO 9001 consultant Ontario", and feeds Google's AI Overviews and Gemini. Create or claim it at business.google.com and verify by postcard, phone or video.
 
 - **Business name:** ISO Certification Consultants Inc. (must match the legal or signage name; do not add keywords).
-- **Primary category:** Software company. **Additional:** Business management consultant.
+- **Primary category:** Business management consultant. **Additional:** Software company.
 - **Address and phone:** as in `SITE` in `lib/site.ts`. Hide the address if visitors are not received there, and set the service area to Ontario and Canada.
 - **Website:** `https://isocertificationconsultants.ca/`
 - **Description (up to 750 characters):**
-  ISO Certification Consultants Inc. builds compliance management software for manufacturers and service companies working to ISO 9001, IATF 16949, AS9100, ISO 13485 and other standards. Built by ISO lead auditors, the platform keeps documents, audits, corrective actions, training, supplier quality and calibration in one system, so teams stay audit-ready without spreadsheets and binders. Every client also gets a domain expert for their standard and a project manager who runs onboarding. Serving companies across Canada and the US from Ontario.
-- **Products:** add one product per module (Standards, Documents, Audits, Improvements, Training, Supplier Quality), each linking to its `/solutions/...` page.
-- **Posts:** share each new guide or checklist article weekly. Posts keep the profile active.
+  ISO Certification Consultants Inc. helps manufacturers and service companies get and stay certified to ISO 9001, IATF 16949, AS9100, ISO 13485 and other standards. Clients get compliance management software built by ISO lead auditors, a domain expert who manages their standards and compliance requirements, and a project manager who runs onboarding and moves every document into the platform. Documents, audits, corrective actions, training, supplier quality and calibration live in one system, so teams stay audit-ready without spreadsheets and binders. Serving companies across Canada and the US from Ontario.
+- **Services:** one per standard (ISO 9001, IATF 16949, AS9100, ISO 13485, ISO 14001, ISO 45001), each linking to its `/services/...` page.
+- **Products:** one per module (Standards, Documents, Audits, Improvements, Training, Supplier Quality), each linking to its `/solutions/...` page.
+- **Photos:** the team, the office, and the module images in `public/images/platform/`. No customer names or data.
+- **Posts:** share each new checklist article or guide weekly, with its link. Posts keep the profile active.
+- **Questions and answers:** add and answer the common ones yourself: "Do you help with onboarding?", "Which standards do you cover?", "Do you work with companies outside Ontario?"
 
-## 4. Getting reviews (the part that moves rankings)
+## 2. Google reviews (the part that moves local rankings)
 
-Ask only real users and clients. G2 and Capterra both forbid paying for reviews or writing them on a customer's behalf. Small gift cards are allowed only through the platform's own review-incentive programs.
+Ask only real clients. Google forbids paying for reviews, offering anything in return, or writing them on a client's behalf.
 
 **Review request email (send from your own mailbox, one person at a time):**
 
-> Subject: Two minutes to help other quality teams?
+> Subject: Two minutes to help other manufacturers?
 >
 > Hi {first name},
 >
-> You have been using the platform for {time} now. Other quality managers comparing systems read reviews on {G2 / Capterra} before they talk to anyone, and an honest review from someone running audits day to day helps them more than anything we can write.
+> When a quality manager is looking for help with {standard}, the first thing they read is the Google reviews. An honest review from someone who has been through onboarding and audits with us helps them more than anything we can write.
 >
-> Here is the link: {review link}. It takes about two minutes, and anything you think could be better is welcome too.
+> Here is the link: {Google review link from the Business Profile "Ask for reviews" button}. It takes about two minutes, and anything you think could be better is welcome too.
 >
 > Thank you,
 > {name}
 
-Target: 10 reviews on one directory before spreading to the next. Reply to every review, including critical ones.
+Target: 10 reviews in the first two months. Reply to every review, including critical ones.
 
-## 5. After the listings go live
+## 3. After the profile is live
 
-- Add the G2 or Capterra review badge to the site footer only once there are real reviews to show.
-- Add `sameAs` links for each profile to the organization JSON-LD in `app/layout.tsx` (a core file, so it needs the Owner's OK).
-- Track referrals from each directory in GA4 under Acquisition, then decide whether paid Capterra clicks are worth testing.
+- Add a `sameAs` link to the Business Profile in the organization JSON-LD in `app/layout.tsx` (a core file, so it needs the Owner's OK).
+- Link Google Ads to the Business Profile so ads can show the location and reviews.
+- In Search Console, watch the checklist articles and `/software/` pages for rising impressions; those are the pages worth backing with ads.

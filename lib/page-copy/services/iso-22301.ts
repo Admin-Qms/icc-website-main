@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-22301",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get ISO 22301 certification in Canada?",
+    answer:
+      "ISO 22301:2019 certification starts with a defined scope and a business impact analysis that sets recovery priorities, followed by continuity strategies, written plans and an exercise program. After an internal audit and management review, an accredited certification body runs Stage 1 and Stage 2 audits. A single site with a defined scope typically takes four to nine months.",
+  },
   overview: [
     "ISO 22301:2019 is the international standard for business continuity management systems, published by the International Organization for Standardization (ISO). It sets requirements for planning, running and improving the arrangements that let an organization keep delivering its products and services through a disruption, and it applies to organizations of any type and size.",
     "The 2019 edition is current, and Amendment 1:2024 adds a requirement to determine whether climate change is a relevant issue for the organization. For a Canadian manufacturer or service provider, the standard turns continuity from a plan written once and filed into a tested system: you know which activities matter most, how long each can stop before the damage becomes unacceptable, and how you will bring it back.",
@@ -95,6 +100,16 @@ const copy: PageCopy = {
         "What is the difference between business continuity and disaster recovery?",
       answer:
         "Disaster recovery restores IT systems and data after an outage. Business continuity is broader: it keeps the prioritized activities of the whole organization running, including production, people, suppliers, facilities and customer communication, as well as IT. Under ISO 22301, IT disaster recovery is one of the solutions that may support the continuity strategy, but it does not satisfy the standard on its own.",
+    },
+    {
+      question: "How long does ISO 22301 certification take?",
+      answer:
+        "For a single site with a defined scope, ISO 22301 certification typically takes four to nine months. Several sites, heavy dependence on outsourced IT, or recovery options that must be bought or contracted first push the timeline to the longer end or beyond. The certification body wants evidence that the system runs, and exercise records weigh most, so plans need to be exercised and reported, with an internal audit and management review completed, before the Stage 2 audit. A scope that matches what customers actually ask about keeps the work manageable.",
+    },
+    {
+      question: "Who issues the ISO 22301 certificate?",
+      answer:
+        "An accredited certification body issues it after a successful Stage 2 audit. In Canada, look for a body accredited for ISO 22301 by the Standards Council of Canada, or by another accreditation body that is a signatory to the International Accreditation Forum (IAF) Multilateral Recognition Arrangement. Fewer certification bodies hold accreditation for business continuity than for quality or environmental standards, so confirm that the accreditation names ISO 22301 specifically before you request a quote.",
     },
   ],
 };

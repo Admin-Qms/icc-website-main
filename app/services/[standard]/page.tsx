@@ -22,6 +22,7 @@ import { nextInList } from "@/lib/nextInList";
 import { standardMetaDescription } from "@/lib/seo-copy";
 import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { SolutionTeam } from "@/components/SolutionTeam";
+import { QuickAnswer } from "@/components/QuickAnswer";
 
 export function generateStaticParams() {
   return STANDARDS.map((s) => ({ standard: s.slug }));
@@ -101,6 +102,7 @@ export default function StandardPage({
         </Link>
       </PageHeader>
 
+      {copy?.quickAnswer && <QuickAnswer {...copy.quickAnswer} />}
       {copy && <CopyOverview copy={copy} />}
 
       <section className="bg-white py-16 lg:py-24">

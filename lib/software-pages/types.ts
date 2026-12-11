@@ -21,6 +21,8 @@ export type SoftwarePage = {
   /** The on-page H1. */
   h1: string;
   intro: string;
+  /** Buyer question and a 40-60 word stand-alone answer, shown under the header. */
+  quickAnswer?: { question: string; answer: string };
   /** When set, the page shows the clause-to-module table for this STANDARDS code. */
   standardCode?: string;
   sections: SoftwarePageSection[];

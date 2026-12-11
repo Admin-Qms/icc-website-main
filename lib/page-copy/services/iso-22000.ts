@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-22000",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get ISO 22000 certified in Canada?",
+    answer:
+      "To get ISO 22000:2018 certified, a food business builds prerequisite programs, a HACCP-based hazard analysis and hazard control plan, and traceability and recall procedures, runs them to produce monitoring records, completes an internal audit and management review, then passes Stage 1 and Stage 2 audits by an accredited certification body. Six to twelve months is typical.",
+  },
   overview: [
     "ISO 22000:2018 is the international standard for food safety management systems, published by the International Organization for Standardization (ISO). It combines the HACCP principles, prerequisite programs and a management system structure, and it applies to any organization in the food chain, from ingredient suppliers and processors to packaging, storage and transport operators.",
     "The 2018 edition, with Amendment 1:2024, is the current version. For a Canadian food business, certification gives retail, food service and export customers independent evidence that hazards are identified, controlled and verified in a system that keeps running between audits, not just in a binder prepared for the visit.",
@@ -99,6 +104,16 @@ const copy: PageCopy = {
         "Should a food processor start with ISO 22000 or go straight to FSSC 22000?",
       answer:
         "Start from what your customers require. If retail or brand-owner customers ask for a GFSI-recognized certificate, go straight to FSSC 22000, since ISO 22000 alone will not satisfy them. If no customer names GFSI, ISO 22000 is a sound first step, and upgrading later means adding the ISO 22002 sector prerequisite programs and the FSSC 22000 scheme requirements rather than rebuilding the system.",
+    },
+    {
+      question: "What happens at the Stage 1 and Stage 2 certification audits?",
+      answer:
+        "Stage 1 reviews the documented food safety management system and the site's readiness: the scope, prerequisite programs, the hazard analysis, the hazard control plan with its critical limits and validation evidence, and whether an internal audit and management review have taken place. Stage 2 tests the system in operation. The auditor walks production, checks sanitation, pest control and allergen controls, watches monitoring at critical control points, and samples records, traceability and corrective actions. Nonconformities raised must be addressed before the certificate is issued.",
+    },
+    {
+      question: "Who issues the ISO 22000 certificate?",
+      answer:
+        "An accredited certification body issues it after a successful Stage 2 audit. In Canada, accreditation can come from the Standards Council of Canada or from another accreditation body that is a signatory to the International Accreditation Forum (IAF) Multilateral Recognition Arrangement. Check that the body's accreditation covers ISO 22000 and your part of the food chain. If a customer needs FSSC 22000 instead, the certification body must also be licensed by Foundation FSSC, so confirm both before you sign.",
     },
   ],
 };

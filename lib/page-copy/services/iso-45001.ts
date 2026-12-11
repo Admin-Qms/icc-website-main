@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-45001",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get ISO 45001 certified in Canada?",
+    answer:
+      "ISO 45001:2018 certification requires hazard identification and risk assessment for each task, a legal register, worker consultation and participation, incident investigation, emergency preparedness, an internal audit and a management review, then Stage 1 and Stage 2 audits by an accredited certification body. A single-site operation typically takes four to eight months, longer with high-risk work.",
+  },
   overview: [
     "ISO 45001:2018 is the international standard, published by the International Organization for Standardization (ISO), that specifies requirements for an occupational health and safety (OH&S) management system. It helps organizations of any size and sector prevent work-related injury and ill health and provide safe, healthy workplaces by managing hazards and risks in a planned, measurable way.",
     "For Canadian employers, ISO 45001 sits on top of a legal duty that already exists. Every province and territory has its own occupational health and safety legislation, federally regulated workplaces fall under the Canada Labour Code, and in Ontario the Occupational Health and Safety Act sets the duties of employers, supervisors and workers. **Certification does not replace any of those obligations; it gives you a system for meeting them consistently and showing that you do.**",
@@ -101,6 +106,16 @@ const copy: PageCopy = {
       question: "Can ISO 45001 be combined with ISO 14001 and ISO 9001?",
       answer:
         "Yes. ISO management system standards share a common high-level structure, so policy, objectives, document control, internal audit, corrective action and management review can be run once for all three. Health and safety and [environmental management under ISO 14001](/services/iso-14001/) often share registers, emergency plans and contractor controls, which makes an integrated system practical for many operations.",
+    },
+    {
+      question: "How long does ISO 45001 certification take?",
+      answer:
+        "A first ISO 45001 certification typically takes four to eight months for a single-site operation. High-risk work such as confined spaces, working at heights or hazardous substances needs more detailed risk assessments, and multiple sites, shift work and heavy use of contractors add to the effort. Existing programs shorten it: an employer with job hazard analyses, a working committee and an incident investigation process is often formalizing what exists. Certification bodies want operating history, with an internal audit and management review completed, before the audit.",
+    },
+    {
+      question: "Who issues the ISO 45001 certificate?",
+      answer:
+        "An accredited certification body issues it after a successful Stage 2 audit. ISO does not certify companies, and neither do provincial safety regulators. In Canada, choose a body accredited for ISO 45001 by the Standards Council of Canada, or by another accreditation body that is a signatory to the International Accreditation Forum (IAF) Multilateral Recognition Arrangement. Project owners checking prequalification often ask for the accreditation details, so confirm that the accreditation covers ISO 45001 and your industry before you sign.",
     },
   ],
 };

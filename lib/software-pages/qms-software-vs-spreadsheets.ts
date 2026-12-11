@@ -10,6 +10,11 @@ const page: SoftwarePage = {
   h1: "QMS software vs spreadsheets: when Excel stops being enough",
   intro:
     "The question of QMS software vs spreadsheets rarely starts with a feature list. It starts the week before an audit, when someone cannot find which revision of a procedure was approved, or a corrective action from last spring turns out never to have been checked. Spreadsheets, SharePoint folders and binders can run a working quality system, and for some businesses they still should. This page sets out the signs a system has outgrown them, what an auditor sees in each approach, and what compliance management software changes, so the decision rests on evidence rather than habit.",
+  quickAnswer: {
+    question: "When should a quality team switch from spreadsheets to QMS software?",
+    answer:
+      "A quality team should switch from spreadsheets to QMS software when audit preparation takes days, more than one revision of a procedure circulates, corrective actions close without an effectiveness check, due dates are missed, or one person holds the system together. Spreadsheets can still be enough for a very small business with one standard and few records.",
+  },
   sections: [
     {
       heading: "Signs the spreadsheets have been outgrown",

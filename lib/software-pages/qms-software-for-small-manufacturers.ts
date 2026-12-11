@@ -10,6 +10,11 @@ const page: SoftwarePage = {
   h1: "QMS software for small manufacturers that a one-person quality team can run",
   intro:
     "Choosing QMS software for small manufacturers is a different problem from buying for a large plant. In a shop of 20 to 250 people, the quality system usually rests on one person who also handles inspection, customer complaints and the next audit, and often a customer has just made certification a condition of the next contract. This page covers the constraints that matter at that size, what to look for in compliance management software, what to set up first, and how a typical rollout runs.",
+  quickAnswer: {
+    question: "What QMS software suits a small manufacturer?",
+    answer:
+      "A small manufacturer needs QMS software that one quality person can set up and run without IT support: configuration instead of custom code, bulk import of existing spreadsheets and procedures, automatic reminders so others act without being chased, QR access for people on the floor, and room for a second standard. A typical rollout takes about 90 days.",
+  },
   sections: [
     {
       heading: "The real constraints in a shop this size",

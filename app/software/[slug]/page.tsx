@@ -6,10 +6,12 @@ import { Reveal } from "@/components/motion";
 import { ArrowRight, Check } from "@/components/Icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SolutionTeam } from "@/components/SolutionTeam";
+import { QuickAnswer } from "@/components/QuickAnswer";
 import { MODULES, STANDARDS, SITE, type Module } from "@/lib/site";
 import { SOFTWARE_PAGES, getSoftwarePage } from "@/lib/software-pages";
 import { getPost, serializeJsonLd } from "@/lib/blog";
 import { getGuide } from "@/lib/guides";
+import { ANTHONY_MANNELLA, personPath } from "@/lib/people";
 import { pageTitle } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -80,6 +82,7 @@ export default function SoftwareLandingPage({ params }: { params: { slug: string
           Free readiness check
         </Link>
       </PageHeader>
+      {p.quickAnswer && <QuickAnswer {...p.quickAnswer} />}
 
       <section className="bg-white py-14 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -163,6 +166,11 @@ export default function SoftwareLandingPage({ params }: { params: { slug: string
                 {p.ctaLabel} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+            <p className="mt-6 text-sm text-slate-500">
+              ISO Certification Consultants is led by{" "}
+              <Link href={personPath(ANTHONY_MANNELLA)} className="font-semibold text-teal-700 hover:underline">{ANTHONY_MANNELLA.name}</Link>
+              {ANTHONY_MANNELLA.credentials?.length ? `, ${ANTHONY_MANNELLA.credentials[0]}.` : "."}
+            </p>
           </article>
 
           <aside className="space-y-6">

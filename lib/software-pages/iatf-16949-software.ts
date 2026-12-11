@@ -10,6 +10,11 @@ const page: SoftwarePage = {
   h1: "IATF 16949 software built around the records automotive auditors sample",
   intro:
     "IATF 16949 software has a harder job than general quality software. IATF 16949:2016 supplements ISO 9001:2015 rather than replacing it, so the system has to carry the ISO 9001 records plus the automotive layer: core tools, customer-specific requirements, process and product audits, and supplier development. This page explains where that record-keeping concentrates, how ISO Certification Consultants' compliance management software handles it, and how to judge any vendor against what an IATF auditor will actually ask to see.",
+  quickAnswer: {
+    question: "What should IATF 16949 software do?",
+    answer:
+      "IATF 16949 software should carry the ISO 9001 records plus the automotive layer: linked PFMEA, process flow and control plan records, APQP and PPAP tracking, customer-specific requirements tracked like a standard, internal audits, disciplined problem solving such as 8D, and supplier monitoring. The key test is whether a change in one core tool record shows up in the others.",
+  },
   standardCode: "IATF 16949",
   sections: [
     {

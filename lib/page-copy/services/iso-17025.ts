@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-17025",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How does a laboratory get ISO/IEC 17025 accreditation in Canada?",
+    answer:
+      "A laboratory gets ISO/IEC 17025 accreditation by applying to an accreditation body, such as the Standards Council of Canada (SCC) or CALA, for a defined scope of tests or calibrations. It must show impartiality, competent staff, validated methods, measurement traceability, uncertainty estimates and proficiency testing, then pass an on-site assessment. It typically takes nine to eighteen months.",
+  },
   overview: [
     "ISO/IEC 17025:2017 is the international standard for the competence, impartiality and consistent operation of testing and calibration laboratories, published jointly by ISO and the International Electrotechnical Commission (IEC). It applies to any organization that performs testing, calibration or sampling linked to later testing or calibration, from in-plant labs to independent commercial laboratories.",
     "Unlike most ISO standards, ISO/IEC 17025 leads to **accreditation, not certification.** An accreditation body assesses the laboratory and grants accreditation for a defined scope of tests or calibrations. In Canada, the Standards Council of Canada (SCC) and the Canadian Association for Laboratory Accreditation (CALA) both accredit laboratories to ISO/IEC 17025.",
@@ -100,6 +105,11 @@ const copy: PageCopy = {
       question: "What is a scope of accreditation?",
       answer:
         "A scope of accreditation is the formal list of tests or calibrations a laboratory is accredited to perform, published by the accreditation body. It names the methods, the materials or products tested and, for calibration labs, the measurement ranges and capabilities. Only results within that scope are accredited results, so customers should check the scope, not just the accreditation certificate.",
+    },
+    {
+      question: "What happens during an ISO/IEC 17025 accreditation assessment?",
+      answer:
+        "The laboratory applies to the accreditation body with its proposed scope, its management system documents and evidence such as method validation and proficiency testing results. The accreditation body reviews the documents first. Assessors, including technical experts in the methods, then visit the laboratory: they review records, interview staff and watch analysts perform tests or calibrations in the scope. Any nonconformities must be resolved with evidence the accreditation body accepts before accreditation is granted, and surveillance and reassessment follow on the cycle that body sets.",
     },
   ],
 };

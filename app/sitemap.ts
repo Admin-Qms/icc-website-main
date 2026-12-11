@@ -6,6 +6,7 @@ import { getAllPosts } from "@/lib/blog";
 import { getAllGuides } from "@/lib/guides";
 import { getServiceCopy, getIndustryCopy } from "@/lib/page-copy";
 import { SOFTWARE_PAGES } from "@/lib/software-pages";
+import { ANSWER_PAGES } from "@/lib/answer-pages";
 
 // Fixed pages are found by scanning app/ for page.tsx at build time, so a new page
 // is listed without editing this file. Dynamic segments ([slug]) are listed below
@@ -20,6 +21,7 @@ const PRIORITY: Record<string, number> = {
   "/industries": 0.9,
   "/platform": 0.9,
   "/software": 0.9,
+  "/answers": 0.8,
   "/process": 0.8,
   "/assessment": 0.8,
   "/about": 0.7,
@@ -78,6 +80,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${base}/software/${p.slug}/`,
     changeFrequency: "monthly" as const,
     priority: 0.9,
+  }));
+
+  const answerRoutes = ANSWER_PAGES.map((p) => ({
+    url: `${base}/answers/${p.slug}/`,
+    lastModified: day(p.updated),
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
   }));
 
   const serviceRoutes = STANDARDS.map((s) => ({
@@ -144,6 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes,
     ...moduleRoutes,
     ...softwareRoutes,
+    ...answerRoutes,
     ...serviceRoutes,
     ...industryRoutes,
     ...blogRoutes,

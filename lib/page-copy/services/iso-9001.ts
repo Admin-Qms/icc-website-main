@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-9001",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get ISO 9001 certified in Canada?",
+    answer:
+      "To get ISO 9001 certified in Canada, a company builds a quality management system that meets the standard, runs it long enough to produce records, completes an internal audit and a management review, then passes Stage 1 and Stage 2 audits by an accredited certification body. A single-site company with some existing controls typically takes four to six months.",
+  },
   overview: [
     "ISO 9001 is the international standard for quality management systems, published by the International Organization for Standardization (ISO). It sets out what an organization of any size or sector must do to deliver products and services that consistently meet customer and regulatory requirements, and to keep improving how it does so.",
     "The current edition is ISO 9001:2026, published in September 2026. Many certified organizations still hold ISO 9001:2015 certificates, which remain valid through a transition that ends in September 2029, so a company starting now should confirm with its certification body which edition its certification audit will use.",
@@ -122,6 +127,16 @@ const copy: PageCopy = {
         "Can a company with fewer than 20 employees get ISO 9001 certified?",
       answer:
         "Yes. ISO 9001 applies to organizations of any size, and a small shop can meet it with a lean system: fewer documents, one person holding several roles and records kept where the work happens. A free [readiness check](/assessment/) shows how far your current practices already go toward the standard before you commit to a project.",
+    },
+    {
+      question: "How long does ISO 9001 certification take?",
+      answer:
+        "For a single-site company with some existing controls, ISO 9001 certification typically takes four to six months from gap analysis to the certification audit. A company starting with almost nothing written down, or one with several sites, should plan for longer. The pace is set by evidence rather than paperwork: certification bodies typically want the system running, with at least one round of internal audits and a management review completed, before the Stage 2 audit. ISO Certification Consultants pair the compliance management software with a domain expert who manages the standard's requirements and an onboarding project manager who moves existing documents into the platform, so your team's time goes into running the system.",
+    },
+    {
+      question: "What happens at the Stage 1 and Stage 2 certification audits?",
+      answer:
+        "Stage 1 is a readiness review. The auditor checks the scope, the quality policy and objectives, the documented information and whether internal audits and a management review have taken place, then reports any concerns that could become nonconformities at Stage 2. Stage 2 is the implementation audit: the auditor interviews people, follows records from the floor and samples each process against the requirements. Major nonconformities must be corrected before the certificate is issued, and minor ones need a corrective action plan the certification body accepts.",
     },
   ],
 };

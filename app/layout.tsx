@@ -84,7 +84,18 @@ const orgJsonLd = {
     url: `${SITE.url}${personPath(p)}`,
   })),
   description:
-    "AI-powered compliance management software for quality and compliance teams, with certified consultants when you want them. For ISO 9001 and IATF 16949.",
+    "Compliance management software for ISO 9001, IATF 16949 and more, with a domain expert and an onboarding project manager for every client.",
+  slogan: "A complete compliance solution, not just a platform",
+  // The offer as three parts (Owner, 2026-12-11). Keep in step with SOLUTION_TEAM in lib/site.ts.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Compliance solution",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "Compliance management software", applicationCategory: "BusinessApplication", operatingSystem: "Web" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Domain expert for your standard", description: "A specialist in the client's standard manages its standards and compliance requirements with the team and prepares it for every audit." } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Onboarding project management", description: "A project manager plans the rollout and moves existing documents and records into the platform, or creates the ones that are missing." } },
+    ],
+  },
   areaServed: [
     { "@type": "Country", name: "Canada" },
     { "@type": "Country", name: "United States" },
@@ -101,6 +112,12 @@ const orgJsonLd = {
     "IATF 16949",
     "AS9100",
     "ISO 13485",
+    "ISO 14001",
+    "ISO 45001",
+    "ISO/IEC 27001",
+    "ISO 22000",
+    "ISO/IEC 17025",
+    "ISO certification in Canada",
   ],
 };
 

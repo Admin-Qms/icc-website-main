@@ -9,7 +9,7 @@ export const SITE = {
   domain: "isocertificationconsultants.ca",
   url: "https://isocertificationconsultants.ca",
   tagline:
-    "AI-powered compliance management software for quality and compliance, with certified consultants when you want them",
+    "AI-powered compliance management software, with a domain expert and an onboarding project manager for every client",
   // Shown on the contact page and in the footer; swap for a shared inbox when one exists.
   email: "anthony.mannella@isocertificationconsultants.ca",
   phone: "+1 (416) 622-0022",

@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-13485",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get ISO 13485 certification in Canada?",
+    answer:
+      "A maker of Class II, III or IV medical devices sold in Canada needs an ISO 13485:2016 certificate issued under MDSAP for a Health Canada Medical Device Licence. The steps are a gap analysis, device files, design and process controls, an internal audit and management review, then Stage 1 and Stage 2 audits by a recognized auditing organization.",
+  },
   overview: [
     "ISO 13485:2016 is the international standard, published by the International Organization for Standardization (ISO), that sets quality management system requirements for regulatory purposes in the medical device sector. It applies to organizations at any stage of a device's life cycle, from design and production to storage, distribution, installation and servicing, and to the suppliers that support them.",
     "For a Canadian device maker, the standard is not optional in practice. Health Canada requires manufacturers of Class II, III and IV medical devices sold in Canada to hold an ISO 13485 certificate issued under the Medical Device Single Audit Program (MDSAP) to obtain or keep a Medical Device Licence (MDL). A plain ISO 13485 certificate issued outside that program does not meet the requirement.",
@@ -100,6 +105,16 @@ const copy: PageCopy = {
       question: "Do contract manufacturers need ISO 13485 certification?",
       answer:
         "Not always by regulation, but often by contract. Health Canada's licensing obligation sits with the manufacturer that places the device on the market under its own name. That manufacturer must evaluate and monitor its suppliers under the purchasing requirements of ISO 13485:2016, so a contract manufacturer with its own certificate can usually answer those supplier requirements faster and with less duplicate auditing.",
+    },
+    {
+      question: "How long does ISO 13485 certification take?",
+      answer:
+        "A first-time ISO 13485 project typically takes six to twelve months from gap analysis to certificate, and longer for a company that designs its own higher-risk devices. Design responsibility, the number of sites, processes that need validation and outsourced work drive the effort. The auditor needs to see the system operating, so the internal audit and management review should be complete, with their corrective actions showing evidence of closure, before Stage 1. A company already certified to ISO 9001 usually starts with document control, internal audit and corrective action in place.",
+    },
+    {
+      question: "Who issues an ISO 13485 certificate that Health Canada accepts?",
+      answer:
+        "For a Medical Device Licence, the certificate must come from an auditing organization recognized or authorized under the Medical Device Single Audit Program (MDSAP), which the participating regulators oversee. A certification body can also issue an ISO 13485 certificate outside MDSAP under ordinary accreditation, but Health Canada does not accept that certificate for licensing Class II, III and IV devices. Before signing with a registrar, confirm its MDSAP status and that its scope covers your device types.",
     },
   ],
 };

@@ -10,6 +10,11 @@ const page: SoftwarePage = {
   h1: "ISO 13485 software for medical device quality records",
   intro:
     "Choosing ISO 13485 software means choosing the system that will hold records a regulator may ask for years from now. ISO 13485:2016 is the current edition, reviewed and confirmed in 2025, and it is written for regulatory purposes: traceable records, controlled documents, verified corrective action and evidence that suppliers and equipment are under control. This page explains where that record-keeping concentrates, how ISO Certification Consultants' compliance management software handles it, and what a medical device company should test before trusting any system with its quality records.",
+  quickAnswer: {
+    question: "What should ISO 13485 software do?",
+    answer:
+      "ISO 13485 software should control documents and records so an approved revision cannot change silently, show who did what and when, stop people approving their own work, and connect complaints, corrective actions, supplier files, training and calibration. Under clause 4.1.6 of ISO 13485:2016, the device maker must also validate the software for its intended use.",
+  },
   standardCode: "ISO 13485",
   sections: [
     {

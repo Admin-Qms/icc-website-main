@@ -10,6 +10,11 @@ const page: SoftwarePage = {
   h1: "ISO 9001 software that keeps your quality records audit-ready",
   intro:
     "Buying ISO 9001 software is really a decision about where your quality records will live and who will keep them current. ISO 9001:2026 was published in September 2026, and many certified organizations are still running on ISO 9001:2015 during the three-year transition, so the system you choose has to hold up under either edition. This page explains which parts of the standard generate the most record-keeping, how ISO Certification Consultants' compliance management software handles each one, and what to check on any vendor before you commit.",
+  quickAnswer: {
+    question: "What should ISO 9001 software do?",
+    answer:
+      "ISO 9001 software should hold controlled documents with an approval history, run internal audits, track nonconformities and corrective actions through an effectiveness check, keep training and calibration records, and show clause-by-clause coverage of the standard. It should hold up under ISO 9001:2015 or ISO 9001:2026 and let an auditor open any record and see who did what, and when.",
+  },
   standardCode: "ISO 9001",
   sections: [
     {

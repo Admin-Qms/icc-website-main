@@ -31,6 +31,7 @@ These rules apply to every article. The API writer (`articleWriter.js`) builds i
   - **myth-buster:** Key Takeaways → short intro → 5-7 myths, each a `##` ("Myth: …", then the reality, then what to do instead) → close
   - **trend-opinion:** Key Takeaways → current state → what is changing → 3-4 trends, each a `##` → impact on manufacturers → how to prepare → close
   - **how-to:** Key Takeaways → short intro → steps 1-7, each a `##` with what to do, what you need, the common mistake → close
+- Answer first, for Google and AI assistants. The first paragraph after Key Takeaways answers the article's main question in 40-60 words that make sense on their own (no "this article", no "below"): name the standard, the clause where relevant, and the concrete answer. Each `##` section that is phrased as a question opens with a one- or two-sentence direct answer before the detail, and each FAQ answer starts with the answer itself ("Yes.", "No, ...", "At least once a year.") before explaining. AI answers quote these passages word for word.
 - Use at least two lists; every list item carries one or two full sentences, never a bare phrase.
 - Alternate paragraphs, lists, callouts and tables. Never three plain paragraphs in a row.
 
@@ -90,6 +91,7 @@ The brief may include a DIVERSITY BRIEF listing openings, closings, cost figures
 
 - [ ] Opening makes the reader’s payoff clear, section formats suit the topic, and the demo invitation says what the buyer will see.
 - [ ] 1,800-2,100 words; no `#` heading; starts with Key Takeaways; ends with a closing paragraph that contains "demo" and links `/contact/`
+- [ ] First paragraph after Key Takeaways answers the main question on its own in 40-60 words; question-style sections and FAQ answers open with the answer
 - [ ] No first person anywhere, including FAQ questions
 - [ ] US spelling
 - [ ] Primary keyword covered naturally in the opening; no pasted or bolded keywords; standard names capitalized

@@ -17,6 +17,10 @@ export type PageCopy = {
   // Date (YYYY-MM-DD) this copy last changed in substance; used as the sitemap lastmod.
   // Update it whenever the text is revised.
   updated: string;
+  // The question a buyer asks an AI assistant or Google about this page, and a 40-60
+  // word answer that stands on its own (no "this page", no "we"). Shown in a box under
+  // the header so search and AI answers can lift it word for word.
+  quickAnswer?: { question: string; answer: string };
   // Two or three opening paragraphs: what this is and why it matters to a Canadian business.
   overview: string[];
   // Three or four sections, each under its own H2.

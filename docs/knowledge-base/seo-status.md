@@ -18,6 +18,42 @@
 
 ---
 
+## Search Console baseline before the 2026-12-11 lead changes
+
+Measured with the service account in `SEARCH_CONSOLE_CREDENTIALS_FILE` (property `sc-domain:isocertificationconsultants.ca`) over **45 days, 2026-10-24 to 2026-12-08**. On 2026-12-11 these pages got new search-result titles (`lib/seo-overrides.ts`), checklist offers or the platform-plus-experts copy, and six `/software/` pages went live with no history. **Compare on or after 2027-01-29** using the 45 days 2026-12-15 to 2027-01-28 (Owner, 2026-12-11).
+
+**Whole site:** 77 clicks, 14,497 impressions, 0.53% CTR, average position 17.9.
+
+| Page | Clicks | Impressions | CTR | Avg position |
+|---|---|---|---|---|
+| `/blog/how-to-execute-the-iso-9001-corrective-action-process-in-6-steps/` | 3 | 909 | 0.3% | 12.5 |
+| `/blog/iso-17025-internal-audit-checklist-10-areas-testing-laboratories-should-verify/` | 9 | 808 | 1.1% | 12.9 |
+| `/blog/9-point-iso-surveillance-audit-preparation-checklist-for-manufacturers/` | 3 | 598 | 0.5% | 11.8 |
+| `/blog/fssc-22000-vs-sqf-comparison-which-food-safety-standard-fits-your-plant/` | 1 | 495 | 0.2% | 6.7 |
+| `/blog/iso-17025-vs-iso-9001-for-laboratories-which-standard-does-your-facility-need/` | 2 | 530 | 0.4% | 10.8 |
+| `/blog/how-to-implement-iso-13485-design-controls-requirements-in-6-steps/` | 5 | 450 | 1.1% | 20.1 |
+| `/blog/iso-certification-audit-stage-1-vs-stage-2-what-each-audit-checks/` | 2 | 253 | 0.8% | 7.1 |
+| `/blog/iso-13485-vs-iso-9001-differences-which-standard-does-your-plant-need/` | 0 | 197 | 0.0% | 10.9 |
+| `/blog/navigating-iatf-16949-requirements-what-tier-2-suppliers-must-deliver/` | 1 | 131 | 0.8% | 7.3 |
+| `/blog/iso-22000-vs-haccp-differences-which-framework-fits-your-food-facility/` | 1 | 139 | 0.7% | 8.0 |
+| `/blog/the-medical-device-manufacturer-s-roadmap-to-iso-13485-certification-in-canada/` | 0 | 65 | 0.0% | 7.0 |
+| `/blog/how-to-create-an-iso-9001-document-control-procedure-in-6-steps/` | 0 | 114 | 0.0% | 16.6 |
+| `/blog/iso-9001-requirements-for-machine-shops-precision-quality-in-contract-machining/` | 5 | 2186 | 0.2% | 18.0 |
+| `/guides/supplier-quality-software/migration-planning/` | 0 | 822 | 0.0% | 5.6 |
+| `/guides/capa-software/migration-planning/` | 0 | 268 | 0.0% | 5.9 |
+| `/guides/supplier-quality-software/supplier-actions/` | 0 | 108 | 0.0% | 14.1 |
+| `/services/iso-9001/` | 2 | 483 | 0.4% | 43.9 |
+| `/services/iatf-16949/` | 0 | 145 | 0.0% | 16.0 |
+| `/services/iso-13485/` | 1 | 150 | 0.7% | 25.8 |
+| `/services/` | 1 | 288 | 0.3% | 46.6 |
+| `/assessment/` | 0 | 15 | 0.0% | 23.5 |
+| `/` | 3 | 1307 | 0.2% | 30.7 |
+| `/software/*` (6 new pages) | 0 | 0 | – | – |
+
+**Targets for the comparison window:** CTR above 2% on the retitled pages, and impressions on `/software/` pages for "ISO 9001 software", "IATF 16949 software" and "QMS software" searches. Leads themselves are not in Search Console: count the website lead emails (subjects start "Checklist download", "Assessment", "Chat follow-up" or "Demo").
+
+---
+
 ## Indexing Strategy
 
 ### Allowed
@@ -101,7 +137,7 @@
 
 ## AI Search Visibility
 
-Last assessed: 2026-03-27 (via `team/agents/seo/aiSearchAgent.js`)
+Last assessed: 2026-03-27 (via `team/agents/seo/aiSearchAgent.js`); setup reviewed 2026-12-11
 
 | AI Engine | Citation Likelihood | Notes |
 |-----------|-------------------|-------|
@@ -109,10 +145,18 @@ Last assessed: 2026-03-27 (via `team/agents/seo/aiSearchAgent.js`)
 | Perplexity | Medium | Active web crawl; page 1-2 Google rank + schema helps |
 | Gemini | Low | Heavy Google Business Profile bias |
 
-### Improvement Actions
-1. List on Clutch.co, GoodFirms, Google Business Profile (target 20+ reviews)
-2. Create dedicated long-form "ISO Consulting in Canada" landing pages with FAQ schema
-3. Earn editorial coverage from CMA (Canadian Manufacturers & Exporters)
+### State on 2026-12-11
+
+Already in place: AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended) are allowed and get 200s; `/llms.txt` is generated at build and now lists the `/software/` pages and the platform + domain expert + onboarding project manager offer; pages carry Organization/ProfessionalService, BlogPosting, FAQPage, BreadcrumbList and SoftwareApplication schema. Organization `sameAs` lists only the BBB profile.
+
+### Improvement Actions (Google-first, Owner 2026-12-11: no software directories)
+
+Working plan, Owner inputs and the monthly AI-answer check sheet: `docs/marketing/ai-visibility-kit.md`.
+1. Google Business Profile with real reviews (kit in `docs/marketing/listing-kit.md`): the main source Gemini and AI Overviews use for local "ISO consultant Ontario" answers. Then add its URL to Organization `sameAs` in `app/layout.tsx` (core file, needs Owner OK).
+2. Answer-first openings: the first 40-60 words under each H1 and each FAQ should answer the question on their own, with the standard, clause and a number where true. AI answers lift these passages.
+3. Original, citable facts: publish the team's own audit experience as checklists and short data points (for example the most common nonconformities seen per clause), dated and attributed to a named lead auditor's person page. AI engines cite first-hand sources over rewrites.
+4. Named experts: link every article and software page to an author or reviewer person page with credentials (`lib/people.ts`), so answers can attribute expertise.
+5. Measure monthly: ask ChatGPT, Gemini, Perplexity and Google AI Mode the same 10 buyer questions ("best ISO 9001 software for small manufacturers in Canada", "ISO 9001 consultant Ontario", "IATF 16949 software") and record whether the company is mentioned or cited.
 
 ---
 

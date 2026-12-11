@@ -2,7 +2,12 @@ import type { PageCopy } from "../types";
 
 const copy: PageCopy = {
   slug: "iso-14001",
-  updated: "2026-10-15",
+  updated: "2026-12-11",
+  quickAnswer: {
+    question: "How do you get ISO 14001 certified in Canada?",
+    answer:
+      "To get ISO 14001 certified, a company identifies its environmental aspects and legal obligations, sets operational controls and emergency plans, evaluates its own compliance, runs an internal audit and management review, then passes Stage 1 and Stage 2 audits by an accredited certification body. A single-site manufacturer typically takes four to eight months. ISO 14001:2026 is the current edition.",
+  },
   overview: [
     "ISO 14001 is the international standard, published by the International Organization for Standardization (ISO), that specifies requirements for an environmental management system. It gives organizations of any size and sector a framework to control their environmental aspects, meet their compliance obligations and improve environmental performance. The current edition, ISO 14001:2026, was published in April 2026.",
     "Many certified organizations are still on ISO 14001:2015, and those certificates remain valid during a 36-month transition that ends in 2029. If you are starting a project now, ask your certification body which edition it can audit you against, and plan the transition as part of your certification cycle rather than as a separate project.",
@@ -103,6 +108,16 @@ const copy: PageCopy = {
       question: "What is an environmental aspect?",
       answer:
         "An environmental aspect is an element of your activities, products or services that interacts, or can interact, with the environment. A compressor that can leak oil, a paint line that emits solvents, and scrap sent to landfill are all aspects. The change they cause, such as soil contamination or air pollution, is the environmental impact. ISO 14001 requires you to identify aspects and decide which are significant.",
+    },
+    {
+      question: "How long does ISO 14001 certification take?",
+      answer:
+        "A first ISO 14001 certification typically takes four to eight months for a single-site manufacturer, and a company already running ISO 9001 can often move faster by sharing document control, internal audit, corrective action and management review. Sites with air emissions, process wastewater, hazardous waste or stored chemicals take longer to build the aspects and compliance registers. Certification bodies also want records showing the controls work, such as waste manifests and monitoring results, plus a completed internal audit and management review before the audit.",
+    },
+    {
+      question: "Who issues the ISO 14001 certificate?",
+      answer:
+        "An accredited certification body, often called a registrar, issues it after a successful Stage 2 audit. ISO itself does not certify companies. In Canada, look for a body accredited for ISO 14001 by the Standards Council of Canada, or by another accreditation body that is a signatory to the International Accreditation Forum (IAF) Multilateral Recognition Arrangement, such as ANAB in the United States. Check that the accreditation covers your industry, and ask which edition the body will audit against during the transition to ISO 14001:2026.",
     },
   ],
 };
