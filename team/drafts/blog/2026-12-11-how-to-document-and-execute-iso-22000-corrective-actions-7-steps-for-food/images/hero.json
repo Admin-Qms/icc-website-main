@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "c3e7e7a9f4eb766e4e2e04d4aaf1134198be1f1d2cf66cf023c4745d1ce84edf",
+  "source": "codex",
+  "sourceId": "65e7d3d880a59436d7bc256f8ad59657d239ee9f0a94fd7f123b5acc418b6591",
+  "inputHash": "65e7d3d880a59436d7bc256f8ad59657d239ee9f0a94fd7f123b5acc418b6591",
+  "alt": "How to Document and Execute ISO 22000 Corrective Actions: 7 Steps for Food Manufacturers",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "1ea3938f362b96fe006661af0efbf3fb54fd75f37b0e57d3ac9d200183015116",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to iso 22000 food safety corrective action procedure",
+    "kind": "hero",
+    "alt": "How to Document and Execute ISO 22000 Corrective Actions: 7 Steps for Food Manufacturers",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to iso 22000 food safety corrective action procedure.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-11T09:14:35.530Z"
+}
