@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "b757457fb28de57dced7934c0680ae73d532a027f1ccaf3efe9b24badf2f0598",
+  "source": "codex",
+  "sourceId": "14676040ae4a66a9bd75f16e5d8ddcc069765678f5713f2d1c485f4b6e8386d7",
+  "inputHash": "14676040ae4a66a9bd75f16e5d8ddcc069765678f5713f2d1c485f4b6e8386d7",
+  "alt": "a food production quality inspector in safety glasses and protective workwear checks a sealed product package beside a guarded processing line",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "794c3bcefc963107e323b6c6e9695637a5c861ae5438ee8424cd4d96741a50e5",
+  "request": {
+    "id": "inline-1",
+    "scene": "a food production quality inspector in safety glasses and protective workwear checks a sealed product package beside a guarded processing line",
+    "kind": "inline",
+    "alt": "a food production quality inspector in safety glasses and protective workwear checks a sealed product package beside a guarded processing line",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a food production quality inspector in safety glasses and protective workwear checks a sealed product package beside a guarded processing line.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-11T09:16:11.396Z"
+}
