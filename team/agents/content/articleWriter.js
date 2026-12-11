@@ -1,6 +1,7 @@
 const { claudeCall, claudeCallFast } = require("../shared/claude");
 const { log } = require("../shared/logger");
 const { countWords, readTimeMinutes } = require("../shared/contentStore");
+const { hasPlatformTopicIntent } = require("./platformTopicIntent");
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -193,6 +194,7 @@ Write the complete chapter now. Minimum 1,800 words, target 2,000-2,200. Start w
 }
 
 function detectCategory(keyword) {
+  if (hasPlatformTopicIntent(keyword)) return "QMS Software";
   const kw = keyword.toLowerCase();
   if (kw.includes("9001")) return "ISO 9001";
   if (kw.includes("14001")) return "ISO 14001";

@@ -139,6 +139,7 @@ test("a flawed model draft is repaired, illustrated and published", async () => 
 
   const post = store.getPost(result.slug);
   assert.equal(post.slug, "qms-software-for-hamilton-machine-shops");
+  assert.equal(post.category, "QMS Software");
   assert.equal(post.targetCity, "Hamilton");
   assert.ok(!/^# /m.test(post.body), "the H1 was removed");
   assert.ok(!post.body.includes("Here is the cleaned article"), "model preamble was removed");
