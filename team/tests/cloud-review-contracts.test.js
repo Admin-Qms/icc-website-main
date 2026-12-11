@@ -100,7 +100,7 @@ test('Cloud Scout strict reviewer preserves approve, reject and unavailable park
     llm._providers.claude = async (_tier, _system, _user, budget, options) => {
       if (outcome === 'outage') throw Object.assign(new Error('private-provider-header'), { status: 401 });
       if (!options?.schema || budget !== 2048 || outcome === 'json') return { text: '{invalid JSON}', truncated: false, stopReason: 'end_turn' };
-      const value = { rules: { ...rules, ...(outcome === 'reject' ? { R2_DISTINCT: 'fail' } : {}) }, findings: outcome === 'reject' ? ['R2_DISTINCT: Overlapping subject.'] : [],
+      const value = { rules: { ...rules, ...(outcome === 'reject' ? { R3_SOURCES: 'fail' } : {}) }, findings: outcome === 'reject' ? ['R3_SOURCES: Unreliable source.'] : [], overlapEvidence: [],
         ...(outcome === 'hybrid' ? { unresolvedFindings: ['Unclassified issue.'] } : {}) };
       return { ...reply(value), truncated: outcome === 'truncated', stopReason: outcome === 'refusal' ? 'refusal' : 'end_turn' };
     };
@@ -112,4 +112,26 @@ test('Cloud Scout strict reviewer preserves approve, reject and unavailable park
     else { assert.equal(report.guideTopics.pendingReview.length, 1, outcome); assert.equal(queue[0].approval, 'proposed'); assert.equal(bank.length, 0); }
     assert.ok(!JSON.stringify(report).includes('private-provider-header'));
   }
+});
+
+test('Cloud Scout restricts overlap citations to the current comparison catalog on every request', async () => {
+  const f = scoutFixture();
+  fs.writeFileSync(f.paths.GUIDE_QUEUE_PATH, JSON.stringify({ queue: [
+    { id: 'metrology-workflow', topic: 'Metrology workflow software', primaryKeyword: 'metrology workflow software', approval: 'approved' },
+  ] }));
+  let calls = 0;
+  llm._providers.claude = async (_tier, _system, user, _budget, { schema }) => {
+    assert.deepEqual(schema.properties.overlapEvidence.items.properties.topicId.enum, ['metrology-workflow']);
+    const catalog = JSON.parse(user);
+    assert.equal(catalog.existingTopics[0].state, 'queued');
+    assert.equal(Boolean(catalog.correction), calls === 1);
+    const topicId = calls++ === 0 ? 'invented-standards-guide' : 'metrology-workflow';
+    return reply({ rules: { ...rules, R2_DISTINCT: 'fail' }, findings: [], overlapEvidence: [
+      { topicId, kind: 'workflow', chapterSlugs: [], reason: 'Both plans schedule the same instrument checks.' },
+    ] });
+  };
+  const report = await f.scout.applyProposals({ guideTopics: [f.topic] }, { fetchPage });
+  assert.equal(calls, 2);
+  assert.deepEqual(report.guideTopics.approved, []);
+  assert.match(report.guideTopics.rejected[0].reasons[0], /queued guide "Metrology workflow software"/);
 });

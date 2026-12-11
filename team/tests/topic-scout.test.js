@@ -26,7 +26,91 @@ const topic = (overrides = {}) => ({ id: 'calibration-software', topic: 'Calibra
   sources: [{ url: 'https://www.iso.org/standard/calibration-page', name: 'ISO page', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/', name: 'ICC module', context: 'c' }], ...overrides });
 const relevantPage = async url => ({ ok: true, status: 200, text: `Guidance on calibration of measuring equipment and management software for ${url}` });
 const passAll = Object.fromEntries(Object.keys(REVIEW_RULES).map(k => [k, 'pass']));
-const approveAll = async () => ({ rules: passAll, findings: [] });
+const approveAll = async () => ({ rules: passAll, findings: [], overlapEvidence: [] });
+
+function writePublishedGuide(paths) {
+  const directory = path.join(paths.CONTENT_DIR, 'document-control-software');
+  const chapters = [
+    { slug: 'review-changes', title: 'Route document reviews' },
+    { slug: 'release-revisions', title: 'Release approved revisions' },
+  ];
+  fs.mkdirSync(path.join(directory, 'chapters'), { recursive: true });
+  fs.writeFileSync(path.join(directory, 'guide.json'), JSON.stringify({
+    topicId: 'document-control', title: 'Published document control software', slug: 'document-control-software',
+    description: 'Move documents from draft to approved release.', primaryKeyword: 'document control software',
+    chapters: chapters.map(chapter => ({ slug: chapter.slug, file: `chapters/${chapter.slug}.md` })),
+  }));
+  for (const chapter of chapters) {
+    fs.writeFileSync(path.join(directory, 'chapters', `${chapter.slug}.md`), [
+      '---', `slug: ${chapter.slug}`, `title: ${chapter.title}`, 'description: Follow the approval workflow.',
+      'primaryKeyword: document control software', 'author: ICC', 'imageBrief: A workshop', 'date: 2026-11-30',
+      '---', '## Check who owns the decision', '', 'Record the reviewer and evidence.',
+    ].join('\n'));
+  }
+}
+
+test('an overlap verdict must cite real published or queued topics and their actual chapter scopes', async t => {
+  const oldQueueTopic = { id: 'document-control', topic: 'Old queue label', primaryKeyword: 'document control software', approval: 'approved' };
+  const { scout, paths } = setup(t, { guideQueue: [oldQueueTopic] });
+  writePublishedGuide(paths);
+  const rules = { ...passAll, R2_DISTINCT: 'fail' };
+  const reply = evidence => ({ rules, findings: [], overlapEvidence: [evidence] });
+  const good = { topicId: 'document-control', kind: 'chapters', chapterSlugs: ['review-changes', 'release-revisions'], reason: 'Both workflows route a revision for review and release the approved copy.' };
+  const requests = [];
+  const reviewer = async (_system, user) => {
+    requests.push(JSON.parse(user));
+    return requests.length === 1 ? reply({ ...good, topicId: 'imaginary-standards-guide' }) : reply(good);
+  };
+  const result = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer });
+  assert.equal(requests.length, 2);
+  assert.deepEqual(requests[0].existingTopics.map(entry => [entry.id, entry.topic, entry.state]), [
+    ['document-control', 'Published document control software', 'published'],
+  ]);
+  assert.deepEqual(requests[0].existingTopics[0].chapters.map(entry => entry.slug), good.chapterSlugs);
+  assert.deepEqual(requests[0].existingTopics[0].chapters[0].subsections, ['Check who owns the decision']);
+  assert.match(result.guideTopics.rejected[0].reasons.join(' '), /Published document control software.*Route document reviews.*Release approved revisions/);
+  assert.doesNotMatch(JSON.stringify(result), /imaginary-standards-guide/);
+  assert.deepEqual(result.guideTopics.approved, []);
+  assert.equal(queue(paths).length, 1);
+});
+
+test('unverifiable overlap evidence stays unapproved and leaves sources outside the link bank', async t => {
+  const { scout, paths } = setup(t);
+  writePublishedGuide(paths);
+  for (const chapterSlugs of [['review-changes', 'chapter-that-does-not-exist'], ['review-changes', 'review-changes'], ['review-changes']]) {
+    let calls = 0;
+    const reviewer = async () => {
+      calls++;
+      return { rules: { ...passAll, R2_DISTINCT: 'fail' }, findings: [], overlapEvidence: [
+        { topicId: 'document-control', kind: 'chapters', chapterSlugs, reason: 'Overlap with operational chapters.' },
+      ] };
+    };
+    const result = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer, dryRun: true });
+    assert.equal(calls, 2);
+    assert.deepEqual(result.guideTopics.approved, []);
+    assert.deepEqual(result.guideTopics.rejected, []);
+    assert.match(result.guideTopics.pendingReview[0].findings.join(' '), /unverifiable overlap/i);
+    assert.equal(result.bankAdded.length, 0);
+  }
+  assert.deepEqual(queue(paths), []);
+  assert.equal(bank(paths).length, 1);
+});
+
+test('an overlap correction cannot clear a separate independent failure', async t => {
+  const { scout } = setup(t);
+  const rules = { ...passAll, R1_SCOPE: 'fail', R2_DISTINCT: 'fail' };
+  const findings = ['R1_SCOPE: The proposal is a standards explainer.'];
+  const bad = { rules, findings, overlapEvidence: [{ topicId: 'made-up', kind: 'workflow', chapterSlugs: [], reason: 'Same workflow.' }] };
+  for (const corrected of [{ rules: { ...rules, R2_DISTINCT: 'pass' }, findings, overlapEvidence: [] }, await approveAll()]) {
+    let calls = 0;
+    const reviewer = async () => calls++ === 0 ? bad : corrected;
+    const report = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer, dryRun: true });
+    assert.equal(calls, 2);
+    assert.deepEqual(report.guideTopics.approved, []);
+    if (corrected.rules.R1_SCOPE === 'fail') assert.deepEqual(report.guideTopics.rejected[0].reasons, findings);
+    else assert.match(report.guideTopics.pendingReview[0].findings.join(' '), /changed unrelated findings/);
+  }
+});
 
 test('status reports nothing needed when both queues are stocked and nothing awaits review', t => {
   const { scout } = setup(t, { blogQueue: fullBlogQueue, guideQueue: fullGuideQueue });
@@ -46,7 +130,7 @@ test('status counts only unpublished software-intent guide topics and blog keywo
 test('a topic the reviewer passes is approved and its new sources are banked, with the verdict recorded', async t => {
   const { scout, paths } = setup(t);
   const seen = [];
-  const reviewer = async (system, user) => { seen.push(JSON.parse(user)); assert.match(system, /independent reviewer/); return { rules: passAll, findings: ['All rules satisfied.'] }; };
+  const reviewer = async (system, user) => { seen.push(JSON.parse(user)); assert.match(system, /independent reviewer/); return { ...await approveAll(), findings: ['All rules satisfied.'] }; };
   const report = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer });
   assert.deepEqual(report.guideTopics.approved, ['calibration-software']); assert.deepEqual(report.guideTopics.rejected, []);
   assert.deepEqual(report.bankAdded, ['https://www.iso.org/standard/calibration-page', 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/']);
@@ -82,7 +166,7 @@ test('Scout passes late source evidence and published chapter coverage to review
     assert.match(request.sources[0].fetchedText, /Certificate verification: compare the calibration uncertainty/);
     assert.match(request.sources[0].fetchedText, /Calibration software guidance/);
     assert.ok(request.sources[0].fetchedText.length <= 6000);
-    assert.deepEqual(request.existingTopics[0].chapters, [{ title: 'Close service tickets', description: 'Verify repair completion and record the release decision.' }]);
+    assert.deepEqual(request.existingTopics[0].chapters, [{ slug: 'service-tickets', title: 'Close service tickets', description: 'Verify repair completion and record the release decision.', subsections: [] }]);
     assert.deepEqual(request.proposal.outlineChapters, outlineChapters);
     return approveAll();
   };
@@ -103,7 +187,7 @@ test('Scout passes late source evidence and published chapter coverage to review
 });
 test('a topic the reviewer fails on any rule is rejected with its findings and nothing is written', async t => {
   const { scout, paths } = setup(t);
-  const reviewer = async () => ({ rules: { ...passAll, R3_SOURCES: 'fail' }, findings: ['R3_SOURCES: the second page is vendor marketing.'] });
+  const reviewer = async () => ({ rules: { ...passAll, R3_SOURCES: 'fail' }, findings: ['R3_SOURCES: the second page is vendor marketing.'], overlapEvidence: [] });
   const report = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer });
   assert.deepEqual(report.guideTopics.approved, []); assert.equal(report.changed, false);
   assert.deepEqual(report.guideTopics.rejected[0].reasons, ['R3_SOURCES: the second page is vendor marketing.']);
@@ -111,7 +195,7 @@ test('a topic the reviewer fails on any rule is rejected with its findings and n
 });
 test('blocked domains, unreachable pages and pages that do not mention the topic are rejected before the reviewer runs', async t => {
   const { scout } = setup(t);
-  let reviewerCalls = 0; const reviewer = async () => { reviewerCalls++; return { rules: passAll, findings: [] }; };
+  let reviewerCalls = 0; const reviewer = async () => { reviewerCalls++; return approveAll(); };
   const blocked = topic({ id: 'blocked-topic', topic: 'Blocked software', primaryKeyword: 'blocked software keyword', sources: [{ url: 'https://www.reddit.com/r/qms', name: 'n', context: 'c' }, { url: 'https://www.iso.org/x', name: 'n', context: 'c' }] });
   const dead = topic({ id: 'dead-link-topic', topic: 'Dead link software', primaryKeyword: 'dead link software keyword', sources: [{ url: 'https://www.iso.org/standard/dead-page', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/calibration-maintenance/', name: 'n', context: 'c' }] });
   const offTopic = topic({ id: 'off-topic-topic', topic: 'Off topic software', primaryKeyword: 'off topic software keyword' });
@@ -141,7 +225,7 @@ test('a reviewer outage parks the topic as proposed and the next run re-reviews 
 });
 test('a parked topic the reviewer later rejects is removed from the queue', async t => {
   const { scout, paths } = setup(t, { guideQueue: [{ id: 'parked-topic', topic: 'Parked software', primaryKeyword: 'parked software', moduleSlugs: ['document-control'], approval: 'proposed', candidateSources: [{ url: 'https://www.iso.org/p', name: 'n', context: 'c' }, { url: 'https://isocertificationconsultants.ca/solutions/document-control/', name: 'n', context: 'c' }] }] });
-  const reviewer = async () => ({ rules: { ...passAll, R1_SCOPE: 'fail' }, findings: ['R1_SCOPE: this is a standards explainer.'] });
+  const reviewer = async () => ({ rules: { ...passAll, R1_SCOPE: 'fail' }, findings: ['R1_SCOPE: this is a standards explainer.'], overlapEvidence: [] });
   const report = await scout.applyProposals({}, { fetchPage: async () => ({ ok: true, text: 'parked software guidance' }), reviewer });
   assert.equal(report.guideTopics.reReviewed[0].verdict, 'reject'); assert.equal(report.changed, true);
   assert.deepEqual(queue(paths), []);
@@ -221,7 +305,7 @@ test('a published topic without recorded sources is not asked for any', t => {
 test('sources the reviewer passes are banked and recorded on the approved topic', async t => {
   const { scout, paths } = setup(t, { blogQueue: fullBlogQueue, guideQueue: [...fullGuideQueue, seeded] });
   const seen = [];
-  const reviewer = async (system, user) => { seen.push(JSON.parse(user)); return { rules: passAll, findings: ['All rules satisfied.'] }; };
+  const reviewer = async (system, user) => { seen.push(JSON.parse(user)); return approveAll(); };
   const report = await scout.applyProposals({ topicSources: [{ topicId: 'capa-workflows', sources: capaSources }] }, { fetchPage: capaPage, reviewer });
   assert.deepEqual(report.topicSources.stocked, ['capa-workflows']); assert.deepEqual(report.topicSources.rejected, []); assert.equal(report.changed, true);
   assert.deepEqual(report.bankAdded, capaSources.map(s => s.url));
@@ -244,7 +328,7 @@ test('source proposals for unknown, unapproved, published or already stocked top
 });
 test('rejected or unreviewable sources leave the topic waiting for the next run', async t => {
   const { scout, paths } = setup(t, { blogQueue: fullBlogQueue, guideQueue: [...fullGuideQueue, seeded] });
-  const rejecting = async () => ({ rules: { ...passAll, R3_SOURCES: 'fail' }, findings: ['R3_SOURCES: not primary.'] });
+  const rejecting = async () => ({ rules: { ...passAll, R3_SOURCES: 'fail' }, findings: ['R3_SOURCES: not primary.'], overlapEvidence: [] });
   let report = await scout.applyProposals({ topicSources: [{ topicId: 'capa-workflows', sources: capaSources }] }, { fetchPage: capaPage, reviewer: rejecting });
   assert.deepEqual(report.topicSources.rejected[0].reasons, ['R3_SOURCES: not primary.']); assert.equal(report.changed, false);
   report = await scout.applyProposals({ topicSources: [{ topicId: 'capa-workflows', sources: capaSources }] }, { fetchPage: capaPage, reviewer: async () => { throw new Error('offline'); } });
