@@ -281,6 +281,80 @@
         "https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-PolicyObjectivesManagementReview.pdf",
         "https://www.nist.gov/system/files/documents/2021/12/07/owm-mgmt-rev-outline-20211015.pdf"
       ]
+    },
+    {
+      "id": "integrated-management-clause-evidence",
+      "topic": "Integrated management system software for mapping clause evidence",
+      "aliases": [],
+      "primaryKeyword": "integrated management system software",
+      "secondaryKeywords": [
+        "integrated management system clause evidence mapping"
+      ],
+      "moduleSlugs": [
+        "standards"
+      ],
+      "audience": "Canadian manufacturing quality and operations teams",
+      "problem": "Teams coordinating multiple management system standards need to assess shared and distinct requirements, link supporting evidence to the right clauses, identify missing evidence and revisit mappings when requirements or records change.",
+      "priority": 10,
+      "proposedAt": "2026-12-11T13:07:49.154Z",
+      "proposedBy": "topic-scout",
+      "outlineChapters": [
+        {
+          "slug": "map-shared-requirements",
+          "title": "Map shared and distinct requirements",
+          "subsections": [
+            "Identify the management systems and relevant clauses",
+            "Compare requirements for shared intent",
+            "Record where requirements remain distinct"
+          ]
+        },
+        {
+          "slug": "link-clause-evidence",
+          "title": "Link controlled records to each clause",
+          "subsections": [
+            "Identify records that support each requirement",
+            "Link shared evidence to relevant clauses",
+            "Keep discipline-specific evidence separate"
+          ]
+        },
+        {
+          "slug": "prioritize-missing-evidence",
+          "title": "Prioritize gaps in clause evidence",
+          "subsections": [
+            "Review clause statuses across the integrated system",
+            "Identify missing or incomplete supporting records",
+            "Assign human review priorities to evidence gaps"
+          ]
+        },
+        {
+          "slug": "reassess-mappings",
+          "title": "Reassess mappings when requirements or evidence change",
+          "subsections": [
+            "Identify affected clauses and records",
+            "Review whether shared evidence remains appropriate",
+            "Record revised mappings and unresolved gaps"
+          ]
+        }
+      ],
+      "approval": "proposed",
+      "candidateSources": [
+        {
+          "url": "https://isocertificationconsultants.ca/solutions/standards/",
+          "name": "ICC Standards module",
+          "context": "Describes clause workspaces, coverage status and links to controlled evidence; it does not claim automatic cross-standard mapping."
+        },
+        {
+          "url": "https://committee.iso.org/sites/jtcg/home/exploring-mss.html",
+          "name": "ISO management system structure",
+          "context": "Describes the common structure and shared elements of management system standards and how standards can work together."
+        },
+        {
+          "url": "https://iaf.nu/iaf_system/uploads/documents/IAF_MD_11_Issue_3_12092023.pdf",
+          "name": "IAF integrated management systems guidance",
+          "context": "Defines integrated management systems and addresses integrated audits for certification bodies; use the document within that stated scope."
+        }
+      ],
+      "reviewNote": "Reviewer unavailable on 2026-12-11; re-reviewed automatically on the next scout run"
     }
   ]
 }
