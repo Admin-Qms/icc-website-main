@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "49cc5ab4dee264669a590b044eb876a8af4ffb1312e751e968a7e87b530160eb",
+  "source": "codex",
+  "sourceId": "0010bfe16a3d2e3fe2ff287ee127cb69c4d5d8e738bb52cc2546cdcdf4b9bb76",
+  "inputHash": "0010bfe16a3d2e3fe2ff287ee127cb69c4d5d8e738bb52cc2546cdcdf4b9bb76",
+  "alt": "a food plant quality inspector wearing safety glasses and protective workwear reviews an inspection record beside a guarded processing line",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "5339bb7119229142c9be9ce679056490876f13f5ccebfb323869ec712a1475e3",
+  "request": {
+    "id": "inline-2",
+    "scene": "a food plant quality inspector wearing safety glasses and protective workwear reviews an inspection record beside a guarded processing line",
+    "kind": "inline",
+    "alt": "a food plant quality inspector wearing safety glasses and protective workwear reviews an inspection record beside a guarded processing line",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a food plant quality inspector wearing safety glasses and protective workwear reviews an inspection record beside a guarded processing line.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-11T09:18:07.925Z"
+}
