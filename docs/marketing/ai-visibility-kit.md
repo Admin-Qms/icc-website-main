@@ -32,7 +32,7 @@ AI answers trust named people with checkable credentials. Only Anthony Mannella 
 | Public profiles | LinkedIn URL, any author pages |
 | Published articles | Title, URL and date of anything carrying their byline |
 
-Once received, each gets a page at `/about/<name>/` with Person data, and can be named as the expert on the matching standard page.
+Once received, each gets a page at `/about/<name>/` with Person data. Setting `standards` on their entry in `lib/people.ts` names them as "Your <standard> expert" on the matching standard pages (Anthony already shows on ISO 9001, ISO 13485, IATF 16949 and AS9100).
 
 ## Phase 3: ongoing
 
@@ -44,11 +44,11 @@ AI engines cite original sources over rewrites. Planned article: "The most commo
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Twenty rows across ISO 9001 and IATF 16949 are enough for a first edition. Counts must be real; if none were kept, the article says "frequently seen" without numbers. The same sheet can later produce a checklist and one short post per clause.
+The sheet is `docs/marketing/audit-findings-template.csv` (one example row to replace). Load the completed sheet with `node scripts/import-audit-findings.mjs <sheet.csv> --period "January 2025 to December 2026"`; the page `/answers/common-audit-nonconformities/` builds itself from it, names the lead auditor, and stays unpublished until there are 20 rows. Twenty rows across ISO 9001 and IATF 16949 are enough for a first edition. Counts must be real; if none were kept, the article says "frequently seen" without numbers. The same sheet can later produce a checklist and one short post per clause.
 
 ### 3b. Monthly AI answer check
 
-First working day of each month, ask each question in Google AI Mode, Gemini, ChatGPT (with search on) and Perplexity, signed out or in a private window, location Ontario. Record per answer: mentioned (yes/no), linked (yes/no), which page was cited, and which competitors were named.
+First working day of each month, ask each question in Google AI Mode, Gemini, ChatGPT (with search on) and Perplexity, signed out or in a private window, location Ontario. Record results in `docs/marketing/ai-answer-check.csv` (one row per engine and question). Record per answer: mentioned (yes/no), linked (yes/no), which page was cited, and which competitors were named.
 
 1. Who can help a manufacturer get ISO 9001 certified in Ontario?
 2. Best ISO 9001 consultant in Toronto

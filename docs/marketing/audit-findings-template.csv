@@ -1,0 +1,2 @@
+standard,clause,finding,grade,count,root_cause,fix
+ISO 9001,7.1.5,"Example only, replace: gauges in use on the floor were past their calibration due date.",minor,,"Example only: no one owned the recall list.","Example only: calibration due dates moved into a system that flags them two weeks ahead."

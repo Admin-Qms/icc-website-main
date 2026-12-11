@@ -23,6 +23,8 @@ import { standardMetaDescription } from "@/lib/seo-copy";
 import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
+import { StandardExperts } from "@/components/StandardExperts";
+import { expertsFor, personId } from "@/lib/people";
 
 export function generateStaticParams() {
   return STANDARDS.map((s) => ({ standard: s.slug }));
@@ -70,7 +72,12 @@ export default function StandardPage({
     serviceType: `${s.code} certification consulting`,
     name: `${s.code} — ${s.name}`,
     description: s.summary,
-    provider: { "@type": "Organization", name: SITE.legalName },
+    provider: {
+      "@type": "Organization",
+      name: SITE.legalName,
+      url: SITE.url,
+      employee: expertsFor(s.code).map((p) => ({ "@id": personId(p) })),
+    },
     areaServed: { "@type": "Country", name: "Canada" },
   };
 
@@ -103,6 +110,7 @@ export default function StandardPage({
       </PageHeader>
 
       {copy?.quickAnswer && <QuickAnswer {...copy.quickAnswer} />}
+      <StandardExperts code={s.code} />
       {copy && <CopyOverview copy={copy} />}
 
       <section className="bg-white py-16 lg:py-24">

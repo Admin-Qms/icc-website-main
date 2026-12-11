@@ -29,6 +29,9 @@ export type Person = {
   experience?: string;
   // Certifications as the person's own bio states them.
   credentials?: string[];
+  // STANDARDS codes the person is certified to audit or manages for clients, as their
+  // credentials state. The matching standard pages name them as the expert.
+  standards?: string[];
   publisher?: { name: string; url: string };
   publications: Publication[];
 };
@@ -61,6 +64,8 @@ export const ANTHONY_MANNELLA: Person = {
     "ISO 26262 functional safety engineer certification",
     "Lean Six Sigma Black Belt",
   ],
+  // From his Exemplar Global lead auditor credential above.
+  standards: ["ISO 9001", "ISO 13485", "IATF 16949", "AS9100"],
   publisher: {
     name: "Canadian Metalworking",
     url: "https://www.canadianmetalworking.com/",
@@ -161,3 +166,6 @@ export function publicationsFor(path: string) {
     person.publications.filter((p) => p.featuredOn.includes(path)).map((p) => ({ person, publication: p })),
   );
 }
+
+/** People named as the expert on a standard page, in PEOPLE order. */
+export const expertsFor = (code: string) => PEOPLE.filter((p) => p.standards?.includes(code));
