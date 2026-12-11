@@ -20,6 +20,8 @@ import { pageTitle } from "@/lib/seo";
 import { FurtherReading } from "@/components/FurtherReading";
 import { nextInList } from "@/lib/nextInList";
 import { standardMetaDescription } from "@/lib/seo-copy";
+import { SOFTWARE_PAGES } from "@/lib/software-pages";
+import { SolutionTeam } from "@/components/SolutionTeam";
 
 export function generateStaticParams() {
   return STANDARDS.map((s) => ({ standard: s.slug }));
@@ -33,7 +35,7 @@ export function generateMetadata({
   const s = STANDARDS.find((x) => x.slug === params.standard);
   if (!s) return {};
   return {
-    title: pageTitle(`${s.code} Certification Consultants & Software`),
+    title: pageTitle(`${s.code} Certification Software & Consultants`),
     description: standardMetaDescription(s),
     alternates: { canonical: `/services/${s.slug}` },
   };
@@ -55,6 +57,7 @@ export default function StandardPage({
   // page is linked from its neighbours rather than all pointing at the first three.
   const others = nextInList(STANDARDS, s, 3);
   const copy = getServiceCopy(s.slug);
+  const softwarePage = SOFTWARE_PAGES.find((p) => p.standardCode === s.code);
   const posts = getPostsAbout([s.code]);
   const modules = s.platformSupport.moduleSlugs
     .map((slug) => MODULES.find((m) => m.slug === slug))
@@ -106,15 +109,23 @@ export default function StandardPage({
           <div>
             <Reveal>
               <h2 className="font-heading text-2xl font-bold text-navy-900">
-                What the {s.code} engagement covers
+                What the platform covers for {s.code}
               </h2>
               <p className="mt-4 text-slate-600">
-                Every {s.code} project runs on the same hybrid model: the
-                platform holds and tracks the system, and
-                a certified lead consultant reviews the work and stands with you
-                through the certification audit. The core elements below are
-                tailored to how your operation actually runs.
+                You get more than software. The platform holds and tracks the
+                whole {s.code} system, a {s.code} domain expert manages your
+                standard and compliance requirements with you, and a project
+                manager runs onboarding so every existing document is moved
+                into the platform, or created there if it is missing. The core
+                elements:
               </p>
+              {softwarePage && (
+                <p className="mt-3">
+                  <Link href={`/software/${softwarePage.slug}/`} className="link-arrow">
+                    {softwarePage.h1} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </p>
+              )}
             </Reveal>
 
             <Stagger className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -171,7 +182,7 @@ export default function StandardPage({
 
             <Reveal className="mt-12">
               <h2 className="font-heading text-2xl font-bold text-navy-900">
-                How we get you certified
+                Your path to certification
               </h2>
             </Reveal>
             <div className="mt-6 space-y-4">
@@ -291,6 +302,8 @@ export default function StandardPage({
           </div>
         </div>
       </section>
+
+      <SolutionTeam standard={s.code} tone="soft" />
 
       <CTASection title={`Ready to meet ${s.code}? See it set up for your team`} />
     </>

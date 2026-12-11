@@ -13,9 +13,9 @@ import { STANDARDS } from "@/lib/site";
 import { pageTitle } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: pageTitle("ISO Certification Services & Consultants"),
+  title: pageTitle("ISO Certification Software and Consultants"),
   description:
-    "ISO certification consultants for ISO 9001, 14001, 45001, IATF 16949, AS9100 and ISO 13485, with compliance management software to keep you audit-ready.",
+    "Compliance management software for ISO 9001, 14001, 45001, IATF 16949, AS9100 and ISO 13485, with consultants who manage your standard and run onboarding.",
   alternates: { canonical: "/services" },
 };
 
@@ -28,7 +28,7 @@ export default function ServicesPage() {
         intro="The standards below are the ones Canadian companies ask for most, and ten of them sit in the software catalogue. Customer-specific requirements, regulatory frameworks and internal quality standards are imported from a workbook as custom standards, so if you are audited against it, it can be tracked clause by clause."
       >
         <Link href="/contact" className="btn-primary">
-          Talk to a consultant <ArrowRight className="h-4 w-4" />
+          Get a walkthrough <ArrowRight className="h-4 w-4" />
         </Link>
         <Link href="/contact" className="btn-ghost">
           Onboard a custom standard

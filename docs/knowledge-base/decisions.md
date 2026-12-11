@@ -241,6 +241,13 @@ The entries above were made for the previous site (Sanity, Vercel, chatbot). The
 - Formspree / a Resend function — Formspree's free tier is smaller; a function means giving up the pure static export
 **Impact:** Header wordmark until the logo file arrives (`SITE.logo`); BBB seal in the footer and on the contact page; the form shows an email fallback until `SITE.forms.web3formsKey` is set. Blog FAQ sections render as a native `<details>` accordion with FAQPage structured data.
 
+### 2026-12 | Lead Capture and Search-Result Overrides
+**Decision:** Search-result titles and descriptions for pages that rank but are not clicked live in `lib/seo-overrides.ts`, not in the published Markdown. Twelve checklist posts offer a printable version (`/checklists/<slug>/`, noindex) for name, work email and company; the readiness assessment shows its area-by-area breakdown after the same short form; the chat offers an email follow-up. All three post to `/api/contact` as request types `download`, `assessment` and `chat`. Phone, email and contact-link clicks, `assessment_complete`, `roi_calculated` and `checklist_print` are GA4 events. Software landing pages by standard and situation live under `/software/` (`lib/software-pages/`).
+**Why:** Search Console, Sept–Dec 2026: 17,464 impressions, 100 clicks (0.57%), several page-one results with no clicks, and almost no impressions for software searches. Leads other than the contact form were not captured or measured.
+**Alternatives Rejected:**
+- Editing blog and guide frontmatter: would change published text and guide publishing hashes, and the blog frontmatter contract is shared with the pipeline.
+**Impact:** Consulting stays (Owner, 2026-12-11): the offer is the platform plus a domain expert who manages the client's standards and compliance requirements and an onboarding project manager who moves or creates every document in the platform. `SOLUTION_TEAM` in `lib/site.ts` holds the copy; `components/SolutionTeam.tsx` shows it on the homepage, platform, standard and software pages.
+
 ---
 
-*Last updated: 2026-10-06*
+*Last updated: 2026-12-11*

@@ -37,7 +37,17 @@ type Gtag = (
  * marked as a key event in GA4. Does nothing when analytics is off.
  */
 export function trackLead(source: string) {
+  trackEvent("generate_lead", { lead_source: source });
+}
+
+/**
+ * Records a named GA4 event, such as `assessment_complete` or `roi_calculated`.
+ * Clicks on phone, email and contact links are recorded by the init script in
+ * components/Analytics.tsx, so components need not track those. Does nothing when
+ * analytics is off.
+ */
+export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   if (!analyticsEnabled || typeof window === "undefined") return;
   const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-  gtag?.("event", "generate_lead", { lead_source: source });
+  gtag?.("event", name, params);
 }

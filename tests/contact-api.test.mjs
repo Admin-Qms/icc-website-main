@@ -182,3 +182,20 @@ test("an unknown request type is rejected", async (t) => {
   assert.equal((await contact.fetch(request({ ...enquiry, request: "pricing" }))).status, 400);
   assert.equal(send.mock.callCount(), 0);
 });
+
+test("website leads (checklist, readiness breakdown, chat) reach the team labelled by type", async (t) => {
+  configured(t);
+  const emails = [];
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
+    emails.push(JSON.parse(options.body));
+    return Response.json({ id: "test-email-id" });
+  });
+  const lead = { name: "Jordan Smith", email: "delivered@resend.dev", company: "Example Ltd." };
+  for (const [type, label] of [["download", "Checklist download"], ["assessment", "Assessment"], ["chat", "Chat follow-up"]]) {
+    assert.equal((await contact.fetch(request({ ...lead, request: type, message: `Context for ${type}` }))).status, 200);
+    const email = emails.at(-1);
+    assert.match(email.subject, new RegExp(`^${label} request`));
+    assert.ok(email.text.includes(`Context for ${type}`));
+  }
+  assert.equal((await contact.fetch(request({ ...lead, request: "newsletter" }))).status, 400);
+});

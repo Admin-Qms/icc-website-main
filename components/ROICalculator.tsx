@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Check, Icon } from "./Icons";
@@ -91,6 +92,19 @@ export function ROICalculator() {
   }, [hoursPerWeek, hourlyCost, reduction, coverage, bidsPerYear, contractValue, winRate, failCost, preventable]);
 
   const max = Math.max(r.direct, r.opportunity, r.other, 1);
+
+  // Record one `roi_calculated` event per visit, the first time a visitor changes an input.
+  const firstRender = useRef(true);
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (tracked.current) return;
+    tracked.current = true;
+    trackEvent("roi_calculated", { industry, estimate: r.total });
+  }, [r.total, industry]);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_-36px_rgba(22,43,77,0.55)]">

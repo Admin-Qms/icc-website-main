@@ -561,6 +561,36 @@ export const STATS = [
   { value: 24, suffix: "wk", label: "typical path to certification" },
 ];
 
+// ── The complete solution: the platform plus the people who run it with you
+//    (Owner, 2026-12-11). Shown by components/SolutionTeam.tsx on the homepage,
+//    platform, standard and software pages.
+export const SOLUTION_TEAM = {
+  eyebrow: "More than software",
+  title: "A complete compliance solution, not just a platform",
+  intro:
+    "Software alone does not get a company certified or keep it there. Every client gets the platform plus two people: a domain expert who manages your standards and compliance requirements, and a project manager who makes onboarding smooth.",
+  roles: [
+    {
+      icon: "dashboard",
+      title: "The platform",
+      detail:
+        "Standards, documents, audits, corrective actions, training, suppliers and equipment in one system, configured to how your business runs.",
+    },
+    {
+      icon: "expert",
+      title: "A domain expert for your standard",
+      detail:
+        "A certified specialist in your standard manages your standards and compliance requirements with you: interpreting clauses, keeping requirements current, reviewing evidence and preparing you for every audit.",
+    },
+    {
+      icon: "rollout",
+      title: "An onboarding project manager",
+      detail:
+        "Plans the rollout, moves your existing documents and records into the platform or creates the ones you are missing, trains your team and keeps the timeline on track until the system runs day to day.",
+    },
+  ],
+};
+
 export const DIFFERENTIATORS = [
   {
     title: "Fits how you work",
@@ -580,7 +610,7 @@ export const DIFFERENTIATORS = [
   {
     title: "Software plus experts",
     detail:
-      "Use the software on your own, or with certified consultants beside you.",
+      "A domain expert manages your standards with you, and a project manager runs your onboarding.",
   },
 ];
 
