@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "d878d48294eaf5ccaf18e9bbbf6e1aa8301292aae3f33431df1c4008996da792",
+  "source": "codex",
+  "sourceId": "9bff58e420ba617b2cc37989e4570c2aa34d4f2cae3a81407da6cbed2a8a6243",
+  "inputHash": "9bff58e420ba617b2cc37989e4570c2aa34d4f2cae3a81407da6cbed2a8a6243",
+  "alt": "Document Approval Automation vs Manual Sign-Offs: What Changes on Your Shop Floor",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "94e4b7606529d80a9779bae5bc8ffdad6bf0177d01052cd5392ba2d270c1db95",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to document approval automation for quality teams",
+    "kind": "hero",
+    "alt": "Document Approval Automation vs Manual Sign-Offs: What Changes on Your Shop Floor",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to document approval automation for quality teams.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-12T09:12:03.034Z"
+}
