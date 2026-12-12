@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "f6b0cfb54187a005315140f924ce2ea762bc3351344949cbff0db560f8b7e5ee",
+  "source": "codex",
+  "sourceId": "9ea6895629a60c0626645654c326149788385616a241bc95d2d6ccfcd7564281",
+  "inputHash": "9ea6895629a60c0626645654c326149788385616a241bc95d2d6ccfcd7564281",
+  "alt": "a manufacturing quality inspector wearing safety glasses and protective workwear examines a machined component beside a guarded production line",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "76eca2a1229a6faa8f615bc04d7e9d784c9498f61da2ffdd54f2c833462dd3d6",
+  "request": {
+    "id": "inline-2",
+    "scene": "a manufacturing quality inspector wearing safety glasses and protective workwear examines a machined component beside a guarded production line",
+    "kind": "inline",
+    "alt": "a manufacturing quality inspector wearing safety glasses and protective workwear examines a machined component beside a guarded production line",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a manufacturing quality inspector wearing safety glasses and protective workwear examines a machined component beside a guarded production line.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-12T09:15:50.097Z"
+}
