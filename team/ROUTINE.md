@@ -30,6 +30,8 @@ End your report with one line: `RESULT: published | nothing to publish | failed 
 
 ## Active Codex Cloud prompt (former candidate)
 
+The managed Blog pipeline records each validated independent originality verdict with a signed receipt in that draft's checkpoint. The text check, dry run and publish step reuse it only when the assignment, article bytes, comparison inputs, rubric and reviewer model still match. A failed verdict stays blocking for the same inputs. A changed draft or invalid receipt requires independent review. Keep the receipt with the managed draft through the normal save-state steps.
+
 The Owner enabled this Codex Cloud routine on 2026-11-20. The earlier Claude prompt is retained unchanged as a rollback reference; its trigger is paused.
 
 ```text

@@ -47,20 +47,25 @@ async function setup(t) {
   assert.equal(imported.length, 3);
   return { root, env, fixture, imported };
 }
-function runPipeline(f, reviewAvailable) {
+function runPipeline(f, reviewAvailable, { textOnly = false, dryRun = true, originalityScore = 100 } = {}) {
   const script = `
     const fs = require('node:fs'); const path = require('node:path');
-    const root = process.argv[1], fixture = process.argv[2];
+    const root = process.argv[1], fixture = process.argv[2], run = JSON.parse(process.argv[3]);
     const blocked = () => { throw new Error('Acceptance run attempted network access'); };
     globalThis.fetch = blocked; require('node:http').request = blocked; require('node:https').request = blocked;
     const config = require('./team/agents/shared/config');
     config.REPORTS_DIR = path.join(root, 'reports'); config.MEMORY_DIR = path.join(root, 'memory'); config.KEYWORD_QUEUE_PATH = path.join(root, 'memory/queue.json');
     const llm = require('./team/agents/shared/claude');
-    llm._providers.claude = async (_tier,_system,_user,_budget,options) => ({text:JSON.stringify(options?.schema?.properties?.findings ? {findings:[]} : {score:100,pass:true,flaggedSentences:[],selfPlagiarismFlags:[],aiClicheCount:0,genericParagraphCount:0,overallAssessment:'Original fixture prose.',rewriteInstructions:null}),truncated:false,stopReason:'end_turn'});
-    require('./team/agents/content/contentManager').publishDaily({fixture,dryRun:true})
-      .then(result => fs.writeFileSync(path.join(root, 'result.json'), JSON.stringify(result)))
+    let originalityCalls = 0;
+    llm._providers.claude = async (_tier,_system,_user,_budget,options) => {
+      const isClaims = Boolean(options?.schema?.properties?.findings);
+      if (!isClaims) originalityCalls++;
+      return {text:JSON.stringify(isClaims ? {findings:[]} : {score:run.originalityScore,pass:run.originalityScore >= 85,flaggedSentences:[],selfPlagiarismFlags:[],aiClicheCount:0,genericParagraphCount:0,overallAssessment:'Fixture review.',rewriteInstructions:null}),truncated:false,stopReason:'end_turn'};
+    };
+    require('./team/agents/content/contentManager').publishDaily({fixture,dryRun:run.dryRun,textOnly:run.textOnly})
+      .then(result => fs.writeFileSync(path.join(root, 'result.json'), JSON.stringify({...result, originalityCalls})))
       .catch(error => { console.error(error.message); process.exitCode=1; });`;
-  const result = spawnSync(process.execPath, ['-e', script, f.root, f.fixture], { cwd: ROOT, env: { ...f.env, CLAUDE_API_KEY: reviewAvailable ? 'offline-acceptance-fixture' : '' }, encoding: 'utf8', timeout: 20000 });
+  const result = spawnSync(process.execPath, ['-e', script, f.root, f.fixture, JSON.stringify({ textOnly, dryRun, originalityScore })], { cwd: ROOT, env: { ...f.env, CLAUDE_API_KEY: reviewAvailable ? 'offline-acceptance-fixture' : '' }, encoding: 'utf8', timeout: 20000 });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   return JSON.parse(fs.readFileSync(path.join(f.root, 'result.json'), 'utf8'));
 }
@@ -95,5 +100,52 @@ test('session blog with all imported assets refuses missing mandatory Claude rev
   assert.equal(claims?.pass, false, JSON.stringify({ reason: result.reason, issues: result.issues }));
   assert.match(claims.message, /required.*review|CLAUDE_API_KEY/i);
   assert.ok(!files(path.join(f.root, 'reports/preview')).length);
+  assertNoPublication(f);
+});
+
+test('text check, dry-run and publication use one passing originality review across CLI processes', async t => {
+  const f = await setup(t);
+  const text = runPipeline(f, true, { textOnly: true, originalityScore: 88 });
+  assert.equal(text.success, true, text.reason);
+  assert.equal(text.originalityCalls, 1);
+  const preview = runPipeline(f, true, { originalityScore: 82 });
+  assert.equal(preview.success, true, preview.reason);
+  assert.equal(preview.originalityCalls, 0);
+  assertNoPublication(f);
+  const published = runPipeline(f, true, { dryRun: false, originalityScore: 82 });
+  assert.equal(published.success, true, published.reason);
+  assert.equal(published.originalityCalls, 0);
+  assert.equal(files(f.env.BLOG_CONTENT_DIR).length, 1);
+  assert.equal(files(f.env.BLOG_IMAGE_DIR).length, 3);
+});
+
+test('an editorial failure remains blocking until the draft or comparison corpus changes', async t => {
+  const f = await setup(t);
+  const failed = runPipeline(f, true, { textOnly: true, originalityScore: 82 });
+  assert.match(failed.reason, /Originality check failed \(82\/100\)/);
+  assert.equal(failed.originalityCalls, 1);
+  const unchanged = runPipeline(f, true, { textOnly: true });
+  assert.match(unchanged.reason, /82\/100/);
+  assert.equal(unchanged.originalityCalls, 0);
+  const body = path.join(path.dirname(f.fixture), 'body.md');
+  fs.appendFileSync(body, '\n');
+  assert.equal(runPipeline(f, true, { textOnly: true }).originalityCalls, 1);
+  fs.mkdirSync(f.env.BLOG_CONTENT_DIR, { recursive: true });
+  const indexEntry = path.join(f.env.BLOG_CONTENT_DIR, 'comparison.md');
+  fs.writeFileSync(indexEntry, '---\nslug: comparison\ntitle: Comparison article\ndate: 2026-01-01\n---\n\nA different introduction to include in the comparison corpus.');
+  assert.equal(runPipeline(f, true, { textOnly: true }).originalityCalls, 1);
+});
+
+test('an edited receipt cannot turn a failed review into a pass', async t => {
+  const f = await setup(t);
+  runPipeline(f, true, { textOnly: true, originalityScore: 82 });
+  const file = path.join(path.dirname(f.fixture), 'originality-review-v1.json');
+  const receipt = JSON.parse(fs.readFileSync(file, 'utf8'));
+  receipt.payload.result.pass = true;
+  receipt.payload.result.score = 99;
+  fs.writeFileSync(file, JSON.stringify(receipt));
+  const rejected = runPipeline(f, true, { dryRun: false, originalityScore: 82 });
+  assert.match(rejected.reason, /82\/100/);
+  assert.equal(rejected.originalityCalls, 1);
   assertNoPublication(f);
 });

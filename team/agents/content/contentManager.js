@@ -178,12 +178,13 @@ async function publishDaily(options = {}) {
 
   try {
     ensureDirs();
+    let managedAssignment;
     if (cloudRun) {
       if (!fixture) return fail('Cloud session requires a saved draft fixture; API writing is disabled');
       const saved = JSON.parse(fs.readFileSync(path.resolve(fixture), 'utf8'));
       if (saved.slotDate !== date) return fail('Saved blog slot is expired or missing; prepare the current Toronto daily slot');
       if (force) return fail('Cloud routines cannot force another daily publication');
-      require('./sessionImages').blogAssignment(fixture);
+      managedAssignment = require('./sessionImages').blogAssignment(fixture);
     }
 
     // Step 0: one article per day. A dry run publishes nothing, so it is always allowed.
@@ -219,7 +220,7 @@ async function publishDaily(options = {}) {
       if (hasLLMKey()) {
         try {
           const existingArticles = listPosts().slice(-15).map((p) => ({ title: p.title, body: toPlainText(p.body) }));
-          const origResult = await plagiarismChecker.checkOriginality(article, existingArticles);
+          const origResult = await plagiarismChecker.checkOriginality(article, existingArticles, managedAssignment);
           log("contentManager", "originality", `${origResult.score}/100 — ${origResult.pass ? "PASS" : "NEEDS WORK"}`);
           if (!origResult.pass) {
             return fail(`Originality check failed (${origResult.score}/100): ${origResult.rewriteInstructions || "too close to existing articles"}`, {
