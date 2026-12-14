@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "f917da41874560605c9cb31899b6c4800087f7088c086f4e2fe9c2e8076e38c5",
+  "source": "codex",
+  "sourceId": "6cbe874155f0c461546c51f8094c9ca11c26193019841b2766faee8ff26fc88d",
+  "inputHash": "6cbe874155f0c461546c51f8094c9ca11c26193019841b2766faee8ff26fc88d",
+  "alt": "a manufacturing inspector wearing safety glasses and protective workwear checks a machined component at a guarded workstation",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "295b3eaabe2a1bf9ee12129042df18f5bd2cbfbff4dd15400dd48c89c69544c9",
+  "request": {
+    "id": "inline-1",
+    "scene": "a manufacturing inspector wearing safety glasses and protective workwear checks a machined component at a guarded workstation",
+    "kind": "inline",
+    "alt": "a manufacturing inspector wearing safety glasses and protective workwear checks a machined component at a guarded workstation",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a manufacturing inspector wearing safety glasses and protective workwear checks a machined component at a guarded workstation.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-14T09:11:19.824Z"
+}
