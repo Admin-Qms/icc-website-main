@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "4556ab93252f11ceba44731babdb4e8cf6d6e89b4abd1c5413c4cec993b9a48e",
+  "source": "codex",
+  "sourceId": "c5616c5d0974e3ff821e0aad6466a06fb3a411a5e6360fb8ecfbdf988877118e",
+  "inputHash": "c5616c5d0974e3ff821e0aad6466a06fb3a411a5e6360fb8ecfbdf988877118e",
+  "alt": "Root Cause Analysis Software: From Defect Trend to Verified Prevention Plan",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "9d5a43bfedff3fdda0f35913e84d73d9f9db543672ef44bdff93be39868d51c2",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to root cause analysis software for repeat manufacturing defects",
+    "kind": "hero",
+    "alt": "Root Cause Analysis Software: From Defect Trend to Verified Prevention Plan",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to root cause analysis software for repeat manufacturing defects.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-14T09:10:21.606Z"
+}
