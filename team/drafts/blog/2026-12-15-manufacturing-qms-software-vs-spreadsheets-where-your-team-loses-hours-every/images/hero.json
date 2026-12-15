@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "76dea87265c36407425c2b135f5b576d4832d60903e826bc549392c142202567",
+  "source": "codex",
+  "sourceId": "a35c731bad5f945539879ef3bd52cab64c3c95d1b3acdbf4d4b5349617b5f66b",
+  "inputHash": "a35c731bad5f945539879ef3bd52cab64c3c95d1b3acdbf4d4b5349617b5f66b",
+  "alt": "Manufacturing QMS Software vs Spreadsheets: Where Your Team Loses Hours Every Week",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "6765c0c5555b0ddf4906a34d47048b474761b314737524151ac84a460ecdc1fd",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to manufacturing qms software vs spreadsheets",
+    "kind": "hero",
+    "alt": "Manufacturing QMS Software vs Spreadsheets: Where Your Team Loses Hours Every Week",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to manufacturing qms software vs spreadsheets.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-15T09:12:16.208Z"
+}
