@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "d58747e006a203826e28337bdce7a6a31e982bccc935159106f8cf52e7a0661b",
+  "source": "codex",
+  "sourceId": "236139ecde712e9faadab5ec835b7e45775c71ae6bb1515af7c87d26b1d451dd",
+  "inputHash": "236139ecde712e9faadab5ec835b7e45775c71ae6bb1515af7c87d26b1d451dd",
+  "alt": "a manufacturing technician wearing safety glasses and protective workwear examines a fixture beside a guarded machining center",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "787ed0048ee482be9d6ef240954380679ca97912289c51ecf67e66298496c454",
+  "request": {
+    "id": "inline-2",
+    "scene": "a manufacturing technician wearing safety glasses and protective workwear examines a fixture beside a guarded machining center",
+    "kind": "inline",
+    "alt": "a manufacturing technician wearing safety glasses and protective workwear examines a fixture beside a guarded machining center",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a manufacturing technician wearing safety glasses and protective workwear examines a fixture beside a guarded machining center.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-15T09:16:51.732Z"
+}
