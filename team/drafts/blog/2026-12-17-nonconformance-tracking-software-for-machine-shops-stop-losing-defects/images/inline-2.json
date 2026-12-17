@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "252fa4af67d100d10c5ef0934c4f5c092980e4163caeea91f7bc89e9d5f1b93a",
+  "source": "codex",
+  "sourceId": "651b21612f1df5a1866e2a971e77bb50464175fd599d1e549e14fcc057a163ff",
+  "inputHash": "651b21612f1df5a1866e2a971e77bb50464175fd599d1e549e14fcc057a163ff",
+  "alt": "A gloved manufacturing quality worker checks a tagged container of metal parts beside an inspection station on an industrial shop floor, with no visible logos or readable text",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "0598f94a0dbd5bcd6924b8f5cbf743f3e261b8b3e9d605285938fb6059e893f1",
+  "request": {
+    "id": "inline-2",
+    "scene": "A gloved manufacturing quality worker checks a tagged container of metal parts beside an inspection station on an industrial shop floor, with no visible logos or readable text",
+    "kind": "inline",
+    "alt": "A gloved manufacturing quality worker checks a tagged container of metal parts beside an inspection station on an industrial shop floor, with no visible logos or readable text",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A gloved manufacturing quality worker checks a tagged container of metal parts beside an inspection station on an industrial shop floor, with no visible logos or readable text.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-17T17:30:17.958Z"
+}
