@@ -1,0 +1,20 @@
+{
+  "id": "inline-1",
+  "width": 1200,
+  "height": 675,
+  "sha256": "0889a7b4adc26700ab614a26b809245f019d1011a36dd0750c061c6c436e7251",
+  "source": "codex",
+  "sourceId": "e37334a7922956551695ec5678d826220a0e1f1c1a649ea7e585d9684fbd8467",
+  "inputHash": "e37334a7922956551695ec5678d826220a0e1f1c1a649ea7e585d9684fbd8467",
+  "alt": "A machine shop quality inspector wearing safety glasses and gloves measures a machined metal component beside a CNC machine, with no visible logos or readable text",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "65cdf02371067dc86b9ce056b049ba0071bd73c27d02e7b7db6f417add6dd9b2",
+  "request": {
+    "id": "inline-1",
+    "scene": "A machine shop quality inspector wearing safety glasses and gloves measures a machined metal component beside a CNC machine, with no visible logos or readable text",
+    "kind": "inline",
+    "alt": "A machine shop quality inspector wearing safety glasses and gloves measures a machined metal component beside a CNC machine, with no visible logos or readable text",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: A machine shop quality inspector wearing safety glasses and gloves measures a machined metal component beside a CNC machine, with no visible logos or readable text.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-17T17:28:26.089Z"
+}
