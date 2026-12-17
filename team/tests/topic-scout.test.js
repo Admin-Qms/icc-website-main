@@ -33,6 +33,7 @@ function writePublishedGuide(paths) {
   const chapters = [
     { slug: 'review-changes', title: 'Route document reviews' },
     { slug: 'release-revisions', title: 'Release approved revisions' },
+    { slug: 'recall-old-revisions', title: 'Retrieve superseded revisions' },
   ];
   fs.mkdirSync(path.join(directory, 'chapters'), { recursive: true });
   fs.writeFileSync(path.join(directory, 'guide.json'), JSON.stringify({
@@ -55,7 +56,7 @@ test('an overlap verdict must cite real published or queued topics and their act
   writePublishedGuide(paths);
   const rules = { ...passAll, R2_DISTINCT: 'fail' };
   const reply = evidence => ({ rules, findings: [], overlapEvidence: [evidence] });
-  const good = { topicId: 'document-control', kind: 'chapters', chapterSlugs: ['review-changes', 'release-revisions'], reason: 'Both workflows route a revision for review and release the approved copy.' };
+  const good = { topicId: 'document-control', kind: 'chapters', chapterSlugs: ['review-changes', 'release-revisions', 'recall-old-revisions'], reason: 'Both workflows review and release a revision and retrieve the superseded copy.' };
   const requests = [];
   const reviewer = async (_system, user, _tokens, schema) => {
     assert.deepEqual(schema.properties.overlapEvidence.items.properties.topicId.enum, ['document-control']);
@@ -81,7 +82,7 @@ test('an overlap verdict must cite real published or queued topics and their act
 test('unverifiable overlap evidence stays unapproved and leaves sources outside the link bank', async t => {
   const { scout, paths } = setup(t);
   writePublishedGuide(paths);
-  for (const chapterSlugs of [['review-changes', 'chapter-that-does-not-exist'], ['review-changes', 'review-changes'], ['review-changes']]) {
+  for (const chapterSlugs of [['review-changes', 'release-revisions', 'chapter-that-does-not-exist'], ['review-changes', 'release-revisions', 'review-changes'], ['review-changes', 'release-revisions']]) {
     let calls = 0;
     const reviewer = async () => {
       calls++;
@@ -97,6 +98,22 @@ test('unverifiable overlap evidence stays unapproved and leaves sources outside 
   }
   assert.deepEqual(queue(paths), []);
   assert.equal(bank(paths).length, 1);
+});
+
+test('a duplicate decision and output record can still be rejected on one real chapter', async t => {
+  const { scout, paths } = setup(t);
+  writePublishedGuide(paths);
+  const reviewer = async () => ({
+    rules: { ...passAll, R2_DISTINCT: 'fail' },
+    findings: [],
+    overlapEvidence: [{
+      topicId: 'document-control', kind: 'workflow', chapterSlugs: ['release-revisions'],
+      reason: 'The same release decision produces the same controlled revision record.',
+    }],
+  });
+  const result = await scout.applyProposals({ guideTopics: [topic()] }, { fetchPage: relevantPage, reviewer });
+  assert.match(result.guideTopics.rejected[0].reasons.join(' '), /Release approved revisions/);
+  assert.equal(queue(paths).length, 0);
 });
 
 test('an overlap correction cannot clear a separate independent failure', async t => {

@@ -46,6 +46,7 @@ const GUIDE_MAX_PER_RUN = 3;
 const GUIDE_MAX_PENDING = 6;   // topics parked only because the reviewer was unavailable
 const BANK_SECTION = 'software_guides';
 const MIN_TOPIC_SOURCES = 2;   // an approved topic needs at least this many banked sources recorded on it
+const MIN_SHARED_OPERATIONAL_CHAPTERS = 3;
 const PAGE_EXCERPT_CHARS = 6000;
 const keywordTokens = text => [...new Set(normalize(text).split(' ').filter(w => w.length > 3))];
 const newGuideSlots = (approved, pending) => Math.min(
@@ -72,9 +73,9 @@ function sourceExcerpt(text, topic) {
 }
 
 const REVIEW_RULES = Object.freeze({
-  R1_SCOPE: 'The topic is a software guide subject: how Canadian quality and operations teams use software for ONE quality-management process that matches the named ICC module(s). It is not a standards explainer, news, a product comparison, a vendor pitch or a certification how-to.',
-  R2_DISTINCT: 'The topic is not a rewording, subset or superset of any existing topic in the queue or already published. It would not produce a guide that overlaps an existing one by more than a chapter.',
-  R3_SOURCES: 'Every source is a primary or official document: a standards body, accreditation body, regulator, government agency, recognised industry body, or an ICC product page on isocertificationconsultants.ca. No vendor blog, marketing page, forum, aggregator, course material or AI-generated content. The fetched page text of each source genuinely supports the topic as described.',
+  R1_SCOPE: 'The guide teaches one practical quality workflow for Canadian teams. The documented ICC module or configuration must support a material part of that workflow. People can perform other steps when the guide makes the boundary clear. A certification explainer, news, product comparison or vendor pitch fails.',
+  R2_DISTINCT: `The guide serves a distinct operational decision or outcome. Reject a duplicate workflow or substantial duplication across at least ${MIN_SHARED_OPERATIONAL_CHAPTERS} operational chapters of one existing guide. A narrower workflow can qualify when it teaches a distinct decision and the record that proves it.`,
+  R3_SOURCES: 'The fetched sources must include relevant primary or official evidence. A standards body, accreditation body, regulator, government agency or recognised industry body can establish the workflow. An official ICC module or configuration page can establish the software role. Each source must support its part of the proposal. Forums, aggregators, course material and AI-generated content fail.',
   R4_ACCURACY: 'The keyword, module slugs, audience and problem statement are consistent with what the fetched sources say. The proposal names no standard, edition or clause the sources do not support.',
   R5_FIT: 'The subject is relevant to Canadian manufacturing or service organisations and does not involve AS9100 or ISO 27001.',
 });
@@ -89,7 +90,7 @@ function overlapFindings(verdict, evidence, comparisons) {
     const comparator = comparisons.get(overlap.topicId);
     if (!comparator) return null;
     const hasChapterScope = comparator.state === 'published' || comparator.chapters.length > 0;
-    const minimum = overlap.kind === 'chapters' ? 2 : Number(hasChapterScope);
+    const minimum = overlap.kind === 'chapters' ? MIN_SHARED_OPERATIONAL_CHAPTERS : Number(hasChapterScope);
     const slugs = new Set(overlap.chapterSlugs);
     if (slugs.size < minimum || slugs.size !== overlap.chapterSlugs.length) return null;
     const chapters = [...slugs].map(slug => comparator.chapters.find(chapter => chapter.slug === slug));
@@ -100,9 +101,9 @@ function overlapFindings(verdict, evidence, comparisons) {
   return findings;
 }
 
-const OVERLAP_GUIDANCE = `Compare the proposed workflow and chapters only with existingTopics. Entries marked published come from published guide files; queued entries are unpublished plans. A shared module or routine software evaluation chapter alone is insufficient. A rewording, subset or superset of the same operational process fails. Other substantial overlap requires at least two distinct operational chapters from one comparison topic.
+const OVERLAP_GUIDANCE = `Compare the proposed workflow and chapters only with existingTopics. Entries marked published come from published guide files. Queued entries are unpublished plans. First compare the actual decision, object being reviewed and resulting record. A new guide can share a module, prerequisites, software-evaluation advice and familiar approval steps with an existing one. Those shared elements do not establish duplication. Count at least ${MIN_SHARED_OPERATIONAL_CHAPTERS} distinct chapters from one comparison topic for substantial overlap, and only count chapters that already teach the same proposed operational work.
 
-For a pass, return an empty overlapEvidence array. For a failure, include the exact topicId, kind ("workflow" for rewording, subset or superset, or "chapters" for substantial chapter overlap), chapterSlugs from the comparison entry, and a reason explaining which operational work that evidence shares. A workflow finding must cite at least one chapter when a published guide or a queued plan has chapter scope. Only an existing queued topic without a chapter plan can support a workflow finding with no chapter slugs.`;
+For a pass, return an empty overlapEvidence array. For a failure, include the exact topicId, kind ("workflow" for the same core decision and output record, or "chapters" for substantial chapter duplication), chapterSlugs from the comparison entry, and a reason explaining the repeated work. A workflow finding must cite at least one chapter when a published guide or a queued plan has chapter scope. Only an existing queued topic without a chapter plan can support a workflow finding with no chapter slugs.`;
 
 function createTopicScout(paths = DEFAULT_PATHS, { listPublishedPosts = listPosts } = {}) {
   const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
