@@ -84,6 +84,18 @@ test('two otherwise valid standards-first model titles produce a software-first 
   assert.equal(result.metaDescription, valid().metaDescription);
 });
 
+test('mixed metadata refusals recover when the second description is valid and only the title misses its keyword', async () => {
+  replies = [
+    { ...valid(), metaDescription: valid().metaDescription + ' Compare additional maintenance options.' },
+    { ...valid(), title: 'Quality Software for Managing Suppliers' },
+  ];
+  const result = await pickKeyword();
+  assert.equal(result.title, 'Gauge Calibration Tracking Software: What to Verify Before You Buy');
+  assert.equal(result.slug, 'gauge-calibration-tracking-software-what-to-verify-before-you-buy');
+  assert.equal(result.primaryKeyword, valid().primaryKeyword);
+  assert.equal(result.metaDescription, valid().metaDescription);
+});
+
 test('the fallback leaves excluded standards and invalid descriptions blocked', async () => {
   for (const [title, metaDescription, message] of [
     ['AS9100 Gauge Calibration Tracking Software', valid().metaDescription, /not covered/],

@@ -156,15 +156,16 @@ function parseJSONReply(raw) {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
-function platformTitleFallback(title, keyword) {
+function platformTitleFallback(title, keyword, titleCoversKeyword) {
   const [opening, angle] = title.split(/:\s+|\s+[–—]\s+/, 2);
-  if (angle && isPlatformFirstTitle(angle)) {
+  if (titleCoversKeyword && angle && isPlatformFirstTitle(angle)) {
     return `${angle}: ${opening}`;
   }
   if (!isPlatformFirstTitle(keyword)) return null;
 
   const lead = keyword.replace(/\b[a-z][a-z0-9]*\b/gi, word =>
     /^(qms|capa|ncr|scar|edms|spc|msa)$/i.test(word) ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1));
+  if (!titleCoversKeyword) return `${lead}: What to Verify Before You Buy`;
   const keywordStart = title.toLowerCase().indexOf(keyword.toLowerCase());
   if (keywordStart > 0) {
     const context = title.slice(0, keywordStart).replace(/\b(?:with|using|through|via)\s*$/i, "").trim();
@@ -247,9 +248,7 @@ async function pickKeyword() {
     else if (slugExists(result.slug)) problem = `The title produces the URL "${result.slug}", which is already published. Use a different title.`;
     else {
       const problems = [];
-      if (!keywordCovered(queued, result.title)) {
-        problems.push(`The title must cover "${queued}". Include the significant words in a natural headline.`);
-      }
+      const titleCoversKeyword = keywordCovered(queued, result.title);
       const titleLeadsWithPlatform = isPlatformFirstTitle(result.title);
       const description = result.metaDescription;
       if (typeof description !== "string") {
@@ -264,8 +263,9 @@ async function pickKeyword() {
           problems.push("The meta description must not use first-person voice.");
         }
       }
-      if (!titleLeadsWithPlatform) {
-        const repaired = attempt === 2 && problems.length === 0 ? platformTitleFallback(result.title, queued) : null;
+      if (!titleLeadsWithPlatform || !titleCoversKeyword) {
+        const repaired = attempt === 2 && problems.length === 0
+          ? platformTitleFallback(result.title, queued, titleCoversKeyword) : null;
         const repairedSlug = slugify(repaired);
         if (repaired && isPlatformFirstTitle(repaired) && keywordCovered(queued, repaired)
           && !isExcludedTopic(repaired) && repairedSlug.length >= 6 && !slugExists(repairedSlug)) {
@@ -273,7 +273,8 @@ async function pickKeyword() {
           result.slug = repairedSlug;
           log("keywordResearcher", "title-repaired", "reordered the headline before freezing the brief");
         } else {
-          problems.unshift("Lead the title with the software or automation workflow before any standard or certification reference.");
+          if (!titleCoversKeyword) problems.unshift(`The title must cover "${queued}". Include the significant words in a natural headline.`);
+          if (!titleLeadsWithPlatform) problems.unshift("Lead the title with the software or automation workflow before any standard or certification reference.");
         }
       }
       problem = problems.join(" ");
