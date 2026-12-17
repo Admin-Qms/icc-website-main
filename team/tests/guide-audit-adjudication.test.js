@@ -153,6 +153,39 @@ test('uncertainty blocks even when the primary statuses contradict their own fin
   assert.equal(result.claims, 'failed'); assert.equal(result.consistency, 'failed'); assert.equal(result.repetition, 'failed');
 });
 
+test('publication review reuses a signed passing audit, but an edited receipt triggers a fresh audit', async t => {
+  const config = require('../agents/shared/config');
+  const key = config.CLAUDE_API_KEY;
+  config.CLAUDE_API_KEY = 'guide-audit-test-key';
+  t.after(() => { config.CLAUDE_API_KEY = key; });
+  const requests = [];
+  const { service, job, store } = await ready(t, { auditor: async (_prompt, message) => {
+    requests.push(JSON.parse(message));
+    return { claims: 'passed', consistency: 'passed', repetition: 'passed', unresolvedFindings: [] };
+  } });
+
+  const first = await service.reviewGuide(job.id);
+  const repeated = await service.reviewGuide(job.id, { reusePassing: true });
+  assert.equal(requests.length, 1);
+  assert.equal(repeated.reused, true);
+  assert.equal(repeated.reviewedAt, first.reviewedAt);
+
+  const edited = { ...first, reviewer: 'Different reviewer' };
+  fs.writeFileSync(path.join(job.directory, 'audit.json'), JSON.stringify(edited));
+  store.updateJob(job.id, { audit: edited });
+  const fresh = await service.reviewGuide(job.id, { reusePassing: true });
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].previousAudit, undefined);
+  assert.equal(fresh.reviewer, first.reviewer);
+
+  fs.appendFileSync(path.join(job.directory, 'introduction.md'), ' Revised.');
+  assert.equal((await service.reviewChapter(job.id, job.manifest.slug)).pass, true);
+  const changed = await service.reviewGuide(job.id, { reusePassing: true });
+  assert.equal(requests.length, 3);
+  assert.notEqual(changed.inputHash, fresh.inputHash);
+  assert.deepEqual(requests[2].previousAudit.changedPages, [job.manifest.title]);
+});
+
 test('research refresh forces a full audit even when all prose is unchanged', async t => {
   const requests = [];
   const { service, job } = await ready(t, { auditor: async (_prompt, message) => { requests.push(JSON.parse(message)); return { claims: 'passed', consistency: 'passed', repetition: 'passed', unresolvedFindings: [] }; } });

@@ -77,6 +77,7 @@ Ontario manufacturers, automotive suppliers, medical device companies, food manu
 You must NEVER pick a keyword that has already been published.
 "primaryKeyword" must be copied character-for-character from the available list.
 The title must contain the significant words of the primary keyword.
+Put the software keyword or workflow phrase before every mention of ISO, IATF, or certification, even when the standard is part of the search keyword.
 The meta description must be 125-155 characters, contain the significant words of the primary keyword, and use no first person (no we, our, us).
 FAQ questions must be phrased in the second or third person ("How long does...", "Does a shop need...") — never "we" or "our".
 
@@ -155,6 +156,24 @@ function parseJSONReply(raw) {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
+function platformTitleFallback(title, keyword) {
+  const [opening, angle] = title.split(/:\s+|\s+[–—]\s+/, 2);
+  if (angle && isPlatformFirstTitle(angle)) {
+    return `${angle}: ${opening}`;
+  }
+  if (!isPlatformFirstTitle(keyword)) return null;
+
+  const lead = keyword.replace(/\b[a-z][a-z0-9]*\b/gi, word =>
+    /^(qms|capa|ncr|scar|edms|spc|msa)$/i.test(word) ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1));
+  const keywordStart = title.toLowerCase().indexOf(keyword.toLowerCase());
+  if (keywordStart > 0) {
+    const context = title.slice(0, keywordStart).replace(/\b(?:with|using|through|via)\s*$/i, "").trim();
+    const suffix = title.slice(keywordStart + keyword.length).trimEnd();
+    if (context && !suffix.trimStart().startsWith(":")) return `${lead}${suffix}: ${context}`;
+  }
+  return `${lead}: ${angle || "What to Verify Before You Buy"}`;
+}
+
 async function pickKeyword() {
   log("keywordResearcher", "pick", "selecting today's keyword");
 
@@ -231,9 +250,7 @@ async function pickKeyword() {
       if (!keywordCovered(queued, result.title)) {
         problems.push(`The title must cover "${queued}". Include the significant words in a natural headline.`);
       }
-      if (!isPlatformFirstTitle(result.title)) {
-        problems.push("Lead the title with the software or automation workflow before any standard or certification reference.");
-      }
+      const titleLeadsWithPlatform = isPlatformFirstTitle(result.title);
       const description = result.metaDescription;
       if (typeof description !== "string") {
         problems.push("The meta description must be text with 120–160 characters.");
@@ -245,6 +262,18 @@ async function pickKeyword() {
         if (!isPlatformFirstTitle(description)) problems.push("Lead the meta description with the software or automation workflow.");
         if (!require("./contentQA").checkVoice([{ _type: "block", children: [{ text: description }] }]).pass) {
           problems.push("The meta description must not use first-person voice.");
+        }
+      }
+      if (!titleLeadsWithPlatform) {
+        const repaired = attempt === 2 && problems.length === 0 ? platformTitleFallback(result.title, queued) : null;
+        const repairedSlug = slugify(repaired);
+        if (repaired && isPlatformFirstTitle(repaired) && keywordCovered(queued, repaired)
+          && !isExcludedTopic(repaired) && repairedSlug.length >= 6 && !slugExists(repairedSlug)) {
+          result.title = repaired;
+          result.slug = repairedSlug;
+          log("keywordResearcher", "title-repaired", "reordered the headline before freezing the brief");
+        } else {
+          problems.unshift("Lead the title with the software or automation workflow before any standard or certification reference.");
         }
       }
       problem = problems.join(" ");

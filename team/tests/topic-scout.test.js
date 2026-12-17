@@ -57,7 +57,9 @@ test('an overlap verdict must cite real published or queued topics and their act
   const reply = evidence => ({ rules, findings: [], overlapEvidence: [evidence] });
   const good = { topicId: 'document-control', kind: 'chapters', chapterSlugs: ['review-changes', 'release-revisions'], reason: 'Both workflows route a revision for review and release the approved copy.' };
   const requests = [];
-  const reviewer = async (_system, user) => {
+  const reviewer = async (_system, user, _tokens, schema) => {
+    assert.deepEqual(schema.properties.overlapEvidence.items.properties.topicId.enum, ['document-control']);
+    assert.deepEqual(schema.properties.overlapEvidence.items.properties.chapterSlugs.items.enum, good.chapterSlugs);
     requests.push(JSON.parse(user));
     return requests.length === 1 ? reply({ ...good, topicId: 'imaginary-standards-guide' }) : { verdict: 'fail', overlapEvidence: [good] };
   };
@@ -125,7 +127,7 @@ test('status counts only unpublished software-intent guide topics and blog keywo
   fs.writeFileSync(path.join(paths.CONTENT_DIR, 'a-topic-one-software', 'guide.json'), JSON.stringify({ topicId: 'a-topic-one' }));
   const status = scout.scoutStatus();
   assert.equal(status.blog.remaining, 1); assert.equal(status.blog.needed, 27);
-  assert.deepEqual(status.guides.approvedEligible, ['a-topic-two', 'a-topic-three', 'a-topic-four']); assert.equal(status.guides.needed, 0, 'three approved plus one pending is enough');
+  assert.deepEqual(status.guides.approvedEligible, ['a-topic-two', 'a-topic-three', 'a-topic-four']); assert.equal(status.guides.needed, 1, 'a parked topic is not part of the approved reserve');
   assert.deepEqual(status.guides.pendingReview, ['waiting-topic']); assert.equal(status.nothingNeeded, false, 'a pending topic still needs a run');
 });
 test('a topic the reviewer passes is approved and its new sources are banked, with the verdict recorded', async t => {

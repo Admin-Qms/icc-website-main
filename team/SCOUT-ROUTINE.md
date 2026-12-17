@@ -1,6 +1,6 @@
 # ICC topic scout routine
 
-Status: ICC Scout is active on Codex Cloud as of 2026-11-20, every Sunday 08:00 UTC. The previous Claude trigger `trig_01V2mjdc9EYysBFUscUiDdBs` is paused and retained for rollback. It keeps the two topic queues stocked through independent evidence/review gates and writes only its restricted paths. See `CLOUD-SETUP.md` for current environment settings.
+Status: ICC Scout runs on Codex Cloud every Sunday and Wednesday at 08:00 UTC, 24 hours before each Guide slot. The previous Claude trigger `trig_01V2mjdc9EYysBFUscUiDdBs` is paused and retained for rollback. The routine keeps both topic queues stocked and writes only its restricted paths. See `CLOUD-SETUP.md` for current environment settings.
 
 The retained Claude rollback environment needs the Custom network allowlist described under "Environment network access" in `team/GUIDE-ROUTINE.md`: `apply` fetches every proposed source, and a host outside the allowlist fails that fetch and rejects the topic. `www.iso.org` refuses automated fetches with HTTP 403, so cite the `committee.iso.org` PDFs for ISO guidance.
 
@@ -11,7 +11,7 @@ The retained Claude rollback environment needs the Custom network allowlist desc
 | Queue | Low-water mark | Top-up | Who approves |
 |---|---|---|---|
 | Blog, `team/memory/keyword-queue.json` | fewer than 14 unpublished keywords | back to 28 | deterministic rules only: the daily run already picks the angle and the article can only cite the link bank |
-| Guides, `team/memory/guide-topic-queue.json` | fewer than 4 approved or pending, unpublished topics | up to 3 per run | an independent reviewer agent, see below |
+| Guides, `team/memory/guide-topic-queue.json` | fewer than 4 approved, unpublished topics | up to 3 per apply toward the reserve of 4 | an independent reviewer agent, see below |
 | Sources for approved topics (`guides.sourcesNeeded`) | any approved, unpublished topic with fewer than 2 recorded sources | all of them, every run | the same fetch checks and reviewer; the topic itself is already approved |
 
 The scheduled session (the proposer) researches with the web tools and writes `team/reports/scout-proposals.json`. `node team/pm.js scout apply --fixture <file>` (`team/agents/content/topicScout.js`) then judges every guide topic in three layers. All three must pass; nothing is approved any other way.
@@ -61,11 +61,11 @@ Include the `outlineChapters` field in each new guide proposal.
 
 The example shows one chapter. Supply four chapters with unique slugs and titles, and use concrete, nonrepeating subsection titles for the researched workflow.
 
-### When the Guide queue is still empty
+### When the Guide reserve is below four
 
-After a successful apply, check the Guide queue with `node team/pm.js scout status`. If there are zero eligible topics and zero pending reviews, make one more research pass during the same Cloud run. This covers a first batch that submitted no eligible proposals or that received only rejections. Keep the first batch's findings. Look for different workflows and primary sources, and submit only new qualified proposals with `blogKeywords` empty. Run the usual `prepare` before a second apply so it checks current queue capacity and holds its own lease. Release any held lease if the second pass ends without an apply.
+After a successful apply, check the Guide queue with `node team/pm.js scout status`. Aim for four approved unpublished topics with banked sources. If the ready count is below four and a credible new workflow remains, make one more research pass during the same Cloud run. Keep the first batch's findings. Look for different workflows and primary sources, and submit only new qualified proposals with `blogKeywords` empty. Run the usual `prepare` before a second apply so it checks current queue capacity and holds its own lease. Release any held lease if the second pass ends without an apply.
 
-Stop after the second pass, or earlier if the queue has an approved or parked topic, no credible candidate remains, or a wrapper or provider fails. The independent verdict is final for each workflow. Report both passes in the final summary.
+Stop after the second pass, or earlier when the reserve is full, no credible candidate remains, or a wrapper or provider fails. The independent verdict is final for each workflow. Report the ready count, shortfall, and both passes in the final summary.
 
 ## Changing the rules
 
@@ -108,11 +108,11 @@ End your report with one line: `RESULT: pushed — <summary> | nothing to scout 
 The Owner enabled this Codex Cloud routine on 2026-11-20. The earlier Claude prompt is retained unchanged as a rollback reference; its trigger is paused.
 
 ```text
-Run the weekly ICC topic scout in ICC Scout with the actual session model GPT-6.1 Terra. This is the active Owner-authorized scheduled prompt; readiness probes must not execute it.
+Run the ICC topic scout in ICC Scout with the actual session model GPT-6.1 Terra. This is the active Owner-authorized scheduled prompt; readiness probes must not execute it.
 
 Read AGENTS.md, team/CLOUD-SETUP.md and the scout instructions above, including “How Codex Cloud researches guide topics,” the proposal schema and all five reviewer rules. Require ICC_CLOUD_ROUTINE=1. Run bash team/scripts/scheduled-scout-run.sh prepare. Research primary sources using web tools and open every proposed URL. Use the published chapter coverage and four-chapter plan described above, confirm the proposed sources through Scout's fetch client, and write team/reports/scout-proposals.json in the documented format. Claude independently reviews through the existing code gate; no other reviewer provider substitutes.
 
-Run bash team/scripts/scheduled-scout-run.sh apply team/reports/scout-proposals.json. Only that wrapper can update/commit/push the two queues and external link bank. Follow “When the Guide queue is still empty” if the first pass finishes with no eligible or pending topic. Preserve existing reject/park behavior. On failure preserve the proposal/report, run bash team/scripts/scheduled-scout-run.sh release, and report the stage/reason. Do not edit queues, bank, capability facts, prompts, rules, code or provider settings by hand.
+Run bash team/scripts/scheduled-scout-run.sh apply team/reports/scout-proposals.json. Only that wrapper can update/commit/push the two queues and external link bank. Follow “When the Guide reserve is below four” after the first pass. Preserve existing reject/park behavior. On failure preserve the proposal/report, run bash team/scripts/scheduled-scout-run.sh release, and report the stage/reason. Do not edit queues, bank, capability facts, prompts, rules, code or provider settings by hand.
 
 End with the original RESULT summary, including accepted/rejected/parked counts and any failed stage.
 ```

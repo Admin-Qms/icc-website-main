@@ -38,7 +38,9 @@ The outline validator checks keyword coverage before titles are frozen: the intr
 
 `prepare` resumes any unpublished slot job first; otherwise it skips non-production days and already-published slots, and reserves the slot due today. Topic and slot reservations are exclusive. A successful dry-run requires all ten pages, their images and every gate. In the scheduled run a slot counts as complete only once its guide is in `content/guides/`; a generated but unpublished job is resumed and published by the next run. Two concurrent publications are rejected through a shared lock.
 
-Research requires retrieved primary evidence, approved exact URLs and supported claims. Product promises require verified entries in `data/software-capabilities.json`. Current candidate entries are pending: generic evaluation advice is allowed, advertising those capabilities is blocked. A missing model audit or unresolved finding blocks publication.
+Research requires retrieved primary evidence, approved exact URLs and supported claims. Product promises require verified entries in `data/software-capabilities.json`. Pending entries can inform evaluation questions. A missing model audit or unresolved finding blocks publication.
+
+The Cloud review wrapper reuses a signed passing whole-guide audit when its text, research, outline, relevant metadata and review configuration match. A mismatch calls the independent reviewer again. The publish dry run validates the complete draft with its managed images. Publication validates again against the current site.
 
 Nine chapters have 3–5 subsections and 2,000–2,200 visible words each. The introduction has at least 1,500 words; the inclusive guide total is 18,000–20,000. Aim near the minimum and use `guide budget` for the actual permitted maximum, reserving the minimum for every unwritten page. A ten-chapter guide cannot fit this policy. Every page has distinct metadata and a unique industrial hero; the closing chapter contains FAQs and a demonstration invitation.
 

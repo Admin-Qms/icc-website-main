@@ -68,14 +68,30 @@ test('actual first-person metadata is rejected before freezing', async () => {
   assert.equal((await pickKeyword()).metaDescription, valid().metaDescription);
 });
 
-test('standards-only queue entries and a standards-first title cannot become a daily brief', async () => {
+test('standards-only queue entries cannot become a daily brief', async () => {
   replies = [{ ...valid(), primaryKeyword: standardsKeyword }, valid()];
   assert.equal((await pickKeyword()).primaryKeyword, valid().primaryKeyword);
   assert.doesNotMatch(candidatePrompt.split('Already published')[0], new RegExp(standardsKeyword));
 
+});
+
+test('two otherwise valid standards-first model titles produce a software-first assignment and slug', async () => {
   const title = 'ISO 17025 Compliance With Gauge Calibration Tracking Software';
   replies = [{ ...valid(), title }, { ...valid(), title }];
-  await assert.rejects(pickKeyword(), /Lead the title with the software or automation/);
+  const result = await pickKeyword();
+  assert.equal(result.title, 'Gauge Calibration Tracking Software: ISO 17025 Compliance');
+  assert.equal(result.slug, 'gauge-calibration-tracking-software-iso-17025-compliance');
+  assert.equal(result.metaDescription, valid().metaDescription);
+});
+
+test('the fallback leaves excluded standards and invalid descriptions blocked', async () => {
+  for (const [title, metaDescription, message] of [
+    ['AS9100 Gauge Calibration Tracking Software', valid().metaDescription, /not covered/],
+    ['ISO 17025 With Gauge Calibration Tracking Software', 'Too short', /meta description/i],
+  ]) {
+    replies = [{ ...valid(), title, metaDescription }, { ...valid(), title, metaDescription }];
+    await assert.rejects(pickKeyword(), message);
+  }
 });
 
 test('standards-only inventory fails before requesting a keyword model', async () => {

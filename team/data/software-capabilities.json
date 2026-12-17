@@ -1,9 +1,35 @@
 {
   "schemaVersion": 1,
-  "note": "Candidates derived from ICC module descriptions. Pending entries must not support published product claims. Verification must record evidence and scope; a feature in another repository does not prove ICC availability.",
+  "note": "Pending entries must not support published product claims. Verify the specific offered workflow and record the evidence and scope; a feature in another repository alone does not prove ICC availability.",
   "capabilities": [
     { "id": "document-lifecycle", "moduleSlug": "document-control", "allowedClaim": "ICC's published Documents description lists a Draft, In review, Approved, Published and Obsolete lifecycle.", "limitations": ["Availability and configuration must be confirmed against the offered software."], "evidence": ["https://isocertificationconsultants.ca/solutions/document-control/"], "status": "pending", "verifiedBy": "", "verifiedAt": "" },
     { "id": "capa-effectiveness", "moduleSlug": "nonconformance-capa", "allowedClaim": "Corrective action can be tracked through an effectiveness review.", "limitations": ["Confirm the supported workflow in a demonstration."], "evidence": ["https://isocertificationconsultants.ca/solutions/nonconformance-capa/"], "status": "pending", "verifiedBy": "", "verifiedAt": "" },
-    { "id": "supplier-portal", "moduleSlug": "supplier-quality", "allowedClaim": "Supplier tasks can be answered through a supplier portal.", "limitations": ["Confirm supplier access and configured workflow."], "evidence": ["https://isocertificationconsultants.ca/solutions/supplier-quality/"], "status": "pending", "verifiedBy": "", "verifiedAt": "" }
+    { "id": "supplier-portal", "moduleSlug": "supplier-quality", "allowedClaim": "Supplier tasks can be answered through a supplier portal.", "limitations": ["Confirm supplier access and configured workflow."], "evidence": ["https://isocertificationconsultants.ca/solutions/supplier-quality/"], "status": "pending", "verifiedBy": "", "verifiedAt": "" },
+    {
+      "id": "supplier-first-article-report-tracking",
+      "moduleSlug": "supplier-quality",
+      "allowedClaim": "ICC Supplier Quality tracks first article inspection packages by supplier and part and shows their approval status.",
+      "limitations": [
+        "Keep the claim to internal package tracking and approval visibility. Customer submission systems and contract requirements are separate.",
+        "Do not claim automated conformity, automatic shipment release, or a universal block on every exception."
+      ],
+      "evidence": ["https://isocertificationconsultants.ca/solutions/supplier-quality/"],
+      "status": "verified",
+      "verifiedBy": "Codex checked the live ICC module and exercised the YourQMS FAI disposition integration test.",
+      "verifiedAt": "2026-12-15"
+    },
+    {
+      "id": "supplier-apqp-tracking",
+      "moduleSlug": "supplier-quality",
+      "allowedClaim": "ICC Supplier Quality tracks APQP packages by supplier and part, shows their approval status, and provides a supplier task inbox for APQP items.",
+      "limitations": [
+        "Internal launch-readiness decisions and customer production-part approval are separate.",
+        "The engineering review and decision remain with qualified people. Do not claim automatic launch or shipment release."
+      ],
+      "evidence": ["https://isocertificationconsultants.ca/solutions/supplier-quality/"],
+      "status": "verified",
+      "verifiedBy": "Codex checked the live ICC module and exercised the YourQMS APQP gate-review integration tests.",
+      "verifiedAt": "2026-12-15"
+    }
   ]
 }

@@ -68,9 +68,9 @@ case "${1:-}" in
   review)
     assert_routine
     job="${2:?managed guide job required}"; require_job "$job"
-    node team/pm.js guide audit --job "$job" || { save_state "audit $job" >/dev/null; fail; }
+    node team/pm.js guide audit --job "$job" --reuse-passing || { save_state "audit $job" >/dev/null; fail; }
+    # The dry run validates the full draft with its managed images before returning success.
     node team/pm.js guide publish --job "$job" --dry-run || { save_state "dry-run $job" >/dev/null; fail; }
-    node team/pm.js guide validate --job "$job" || { save_state "validate $job" >/dev/null; fail; }
     save_state "review $job" >/dev/null
     status "REVIEW_PASSED $job"
     ;;

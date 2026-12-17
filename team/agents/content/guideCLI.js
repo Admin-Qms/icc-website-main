@@ -64,7 +64,8 @@ function registerGuideCommands(program) {
   })));
   guide.command('review-chapter').requiredOption('--job <id>').requiredOption('--page <slug>').action(run(options => store.withJobLock(options.job, () => manager.reviewChapter(options.job, options.page))));
   guide.command('revise').requiredOption('--job <id>').requiredOption('--page <slug>').description('At most two targeted subsection corrections, with mandatory review').action(run(options => store.withJobLock(options.job, () => manager.reviseGuidePage(options.job, options.page))));
-  guide.command('audit').option('--job <id>').option('--fixture <guide.json>').action(run(options => manager.reviewGuide(jobId(options))));
+  guide.command('audit').option('--job <id>').option('--fixture <guide.json>').option('--reuse-passing', 'reuse a verified passing Cloud audit of the same inputs')
+    .action(run(options => manager.reviewGuide(jobId(options), { reusePassing: Boolean(options.reusePassing) })));
   guide.command('validate').option('--job <id>').option('--fixture <guide.json>').action(run(options => manager.validateJob(jobId(options))));
   guide.command('preview').option('--job <id>').option('--fixture <guide.json>').option('--port <port>', 'development preview port', '3502').action(run(async options => {
     const id = jobId(options); const { bundle } = manager.readCurrentBundle(id);
