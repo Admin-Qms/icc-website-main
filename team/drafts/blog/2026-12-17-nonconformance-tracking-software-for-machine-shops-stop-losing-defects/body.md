@@ -4,7 +4,7 @@
 > - Corrective action needs a separate decision about cause and effectiveness; closing an individual part disposition does not prove recurrence is prevented.
 > - The right workflow depends on the shop's access, escalation and record-retention needs, not on a promised number of clicks.
 
-Nonconformance tracking software gives production teams a shared way to identify a suspect part, assign a response and follow the evidence through disposition. For a machine shop, the buying decision is whether a proposed system can carry that handoff between inspection, production and quality without losing the facts needed to protect the next operation.
+Can the next shift tell which container is on hold and who may release it? Nonconformance tracking software gives production teams a place to record that decision alongside the inspection evidence. A machine shop evaluating a system should test whether its inspection, production and quality roles can complete that handoff accurately.
 
 A practical evaluation begins with a record the team already understands. Bring an anonymized inspection finding to [book a demo](/contact/) and ask to follow it from the first observation to the person who decides what happens next. The [platform overview](/platform) provides context for the software discussion; the buyer still needs to test the workflow against the shop's own access rules and responsibilities.
 
@@ -39,8 +39,6 @@ A spreadsheet can offer a shared index, but the team still needs a way to reconc
 
 > **Key Consideration:** Test a missing or incomplete field as well as an ideal record. A workflow that is easy to demonstrate with complete data must also make an uncertain lot or unavailable decision maker visible.
 
-The [Government of Canada manufacturing sector gateway](https://ised-isde.canada.ca/site/canadian-manufacturing-sector-gateway/en) brings together programs, data and resources for Canadian manufacturers. It can help a shop find wider support, but it does not establish that a particular plant has a particular recordkeeping problem.
-
 ## How Nonconformance Tracking Software Connects Defects to Corrective Action
 
 The immediate response and the longer investigation answer different questions. Disposition decides what to do with affected output under the shop's authority and customer arrangements. Corrective action investigates an identified nonconformity and its cause so the organization can decide what action is appropriate and evaluate its result.
@@ -57,7 +55,7 @@ A buyer should ask the supplier to demonstrate what starts an investigation, who
 
 ## Real Workflow: From Inspection Find to Closed Nonconformance Record
 
-A useful demonstration follows a single record through a realistic exception. The goal is not to prove that the demonstration represents every customer or every configuration; it is to see whether the roles and evidence match the buyer's process.
+Trace an out-of-tolerance measurement through a hold and an authorized disposition. Include a missing lot reference in the test so the team can see who resolves uncertainty before the container moves.
 
 **Illustrative example:** An unnamed machine shop near Kitchener finds a dimension outside the drawing tolerance during an inspection. The inspector identifies the affected work order and drawing revision, records the measurement and places the material in the shop's designated hold area. The example describes a possible process, not an actual customer's outcome.
 
@@ -90,13 +88,11 @@ A practical review can start with these decisions:
 
 The [NIST Manufacturing Extension Partnership](https://www.nist.gov/mep) describes a US network supporting manufacturers; it is a source of manufacturing support context rather than evidence of a result at a Canadian shop. For local decisions, the shop's own controlled records and applicable customer requirements remain the relevant evidence.
 
-A recurring review also needs a disposition for inconclusive information. If two shifts describe the same condition differently, first reconcile the terms and source records. If the evidence is still insufficient, keep the question open and assign the person who can obtain the missing information instead of presenting an uncertain pattern as a verified cause.
-
 ## What to Verify Before You Demo Nonconformance Tracking Software
 
 Choose a demonstration that exposes the shop's hardest handoff. A buyer with multiple shifts might follow an inspection finding through an overnight hold; a buyer with sensitive customer drawings might focus on permissions and what an authorized reviewer can see. Both tests should use approved sample material.
 
-Ask the supplier to show the actual configured workflow, rather than treating a statement about capabilities as proof. Record what was demonstrated, what remains a supplier statement, and what still needs a follow-up test. Include quality, production and inspection perspectives so the proposed process works for the people who record and act on a finding.
+Ask the supplier to record an incomplete lot reference, assign its resolution and show whether an authorized user can see the pending disposition. Record what was demonstrated, what remains a supplier statement, and what still needs a follow-up test. Include quality, production and inspection perspectives so the proposed process works for the people who record and act on a finding.
 
 A concise acceptance checklist can cover:
 
@@ -130,4 +126,4 @@ It may help a team group and examine records when consistent machine and defect 
 
 The shop's defined containment and escalation arrangements determine the immediate response. Test whether the proposed system can support the authorized handoff and ask what happens if a notification has no available recipient. Keep a documented contingency that the team can follow when access or connectivity is unavailable.
 
-When an inspection note and its disposition travel separately, a shared compliance management workflow can help the team find the next decision and its evidence. Bring an anonymized part finding and shift-handoff scenario to [book a demo](/contact/) with ISO Certification Consultants, and ask to see how the proposed workflow handles containment, disposition and an unresolved follow-up.
+A shift change should not leave the next operator guessing whether a suspect container can move. [Book a demo](/contact/) with ISO Certification Consultants to test a nonconformance handoff in compliance management software: use a sanitized hold record and ask who can see and authorize its disposition when the original inspector is off shift.
