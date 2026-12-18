@@ -62,3 +62,37 @@ test('Legacy and changed-model claims cannot reuse a Codex cleared-paragraph cac
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('Codex exact claims receipt reuses only unchanged signed passes and blocks current findings', () => {
+  const fs = require('node:fs'); const os = require('node:os');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'icc-codex-exact-'));
+  try {
+    const p = run(`
+      process.argv[1]='team/pm.js';process.argv[2]='blog';
+      const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+      const qa=require('./team/agents/content/contentQA');
+      const base={slug:'exact-test',title:'Original title',description:'Original description',body:'Original body.'};
+      const cacheDir=process.env.TEST_DIR; let screens=0;
+      const clean=async()=>{screens++;return {findings:[]}};
+      (async()=>{
+        await qa.auditClaims(base,{cacheDir,call:clean});
+        await qa.auditClaims(base,{cacheDir,call:async()=>{throw Error('Unexpected second review')}});
+        assert.equal(screens,1);
+        for(const changed of [{...base,slug:'other-test'},{...base,title:'Changed title'},{...base,description:'Changed description'},{...base,body:'Changed body.'}]) {
+          const r=await qa.auditClaims(changed,{cacheDir,call:async()=>({findings:[{rule:'STATISTICS',text:changed.title,reason:'unsupported'}]}),adjudicate:async()=>({decisions:[{index:0,verdict:'violation',reason:'unsupported'}]})});
+          assert.equal(r.findings.length,1); assert.equal(r.advisory.length,0);
+        }
+        for(const field of ['title','description','body']) for(const verdict of ['violation','uncertain']) {
+          const post={...base,body:'fresh '+field+' '+verdict};
+          const result=await qa.auditClaims(post,{cacheDir,call:async()=>({findings:[{rule:'STATISTICS',text:post[field],reason:'unsupported'}]}),adjudicate:async()=>({decisions:[{index:0,verdict,reason:'unsupported'}]})});
+          assert.equal(result.findings.length,1); assert.equal(result.advisory.length,0);
+        }
+        fs.writeFileSync(path.join(cacheDir,'exact-test.json'),'{broken');
+        await qa.auditClaims(base,{cacheDir,call:clean}); assert.equal(screens,2);
+        const receipt=JSON.parse(fs.readFileSync(path.join(cacheDir,'exact-test.json'))); receipt.result.findings.push({});
+        fs.writeFileSync(path.join(cacheDir,'exact-test.json'),JSON.stringify(receipt));
+        await qa.auditClaims(base,{cacheDir,call:clean}); assert.equal(screens,3);
+      })().catch(e=>{console.error(e);process.exitCode=1});`, { TEST_DIR: dir });
+    assert.equal(p.status, 0, p.stderr);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
