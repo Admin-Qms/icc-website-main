@@ -1,0 +1,22 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const { VERSION, canonical, digest, verifyEnvelope } = require('../agents/content/nativeReviewEnvelope');
+function fixture() {
+  const pair = crypto.generateKeyPairSync('ed25519');
+  const input = { assignment: { slug: 'test-article', slotDate: '2026-12-18' }, slot: '2026-12-18', checkout: 'a'.repeat(40), run: 'b'.repeat(64), title: 'Title', meta: 'Description', body: 'A supported claim.', normalizedBody: 'A supported claim.', comparisons: [{slug:'earlier',title:'Earlier',body:'Prior content.',raw:'Earlier\nPrior content.'}], rubric:'Rules', facts:'Facts', capabilities:'The capability supports the claim.' };
+  const verdict = { completion: 'completed', trace: { reviewer: 'separate reviewer', nativeEvidence: 'independent host trace reference' }, originality: { pass: true, score: 90, flaggedSentences: [], selfPlagiarismFlags: [], aiClicheCount: 0, genericParagraphCount: 0, overallAssessment: 'Distinct.', rewriteInstructions: null }, claims: { screening: {findings:[]}, adjudication: {decisions:[]} }, productClaims: {reviewed:true, pass:true, assessments:[{claim:'A supported claim.', evidence:'capability supports', verdict:'supported'}]} };
+  const sign = v => { const payload={version:VERSION,inputHash:digest(input),verdict:v}; return {...payload,signature:crypto.sign(null,Buffer.from(canonical(payload)),pair.privateKey).toString('base64')}; };
+  return {input,verdict,sign,key:pair.publicKey.export({type:'spki',format:'pem'})};
+}
+test('fixture-signed exact envelope verifies with supplied test key', () => { const f=fixture(); assert.equal(verifyEnvelope({envelope:f.sign(f.verdict),expectedInput:f.input,pinnedPublicKey:f.key}),true); });
+test('changed inputs, receipt signature or pinned key fail closed', () => { const f=fixture(),e=f.sign(f.verdict); for(const field of ['slot','checkout','run','title','meta','body','normalizedBody','rubric','facts','capabilities','comparisons','assignment']) { const input=structuredClone(f.input); input[field]=field==='assignment'?{slug:'changed'}:field==='comparisons'?[]:String(input[field])+'changed'; assert.equal(verifyEnvelope({envelope:e,expectedInput:input,pinnedPublicKey:f.key}),false,field); } const other=fixture(); assert.equal(verifyEnvelope({envelope:e,expectedInput:f.input,pinnedPublicKey:other.key}),false); e.signature='invalid'; assert.equal(verifyEnvelope({envelope:e,expectedInput:f.input,pinnedPublicKey:f.key}),false); });
+test('signed failed, incomplete, unknown and unsupported verdicts do not verify', () => { const f=fixture(); const variants=[v=>v.completion='incomplete',v=>v.originality.score=84,v=>v.originality.pass=false,v=>v.claims.screening.findings.push({rule:'STATISTICS',text:'supported claim',reason:'unsupported'}),v=>v.claims.adjudication.decisions.push({index:0,verdict:'clear',reason:'clear'}),v=>v.productClaims.pass=false,v=>v.productClaims.assessments[0].verdict='uncertain',v=>v.productClaims.assessments[0].evidence='invented',v=>v.trace.nativeEvidence='',v=>v.extra=true]; for(const mutate of variants){const v=structuredClone(f.verdict); mutate(v); assert.equal(verifyEnvelope({envelope:f.sign(v),expectedInput:f.input,pinnedPublicKey:f.key}),false);} });
+test('even signed claims violations, uncertainty and unknown witnesses block', () => { const f=fixture(); for(const decision of ['violation','uncertain','unknown']) { const v=structuredClone(f.verdict);v.claims.screening.findings=[{rule:'STATISTICS',text:'A supported claim.',reason:'review'}];v.claims.adjudication.decisions=[{index:0,verdict:decision,reason:'reason'}];assert.equal(verifyEnvelope({envelope:f.sign(v),expectedInput:f.input,pinnedPublicKey:f.key}),false); } const v=structuredClone(f.verdict);v.originality.flaggedSentences=[{evidenceId:'not present',reason:'reason',suggestion:'suggestion'}];assert.equal(verifyEnvelope({envelope:f.sign(v),expectedInput:f.input,pinnedPublicKey:f.key}),false); });
+test('unimplemented native Blog commands stop before provider calls', () => {
+  const { spawnSync } = require('node:child_process');
+  const env = { ...process.env, ICC_BLOG_NATIVE_REVIEW: '1', ICC_CLOUD_ROUTINE: '1', ICC_ENV_FILE: '/dev/null', CLAUDE_API_KEY: '', OPENAI_API_KEY: '' };
+  const p = spawnSync(process.execPath, ['team/pm.js','blog','preview'], {cwd:require('node:path').resolve(__dirname,'../..'),env,encoding:'utf8',timeout:5000});
+  assert.equal(p.status,1); assert.match(p.stderr,/NATIVE_REVIEW_UNAVAILABLE/);
+});

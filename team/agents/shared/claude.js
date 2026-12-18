@@ -146,6 +146,9 @@ async function callWithRetries(call, tier, systemPrompt, userMessage, maxTokens,
  * @returns {Promise<{text: string, truncated: boolean}>}
  */
 async function callLLM(tier, systemPrompt, userMessage, maxTokens, options) {
+  if (process.env.ICC_BLOG_NATIVE_REVIEW === '1' && process.argv[2] === 'blog') {
+    throw new Error('Native Blog mode prohibits model provider calls');
+  }
   requireKey();
   const failures = [];
   for (const name of readyProviders()) {
