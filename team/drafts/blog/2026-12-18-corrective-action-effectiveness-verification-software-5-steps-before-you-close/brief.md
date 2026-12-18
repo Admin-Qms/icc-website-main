@@ -5,7 +5,7 @@ Write the article as `body.md` in this folder, then publish it with `node team/p
 ## The article
 
 - **Title (fixed):** Corrective Action Effectiveness Verification Software: 5 Steps Before You Close the Loop
-- **Meta description (fixed):** Verify corrective action effectiveness with software. Close CARs faster with documented evidence and prevent repeat defects in manufacturing.
+- **Meta description (fixed):** Evaluate corrective action effectiveness verification software with five practical checks for evidence, review ownership and decisions before closing a CAR.
 - **Primary keyword (the topic):** corrective action effectiveness verification software
 - **Related topics to cover (not phrases to insert):** Verifying corrective action completion on the shop floor; Evidence collection for corrective action closure; Tracking corrective action effectiveness over time; Software workflow for containment to verification; ISO 9001 and IATF 16949 corrective action proof
 - **Article type:** how-to — Key Takeaways → short intro → steps 1-7, each a ## with what to do, what you need, the common mistake → close
