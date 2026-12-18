@@ -62,3 +62,26 @@ test('Legacy and changed-model claims cannot reuse a Codex cleared-paragraph cac
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('actual provider-status uses only the required provider for Blog, Guide and Scout', () => {
+  const status = extra => spawnSync(process.execPath, ['team/scripts/provider-status.js'], {
+    cwd: root,
+    env: { ...process.env, ICC_ENV_FILE: path.join(root, 'no-such-test-env'), ICC_CLOUD_ROUTINE: '1', ICC_BLOG_CODEX_REVIEW: '1', OPENAI_API_KEY: '', CLAUDE_API_KEY: '', ...extra },
+    encoding: 'utf8', timeout: 20000,
+  });
+  const blog = status({ ICC_ROUTINE_KIND: 'blog', OPENAI_API_KEY: 'fixture-openai' });
+  assert.equal(blog.status, 0, blog.stderr);
+  assert.match(blog.stdout, /Text providers: openai: key set/);
+  assert.doesNotMatch(blog.stderr, /MISSING_CLAUDE/);
+  const missing = status({ ICC_ROUTINE_KIND: 'blog', CLAUDE_API_KEY: 'fixture-claude' });
+  assert.notEqual(missing.status, 0);
+  assert.match(missing.stderr, /MISSING_OPENAI_REVIEW_KEY/);
+  for (const kind of ['guides', 'scout']) {
+    const legacy = status({ ICC_ROUTINE_KIND: kind, CLAUDE_API_KEY: 'fixture-claude' });
+    assert.equal(legacy.status, 0, legacy.stderr);
+    assert.match(legacy.stdout, /Text providers: claude: key set/);
+    const noClaude = status({ ICC_ROUTINE_KIND: kind, OPENAI_API_KEY: 'fixture-openai' });
+    assert.notEqual(noClaude.status, 0);
+    assert.match(noClaude.stderr, /MISSING_CLAUDE_REVIEW_KEY/);
+  }
+});

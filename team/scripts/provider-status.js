@@ -11,9 +11,11 @@ console.log(`Text providers: ${providerSummary()}`);
 console.log(
   `Image providers: ${config.IMAGE_PROVIDERS.map((p) => `${p}: ${!(p in IMAGE_KEYS) ? "no key needed" : IMAGE_KEYS[p] ? "key set" : "key missing, skipped"}`).join("; ")}`
 );
-if (config.BLOG_CODEX_REVIEW && !config.OPENAI_API_KEY) {
-  console.error('MISSING_OPENAI_REVIEW_KEY: configure OPENAI_API_KEY before running the Blog cloud routine');
-  process.exitCode = 1;
+if (config.BLOG_CODEX_REVIEW) {
+  if (!config.OPENAI_API_KEY) {
+    console.error('MISSING_OPENAI_REVIEW_KEY: configure OPENAI_API_KEY before running the Blog cloud routine');
+    process.exitCode = 1;
+  }
 } else if (config.CLOUD_ROUTINE && !config.CLAUDE_API_KEY) {
   console.error('MISSING_CLAUDE_REVIEW_KEY: configure CLAUDE_API_KEY before running the cloud routine');
   process.exitCode = 1;
