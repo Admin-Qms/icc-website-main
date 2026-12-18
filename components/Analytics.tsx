@@ -26,9 +26,10 @@ if (host === '${SITE.domain}') {
     var link = event.target instanceof Element && event.target.closest('a[href]');
     if (!link) return;
     var href = link.getAttribute('href') || '';
+    var path = href.split(/[?#]/, 1)[0];
     var name = /^tel:/.test(href) ? 'phone_click' : /^mailto:/.test(href) ? 'email_click'
-      : /^\/contact\/?(?:[?#]|$)/.test(href) ? 'contact_cta_click' : '';
-    if (name) gtag('event', name, { link_text: (link.textContent || '').trim().slice(0, 80), page_path: location.pathname });
+      : (path === '/contact' || path === '/contact/') ? 'contact_cta_click' : '';
+    if (name) gtag('event', name, { page_path: location.pathname });
   }, true);
 }`}
       </Script>

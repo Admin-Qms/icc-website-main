@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { STANDARDS, INDUSTRIES, MODULES, SITE } from "@/lib/site";
 import { getAllPosts } from "@/lib/blog";
 import { getAllGuides } from "@/lib/guides";
+import { guideDates } from "@/lib/guide-dates";
 import { getServiceCopy, getIndustryCopy } from "@/lib/page-copy";
 import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { ANSWER_PAGES } from "@/lib/answer-pages";
@@ -121,29 +122,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const guides = getAllGuides();
+  const latestGuideChange = guides
+    .map((g) => guideDates(g.manifest, g.introduction).modified)
+    .sort()
+    .pop();
   const guideRoutes = [
     {
       url: `${base}/guides/`,
-      ...(guides.length
-        ? {
-            lastModified: day(
-              guides[0].manifest.updated || guides[0].manifest.date,
-            ),
-          }
-        : {}),
+      ...(latestGuideChange ? { lastModified: latestGuideChange } : {}),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
     ...guides.flatMap((g) => [
       {
         url: `${base}/guides/${g.manifest.slug}/`,
-        lastModified: day(g.manifest.updated || g.manifest.date),
+        lastModified: guideDates(g.manifest, g.introduction).modified,
         changeFrequency: "monthly" as const,
         priority: 0.8,
       },
       ...g.chapters.map((c) => ({
         url: `${base}/guides/${g.manifest.slug}/${c.slug}/`,
-        lastModified: day(c.updated || c.date),
+        lastModified: guideDates(g.manifest, c).modified,
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),

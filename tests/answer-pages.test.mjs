@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { ANSWER_PAGES } from "../lib/answer-pages/index.ts";
 import { SOFTWARE_PAGES } from "../lib/software-pages/index.ts";
 import { MODULES, STANDARDS } from "../lib/site.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const count = (t) => t.trim().split(/\s+/).length;
 const words = (p) => count([p.intro, ...p.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]), ...p.faqs.flatMap((f) => [f.q, f.a])].join(" "));
 

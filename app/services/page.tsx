@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import {
   PageHeader,
@@ -12,12 +13,12 @@ import { ArrowRight } from "@/components/Icons";
 import { STANDARDS } from "@/lib/site";
 import { pageTitle } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: pageTitle("ISO Certification Software and Consultants"),
   description:
     "Compliance management software for ISO 9001, 14001, 45001, IATF 16949, AS9100 and ISO 13485, with consultants who manage your standard and run onboarding.",
   alternates: { canonical: "/services" },
-};
+});
 
 export default function ServicesPage() {
   return (

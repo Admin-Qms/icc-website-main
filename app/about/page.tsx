@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, SectionHeading, CTASection } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
@@ -8,12 +9,12 @@ import { STATS, DIFFERENTIATORS } from "@/lib/site";
 import Image from "next/image";
 import { ANTHONY_MANNELLA, personPath } from "@/lib/people";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "About Us",
   description:
     "ISO Certification Consultants Inc. builds compliance management software and backs it with certified consultants, so Canadian companies stay audit-ready.",
   alternates: { canonical: "/about" },
-};
+});
 
 const VALUES = [
   {

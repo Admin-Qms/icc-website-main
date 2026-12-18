@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import ReactMarkdown from "react-markdown";
+import dynamic from "next/dynamic";
 import { ArrowRight, ChevronDown, Phone } from "./Icons";
 import { SITE } from "@/lib/site";
 import { ANTHONY_MANNELLA } from "@/lib/people";
@@ -13,6 +13,17 @@ import { ChatRequestError, requestChat } from "@/lib/chatClient";
 import { LeadCapture } from "./LeadCapture";
 
 type Message = { role: "user" | "assistant"; content: string };
+
+// The launcher and the greeting need no Markdown. Warm the same chunk for
+// returning conversations and while the visitor composes their first question.
+const loadMarkdown = () => import("react-markdown");
+const ReactMarkdown = dynamic(loadMarkdown, { ssr: false });
+
+function warmMarkdown() {
+  void loadMarkdown().catch(() => {
+    // A speculative load can fail offline. Let the renderer retry on demand.
+  });
+}
 
 const SUGGESTIONS = [
   "Which standards do you support?",
@@ -154,6 +165,7 @@ export function ChatWidget() {
     try {
       const stored = readStoredChatHistory(window.localStorage.getItem(CHAT_HISTORY_KEY));
       if (stored) {
+        warmMarkdown();
         setMessages(stored.messages);
         expiresAtRef.current = stored.expiresAt;
         setExpiresAt(stored.expiresAt);
@@ -343,7 +355,10 @@ export function ChatWidget() {
           <button
             ref={launcherRef}
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              warmMarkdown();
+              setOpen(true);
+            }}
             aria-label="Chat with the AI Assistant"
             aria-expanded={false}
             aria-controls="website-chat-panel"

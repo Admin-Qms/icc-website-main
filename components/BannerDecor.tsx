@@ -1,10 +1,19 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useSyncExternalStore } from "react";
+
+// The static export has no motion preference. Hydrate its exact markup before
+// applying the browser preference, without delaying later client navigations.
+const subscribe = () => () => {};
+const isClient = () => true;
+const isServer = () => false;
 
 /** Subtle, professional animated decoration for page-header banners. */
 export function BannerDecor() {
-  const reduce = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const hydrated = useSyncExternalStore(subscribe, isClient, isServer);
+  const reduce = hydrated && prefersReducedMotion;
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-teal-50/60 to-transparent" />

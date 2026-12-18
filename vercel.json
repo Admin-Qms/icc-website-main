@@ -4,6 +4,14 @@
       "includeFiles": "content/chatbot-context.md"
     }
   },
+  "headers": [
+    {
+      "source": "/videos/modules/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/environment-energy/",

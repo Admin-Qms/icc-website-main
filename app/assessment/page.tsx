@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import { Assessment } from "@/components/Assessment";
 import { Reveal } from "@/components/motion";
 import { ShieldCheck } from "@/components/Icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "Free ISO Readiness Assessment",
   description:
     "Find out how audit-ready your management system is in minutes. A free, interactive ISO readiness assessment for Canadian companies, with no signup required.",
   alternates: { canonical: "/assessment" },
-};
+});
 
 export default function AssessmentPage() {
   return (

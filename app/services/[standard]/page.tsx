@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader, CTASection } from "@/components/ui";
@@ -11,7 +12,6 @@ import {
   INDUSTRIES,
   PROCESS,
   MODULES,
-  SITE,
   type Module,
 } from "@/lib/site";
 import { getServiceCopy, getPostsAbout } from "@/lib/page-copy";
@@ -25,6 +25,9 @@ import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
 import { StandardExperts } from "@/components/StandardExperts";
 import { expertsFor, personId } from "@/lib/people";
+import { faqPlainText, serializeJsonLd } from "@/lib/blog";
+import { sectionSchema } from "@/lib/section-schema";
+import { organization } from "@/lib/schema-entities";
 
 export function generateStaticParams() {
   return STANDARDS.map((s) => ({ standard: s.slug }));
@@ -37,11 +40,18 @@ export function generateMetadata({
 }): Metadata {
   const s = STANDARDS.find((x) => x.slug === params.standard);
   if (!s) return {};
-  return {
-    title: pageTitle(`${s.code} Certification Software & Consultants`),
-    description: standardMetaDescription(s),
-    alternates: { canonical: `/services/${s.slug}` },
-  };
+  // Use the lab's existing accreditation wording in previews only.
+  const labPreview = s.slug === "iso-17025"
+    ? { title: `${s.code} — ${s.name}`, description: s.summary }
+    : undefined;
+  return withPagePreviews(
+    {
+      title: pageTitle(`${s.code} Certification Software & Consultants`),
+      description: standardMetaDescription(s),
+      alternates: { canonical: `/services/${s.slug}` },
+    },
+    labPreview,
+  );
 }
 
 export default function StandardPage({
@@ -66,26 +76,34 @@ export default function StandardPage({
     .map((slug) => MODULES.find((m) => m.slug === slug))
     .filter((m): m is Module => Boolean(m));
 
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const { url, breadcrumbs } = sectionSchema("services", s.slug, s.code);
+  const summary = copy?.quickAnswer && faqPlainText(copy.quickAnswer.answer);
+  const service = {
     "@type": "Service",
-    serviceType: `${s.code} certification consulting`,
+    url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      url,
+      ...(summary ? { abstract: summary } : {}),
+    },
+    serviceType: s.slug === "iso-17025"
+      ? `${s.code} accreditation consulting`
+      : `${s.code} certification consulting`,
     name: `${s.code} — ${s.name}`,
     description: s.summary,
     provider: {
-      "@type": "Organization",
-      name: SITE.legalName,
-      url: SITE.url,
+      ...organization,
       employee: expertsFor(s.code).map((p) => ({ "@id": personId(p) })),
     },
     areaServed: { "@type": "Country", name: "Canada" },
   };
+  const jsonLd = { "@context": "https://schema.org", "@graph": [service, breadcrumbs] };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PageHeader
         eyebrow={`${s.name} · ${s.clauses}`}

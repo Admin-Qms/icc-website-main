@@ -6,13 +6,25 @@ import { CustomerLogos } from "@/components/home/CustomerLogos";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { SectionHeading, CTASection } from "@/components/ui";
 import { Check } from "@/components/Icons";
-import { ANTHONY_MANNELLA } from "@/lib/people";
+import { ANTHONY_MANNELLA, personId } from "@/lib/people";
+import { organization } from "@/lib/schema-entities";
+import { SITE } from "@/lib/site";
+import { serializeJsonLd } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Compliance Management Software for ISO 9001 & IATF 16949" },
   description:
     "AI-powered compliance management software that unifies quality, documents, audits, training and suppliers. Stay audit-ready for ISO 9001, IATF 16949 and AS9100.",
   alternates: { canonical: "/" },
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  inLanguage: "en-CA",
+  publisher: { ...organization, employee: [{ "@id": personId(ANTHONY_MANNELLA) }] },
 };
 
 const AUDITOR_POINTS = [
@@ -98,6 +110,10 @@ export default function Home() {
       </section>
 
       <CTASection />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(website) }}
+      />
     </>
   );
 }

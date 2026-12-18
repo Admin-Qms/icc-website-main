@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, CTASection } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { ArrowRight, Check } from "@/components/Icons";
 import { PROCESS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "6-Step ISO Certification Process",
   description:
     "How you get ISO certified in six steps: consultants run the gap analysis and audits while the software keeps your evidence from day one. Typically 24 weeks.",
   alternates: { canonical: "/process" },
-};
+});
 
 export default function ProcessPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader, CTASection } from "@/components/ui";
@@ -13,6 +14,8 @@ import { pageTitle } from "@/lib/seo";
 import { FurtherReading } from "@/components/FurtherReading";
 import { nextInList } from "@/lib/nextInList";
 import { industryMetaDescription } from "@/lib/seo-copy";
+import { serializeJsonLd } from "@/lib/blog";
+import { sectionSchema } from "@/lib/section-schema";
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ industry: i.slug }));
@@ -25,11 +28,11 @@ export function generateMetadata({
 }): Metadata {
   const i = INDUSTRIES.find((x) => x.slug === params.industry);
   if (!i) return {};
-  return {
+  return withPagePreviews({
     title: pageTitle(`${i.name} ISO Certification & Compliance Software`),
     description: industryMetaDescription(i),
     alternates: { canonical: `/industries/${i.slug}` },
-  };
+  });
 }
 
 type Challenge = {
@@ -248,9 +251,15 @@ export default function IndustryPage({
   ]);
   // The next four industries in order, wrapping round, so each industry page is linked.
   const otherIndustries = nextInList(INDUSTRIES, ind, 4);
+  const { breadcrumbs } = sectionSchema("industries", ind.slug, ind.name);
+  const jsonLd = { "@context": "https://schema.org", ...breadcrumbs };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <PageHeader
         eyebrow="Industry focus"
         title={

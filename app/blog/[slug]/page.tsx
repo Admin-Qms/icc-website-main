@@ -20,6 +20,7 @@ import {
   serializeJsonLd,
 } from "@/lib/blog";
 import { SITE } from "@/lib/site";
+import { articleAuthor, organization } from "@/lib/schema-entities";
 import { pageTitle } from "@/lib/seo";
 import { seoOverride } from "@/lib/seo-overrides";
 import { getChecklist } from "@/lib/checklists";
@@ -83,8 +84,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         image: `${SITE.url}${post.image.src}`,
         datePublished: post.date,
         dateModified: post.updated ?? post.date,
-        author: { "@type": "Organization", name: post.author, url: SITE.url },
-        publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
+        author: { ...articleAuthor(post.author), url: SITE.url },
+        publisher: organization,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         articleSection: post.category,
         keywords: post.keywords.join(", "),

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import { PageHeader } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { SITE, ADDRESS_LINE } from "@/lib/site";
@@ -10,12 +11,12 @@ import { analyticsEnabled } from "@/lib/analytics";
 // minutes), and Google Analytics when NEXT_PUBLIC_GA_MEASUREMENT_ID is set.
 const UPDATED = "October 15, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "Privacy Policy",
   description:
     "How ISO Certification Consultants Inc. collects, uses and protects personal information from its website contact form, chat assistant and site visits.",
   alternates: { canonical: "/privacy" },
-};
+});
 
 const analyticsSection = analyticsEnabled
   ? `## Website analytics

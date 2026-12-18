@@ -7,11 +7,12 @@ import { ArrowRight, Check } from "@/components/Icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
-import { MODULES, STANDARDS, SITE, type Module } from "@/lib/site";
+import { MODULES, OG_IMAGE, STANDARDS, SITE, type Module } from "@/lib/site";
 import { SOFTWARE_PAGES, getSoftwarePage } from "@/lib/software-pages";
-import { getPost, serializeJsonLd } from "@/lib/blog";
+import { faqPlainText, getPost, serializeJsonLd } from "@/lib/blog";
 import { getGuide } from "@/lib/guides";
-import { ANTHONY_MANNELLA, personPath } from "@/lib/people";
+import { ANTHONY_MANNELLA, personId, personPath } from "@/lib/people";
+import { softwareApplication } from "@/lib/schema-entities";
 import { pageTitle } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -27,7 +28,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: p.metaDescription,
     keywords: [p.primaryKeyword],
     alternates: { canonical: url },
-    openGraph: { type: "website", locale: "en_CA", siteName: SITE.name, url, title: p.seoTitle, description: p.metaDescription },
+    openGraph: {
+      type: "website", locale: "en_CA", siteName: SITE.name,
+      url, title: p.seoTitle, description: p.metaDescription, images: [OG_IMAGE],
+    },
   };
 }
 
@@ -48,6 +52,7 @@ export default function SoftwareLandingPage({ params }: { params: { slug: string
   const guides = p.relatedGuides.map((slug) => getGuide(slug)).filter(Boolean);
   const posts = p.relatedPosts.map((slug) => getPost(slug)).filter(Boolean);
   const url = `${SITE.url}/software/${p.slug}/`;
+  const summary = p.quickAnswer && faqPlainText(p.quickAnswer.answer);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -56,9 +61,11 @@ export default function SoftwareLandingPage({ params }: { params: { slug: string
         "@type": "WebPage",
         name: p.seoTitle,
         description: p.metaDescription,
+        ...(summary ? { abstract: summary } : {}),
         url,
         inLanguage: "en-CA",
-        about: { "@type": "SoftwareApplication", name: "Compliance management software", applicationCategory: "BusinessApplication", operatingSystem: "Web", publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url } },
+        about: softwareApplication,
+        mentions: { "@id": personId(ANTHONY_MANNELLA) },
       },
       { "@type": "FAQPage", mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       {

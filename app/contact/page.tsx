@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { BbbSeal } from "@/components/BbbSeal";
@@ -6,12 +7,12 @@ import { Reveal } from "@/components/motion";
 import { ShieldCheck, Check } from "@/components/Icons";
 import { SITE, ADDRESS_LINE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "Contact Us",
   description:
     "Get a demo of our compliance management software on your own standard. Serving Canada and the USA. We reply in one business day.",
   alternates: { canonical: "/contact" },
-};
+});
 
 export default function ContactPage() {
   return (

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, SectionHeading, CTASection } from "@/components/ui";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion";
 import { Icon, ArrowRight, Check } from "@/components/Icons";
-import { PLATFORM, DIFFERENTIATORS, AI_PRINCIPLES, SITE } from "@/lib/site";
+import { PLATFORM, DIFFERENTIATORS, AI_PRINCIPLES } from "@/lib/site";
+import { organization, softwareApplication } from "@/lib/schema-entities";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { pageTitle } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/blog";
@@ -12,21 +14,17 @@ import { PlatformLoop } from "@/components/loops";
 const DESCRIPTION =
   "Eleven modules and an AI Assistant for standards, documents, audits, training and suppliers. AI compliance software where a person reviews and signs off.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: pageTitle("AI Compliance Management Software"),
   description: DESCRIPTION,
   alternates: { canonical: "/platform" },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Compliance management software",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
+  ...softwareApplication,
   description: DESCRIPTION,
-  provider: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
-  url: `${SITE.url}/platform/`,
+  provider: organization,
 };
 
 const STEPS = [

@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader, CTASection } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ArrowRight, Check, Icon } from "@/components/Icons";
-import { MODULES, CUSTOMIZATION, SITE, type Module } from "@/lib/site";
+import { MODULES, CUSTOMIZATION, type Module } from "@/lib/site";
+import { organization } from "@/lib/schema-entities";
 import { pageTitle } from "@/lib/seo";
 import { FurtherReading } from "@/components/FurtherReading";
 import { MODULE_LOOPS } from "@/components/loops";
 import { ModuleVideo } from "@/components/ModuleVideo";
 import { MODULE_VIDEOS } from "@/lib/module-videos";
+import { serializeJsonLd } from "@/lib/blog";
+import { sectionSchema } from "@/lib/section-schema";
 
 export function generateStaticParams() {
   return MODULES.map((m) => ({ module: m.slug }));
@@ -22,11 +26,11 @@ export function generateMetadata({
 }): Metadata {
   const m = MODULES.find((x) => x.slug === params.module);
   if (!m) return {};
-  return {
+  return withPagePreviews({
     title: pageTitle(m.seoTitle),
     description: m.metaDescription,
     alternates: { canonical: `/solutions/${m.slug}` },
-  };
+  });
 }
 
 export default function ModulePage({ params }: { params: { module: string } }) {
@@ -40,21 +44,23 @@ export default function ModulePage({ params }: { params: { module: string } }) {
   const Loop = MODULE_LOOPS[m.slug];
   const video = MODULE_VIDEOS[m.slug];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const { url, breadcrumbs } = sectionSchema("solutions", m.slug, m.name);
+  const service = {
     "@type": "Service",
+    url,
     serviceType: `${m.name} — compliance management software module`,
     name: m.name,
     description: m.summary,
-    provider: { "@type": "Organization", name: SITE.legalName },
+    provider: organization,
     areaServed: { "@type": "Country", name: "Canada" },
   };
+  const jsonLd = { "@context": "https://schema.org", "@graph": [service, breadcrumbs] };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PageHeader
         eyebrow={`Software module · ${m.standardsHint}`}

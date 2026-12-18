@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, SectionHeading, GapCreditBanner, ModuleCard, CTASection } from "@/components/ui";
 import { AnimatedTitle, HeaderIconsFX } from "@/components/HeaderFX";
@@ -8,12 +9,12 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Icon, ArrowRight, Check } from "@/components/Icons";
 import { CUSTOM_EXAMPLES, EXPERTS, MODULES, SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "Custom Compliance Solutions",
   description:
     "When a standard module does not fit, our experts assess your operation and build one that does. See a demo, then a solution fitted to your processes.",
   alternates: { canonical: "/custom-solutions" },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

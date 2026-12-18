@@ -1,0 +1,47 @@
+name: Notify IndexNow after production
+
+# Opt in only after approval. Host a UTF-8 /<key>.txt containing the key at
+# the production root, store the same value in GitHub secret INDEXNOW_KEY,
+# then set repository variables INDEXNOW_VERCEL_PROJECT_ID and INDEXNOW_ENABLED=true.
+# The first success (or a cache miss) records a baseline and submits nothing.
+# See https://vercel.com/docs/git/vercel-for-github and https://www.indexnow.org/documentation
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      vars.INDEXNOW_ENABLED == 'true' &&
+      vars.INDEXNOW_VERCEL_PROJECT_ID != '' &&
+      github.event.client_payload.project.id == vars.INDEXNOW_VERCEL_PROJECT_ID &&
+      github.event.client_payload.environment == 'production' &&
+      github.event.client_payload.git.ref == 'main'
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/cache/restore@v4
+        with:
+          path: indexnow-sitemap.xml.local
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - run: node scripts/indexnow.mjs --submit
+        env:
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      - uses: actions/cache/save@v4
+        with:
+          path: indexnow-sitemap.xml.local
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

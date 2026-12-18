@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, CTASection } from "@/components/ui";
 import { ArrowRight } from "@/components/Icons";
 import { pageTitle } from "@/lib/seo";
 import { ANSWER_PAGES } from "@/lib/answer-pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: pageTitle("ISO Certification Questions, Answered"),
   description:
     "Straight answers to the questions manufacturers ask about ISO certification: how long ISO 9001 takes, and when a supplier needs IATF 16949 instead.",
   alternates: { canonical: "/answers" },
-};
+});
 
 export default function AnswersHub() {
   return (

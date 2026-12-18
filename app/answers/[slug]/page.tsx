@@ -6,9 +6,10 @@ import { Reveal } from "@/components/motion";
 import { ArrowRight, Check } from "@/components/Icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SolutionTeam } from "@/components/SolutionTeam";
-import { MODULES, STANDARDS, SITE, type Module } from "@/lib/site";
+import { MODULES, OG_IMAGE, STANDARDS, SITE, type Module } from "@/lib/site";
 import { ANSWER_PAGES, getAnswerPage } from "@/lib/answer-pages";
-import { ANTHONY_MANNELLA, personPath } from "@/lib/people";
+import { ANTHONY_MANNELLA, personId, personPath } from "@/lib/people";
+import { organization } from "@/lib/schema-entities";
 import { getPost, serializeJsonLd } from "@/lib/blog";
 import { getGuide } from "@/lib/guides";
 import { pageTitle } from "@/lib/seo";
@@ -26,7 +27,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: p.metaDescription,
     keywords: [p.primaryKeyword],
     alternates: { canonical: url },
-    openGraph: { type: "article", locale: "en_CA", siteName: SITE.name, url, title: p.seoTitle, description: p.metaDescription },
+    openGraph: {
+      type: "article", locale: "en_CA", siteName: SITE.name,
+      url, title: p.seoTitle, description: p.metaDescription, images: [OG_IMAGE],
+    },
   };
 }
 
@@ -51,12 +55,14 @@ export default function AnswerLandingPage({ params }: { params: { slug: string }
         "@type": "Article",
         headline: p.h1,
         description: p.metaDescription,
+        abstract: p.quickAnswer.answer,
         url,
         inLanguage: "en-CA",
         dateModified: p.updated,
         mainEntityOfPage: url,
         about: p.standardCode,
-        publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
+        publisher: organization,
+        mentions: { "@id": personId(expert) },
       },
       { "@type": "FAQPage", mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       {

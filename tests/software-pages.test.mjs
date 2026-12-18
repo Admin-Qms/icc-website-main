@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { SOFTWARE_PAGES } from "../lib/software-pages/index.ts";
 import { MODULES, STANDARDS } from "../lib/site.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const words = (p) => [p.intro, ...p.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]), ...p.faqs.flatMap((f) => [f.q, f.a])].join(" ").split(/\s+/).length;
 
 test("software landing pages are complete, unique and link only to real pages", () => {

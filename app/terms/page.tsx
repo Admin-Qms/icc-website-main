@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
@@ -6,12 +7,12 @@ import { SITE } from "@/lib/site";
 
 const UPDATED = "October 15, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "Terms of Use",
   description:
     "The terms that apply to using the ISO Certification Consultants website, its articles, guides, readiness assessment, ROI estimator and chat assistant.",
   alternates: { canonical: "/terms" },
-};
+});
 
 const body = `
 These terms apply to your use of ${SITE.domain} (the "site"), operated by ${SITE.legalName} ("we", "us"). By using the site you agree to them. Consulting engagements and software subscriptions are governed by the separate written agreement for that work, not by these terms.

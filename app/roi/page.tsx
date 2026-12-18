@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, SectionHeading, GapCreditBanner, CTASection } from "@/components/ui";
 import { ROIPanel } from "@/components/ROIPanel";
@@ -7,12 +8,12 @@ import { Reveal } from "@/components/motion";
 import { ArrowRight } from "@/components/Icons";
 import { ROI, ROI_PLATFORM, SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: "ISO Certification ROI Calculator",
   description:
     "Estimate what quality admin, failed audits and lost bids cost your business today, and see where the return from certification and the software comes from.",
   alternates: { canonical: "/roi" },
-};
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

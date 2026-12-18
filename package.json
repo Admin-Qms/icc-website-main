@@ -10,6 +10,7 @@
     "test:contact": "node --experimental-strip-types --test tests/contact-api.test.mjs",
     "test:site": "node --experimental-strip-types --test tests/demo-box.test.mjs tests/positioning-copy.test.mjs tests/product-loops.test.mjs tests/platform-images.test.mjs tests/imagekit-loader.test.mjs tests/seo-overrides.test.mjs tests/checklists.test.mjs tests/software-pages.test.mjs tests/answer-pages.test.mjs",
     "test:htaccess": "node --test tests/htaccess.test.mjs",
+    "test:seo": "node --experimental-strip-types --test tests/seo-*.test.mjs tests/indexnow.test.mjs",
     "start": "next start",
     "lint": "next lint"
   },

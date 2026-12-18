@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPagePreviews } from "@/lib/social-metadata";
 import Link from "next/link";
 import { PageHeader, IndustryCard, CTASection } from "@/components/ui";
 import { Stagger, StaggerItem } from "@/components/motion";
@@ -6,12 +7,12 @@ import { ArrowRight } from "@/components/Icons";
 import { INDUSTRIES } from "@/lib/site";
 import { pageTitle } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPagePreviews({
   title: pageTitle("ISO Certification by Industry"),
   description:
     "ISO certification consultants by industry across Canada, plus compliance management software for automotive, aerospace, food safety, medical devices and more.",
   alternates: { canonical: "/industries" },
-};
+});
 
 export default function IndustriesPage() {
   return (
