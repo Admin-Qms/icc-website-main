@@ -2,13 +2,13 @@
 > - Manufacturing quality managers need evidence that an action addressed the cause, not just confirmation that a task was completed.
 > - A verification plan identifies the reviewer, the production conditions and the records needed to reach a conclusion.
 > - Evaluate whether the proposed software records the owner, due date and effectiveness review; people remain responsible for the decision.
-> - Bring an anonymized corrective action to a demo to see its investigation, follow-up and verification record together.
+> - At a demo, test whether an approved packaging revision and a pending line check are distinguishable to the reviewer.
 
-Corrective action effectiveness verification software is worth evaluating when a quality manager needs to find the action owner, the intended check and the evidence behind a closure decision. Test whether the proposed workflow presents those details clearly; a completed task alone does not establish that the problem was resolved.
+A packaging revision can be approved even while the quality manager still lacks evidence that the line received it. Corrective action effectiveness verification software is worth evaluating for that handoff: can the reviewer see the approved revision, identify the open line check and record the decision on the actual evidence?
 
 **Illustrative example:** A manufacturer finds a shipment packed with an obsolete label. The team investigates how the wrong packaging instruction reached the line, revises the controlled instruction and assigns someone to check the next changeover. The quality manager wants to see the applicable revision and the recorded review before deciding whether the action worked.
 
-[Book a demo](/contact/) to follow an anonymized corrective action from its investigation to the effectiveness decision. Bring the inspection record and the role responsible for reviewing it.
+[Book a demo](/contact/) and ask to examine a revision-distribution handoff. An anonymized packaging instruction and its changeover check give the buyer a concrete case to evaluate.
 
 ## Step 1: Preserve the containment decision
 
@@ -47,7 +47,7 @@ A common mistake is to select the easiest task rather than an action that addres
 
 ## Step 3: Plan when and how to verify
 
-Set the effectiveness review when assigning the action, rather than waiting until the due date has passed. Identify the expected outcome, the evidence to inspect, the reviewer and the conditions in which a meaningful check can take place. The exact timing depends on the process and the work available; no fixed interval fits every corrective action.
+Design the verification around a decision the reviewer can actually make. For an instruction-distribution problem, the question is whether the line has the correct approved revision when it needs it; the decision cannot rest only on the document owner publishing a new file.
 
 [IMAGE: a quality technician in safety glasses and protective workwear checks a production measurement at a guarded manufacturing workstation]
 
@@ -55,14 +55,14 @@ A revised packaging instruction may require a review at the next relevant change
 
 **An action due date and a verification date serve different purposes.** The first supports completion of the assigned work; the second is associated with a later assessment. Ask the provider to demonstrate how action ownership, due dates and verification are presented, and whether the configured workflow prevents premature closure. Confirm the available fields and notifications rather than assuming a particular control is enforced.
 
-Use a practical plan rather than a vague promise to monitor:
+Build the check around the handoff:
 
-- Identify the work or conditions that will provide relevant evidence. A check of an unrelated product may not answer the question.
-- Define the record the reviewer will examine, such as an inspection result or an observation of the revised setup.
-- Assign the review to a person with the appropriate responsibility under the organization's procedures.
-- Decide how an inconclusive result will be handled, including who determines the next step.
+- Identify the approved packaging revision and retain the record establishing which version should be in use.
+- At the relevant changeover, record which instruction is available at the line and who checked it.
+- Compare the observed revision with the approved record. An unmatched or unavailable record is a reason to investigate, not an automatic pass.
+- Give the reviewer the comparison and any limitations. The reviewer decides the next action under the organization's procedures.
 
-A common mistake is to schedule verification solely because a calendar interval has elapsed. If the relevant process has not operated, the reviewer may have no useful evidence. Keep the limitation visible and follow the shop's procedure for rescheduling or further action rather than declaring success from silence.
+A date on its own cannot show what appeared at the packaging line. If the relevant changeover has not occurred, the planned comparison remains unavailable. Record that limitation and follow the shop's procedure for the next review.
 
 > **Key Consideration:** A verification plan should make it possible for someone other than the action owner to understand what result would support a closure decision and what remains uncertain.
 
@@ -72,7 +72,7 @@ Collect evidence after implementation and compare it with the issue and the inte
 
 **Illustrative example:** At the next packaging changeover, the manufacturer checks the instruction available to the line against the approved revision and records the result. If that changeover has not occurred, the quality manager records implementation while the effectiveness decision remains open. The reviewer assesses the agreed records and any remaining limitation.
 
-**A task marked complete is not the same as a verified outcome.** Review the implementation record separately from the evidence of effectiveness. Check whether the evidence is identifiable, whether it relates to the affected process and whether it answers the question in the plan.
+**Compare the approved revision with the instruction actually available.** An approval record establishes what should be used; the line check addresses whether the handoff reached its destination. Keep both records identifiable so the reviewer can assess the comparison.
 
 A common mistake is to rely on the absence of another complaint without considering whether comparable work occurred or whether the condition would have been detected. Another is to assume that a favorable result proves a permanent guarantee. The organization should define the scope and limitation of its conclusion.
 
