@@ -175,7 +175,27 @@ function platformTitleFallback(title, keyword, titleCoversKeyword) {
   return `${lead}: ${angle || "What to Verify Before You Buy"}`;
 }
 
-async function pickKeyword() {
+async function pickKeyword(options = {}) {
+  const native = Object.hasOwn(options, 'nativeProposal');
+  if (native) {
+    const proposal = options.nativeProposal;
+    const keys = ['primaryKeyword', 'secondaryKeywords', 'articleType', 'searchIntent', 'recommendedWordCount', 'title', 'metaDescription', 'h2Structure', 'faqQuestions', 'targetCity', 'reasoning', 'slug'];
+    const nonempty = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 300 && !/[\r\n\x00-\x1f]/.test(value);
+    const strings = value => Array.isArray(value) && value.length <= 12 && value.every(nonempty);
+    if (!proposal || typeof proposal !== 'object' || Array.isArray(proposal) ||
+        Object.keys(proposal).some(key => !keys.includes(key)) ||
+        !nonempty(proposal.primaryKeyword) || !nonempty(proposal.title) ||
+        !nonempty(proposal.metaDescription) || !ARTICLE_TYPES.includes(proposal.articleType) ||
+        !['informational', 'commercial', 'transactional'].includes(proposal.searchIntent) ||
+        !strings(proposal.secondaryKeywords) || !strings(proposal.h2Structure) || !proposal.h2Structure.length ||
+        !strings(proposal.faqQuestions) || proposal.faqQuestions.length !== 5 ||
+        (proposal.targetCity != null && !ONTARIO_CITIES.includes(proposal.targetCity)) ||
+        (proposal.recommendedWordCount != null && proposal.recommendedWordCount !== 1900) ||
+        (proposal.reasoning != null && !nonempty(proposal.reasoning)) ||
+        (proposal.slug != null && proposal.slug !== slugify(proposal.title))) {
+      throw new Error('Invalid native keyword proposal shape');
+    }
+  }
   log("keywordResearcher", "pick", "selecting today's keyword");
 
   const published = loadPublished();
@@ -230,13 +250,16 @@ async function pickKeyword() {
   // the topic repeats) and must not collide with a published slug.
   let result;
   let problem = "";
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const raw = await claudeCall(
-      SYSTEM_PROMPT,
-      problem ? `${userPrompt}\n\nYOUR PREVIOUS ANSWER WAS REJECTED: ${problem} Fix that and answer again.` : userPrompt,
-      4096
-    );
-    result = parseJSONReply(raw);
+  for (let attempt = 1; attempt <= (native ? 1 : 2); attempt++) {
+    if (native) result = { ...options.nativeProposal };
+    else {
+      const raw = await claudeCall(
+        SYSTEM_PROMPT,
+        problem ? `${userPrompt}\n\nYOUR PREVIOUS ANSWER WAS REJECTED: ${problem} Fix that and answer again.` : userPrompt,
+        4096
+      );
+      result = parseJSONReply(raw);
+    }
 
     const picked = String(result.primaryKeyword || "").trim().toLowerCase();
     const queued = available.find((k) => k.toLowerCase() === picked);
@@ -264,7 +287,7 @@ async function pickKeyword() {
         }
       }
       if (!titleLeadsWithPlatform || !titleCoversKeyword) {
-        const repaired = attempt === 2 && problems.length === 0
+        const repaired = !native && attempt === 2 && problems.length === 0
           ? platformTitleFallback(result.title, queued, titleCoversKeyword) : null;
         const repairedSlug = slugify(repaired);
         if (repaired && isPlatformFirstTitle(repaired) && keywordCovered(queued, repaired)
@@ -277,6 +300,7 @@ async function pickKeyword() {
           if (!titleLeadsWithPlatform) problems.unshift("Lead the title with the software or automation workflow before any standard or certification reference.");
         }
       }
+      if (native && result.targetCity && recentCities.some(city => city.toLowerCase() === result.targetCity.toLowerCase())) problems.push('The target city was recently used.');
       problem = problems.join(" ");
       if (!problem) {
         result.primaryKeyword = queued;

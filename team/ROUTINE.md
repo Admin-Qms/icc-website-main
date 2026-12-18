@@ -2,6 +2,12 @@
 
 Active: ICC Blogs on Codex Cloud, daily 09:05 UTC. See the active prompt below and `CLOUD-SETUP.md`.
 
+## Native metadata handoff (integration hook)
+
+A Cloud session that has already selected an eligible queued software keyword may supply a regular JSON file to `node team/pm.js blog brief --native-proposal <file>`. This explicit path validates the proposal without a model call and creates the normal managed brief and `draft.json` with `bodyFile: "body.md"`; the session writer supplies that body. It requires the current Cloud session-image slot and disallows `--force`. A valid same-day managed assignment resumes unchanged. A conflicting or incomplete same-day assignment, published slot, reused slug, unavailable keyword, or invalid metadata stops without creating a new assignment. Submit a different eligible proposal only after correcting the cause.
+
+The JSON needs `primaryKeyword`, `title`, `metaDescription`, `articleType`, `searchIntent`, `secondaryKeywords`, `h2Structure` and five `faqQuestions`; `targetCity` may be null. The existing queue, software-first, keyword coverage, voice, 120–160 character metadata and slug checks apply. Optional `slug`, if supplied, must equal the title-derived slug. The ordinary command without `--native-proposal` retains its legacy provider behavior. This hook does not alter the scheduled wrapper or provide independent review; the caller must integrate it with the separately reviewed native verification path before scheduling.
+
 ## Legacy Claude rollback prompt
 
 Copy the text below into the cloud routine's instructions. It is written for a fresh clone of `Admin-Qms/icc-website-main` with the `icc-blog` environment (keys in its variables).

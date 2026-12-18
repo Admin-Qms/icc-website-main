@@ -839,14 +839,22 @@ blogCmd
 
 blogCmd
   .command("brief")
-  .description("Claude-writes mode: pick the topic and write drafts/<date>-<slug>/brief.md + draft.json for a Claude session to write from")
+  .description("Prepare a managed blog brief for the session writer")
   .option("--force", "prepare a brief even if an article dated today already exists")
+  .option("--native-proposal <file>", "validate session-authored keyword metadata without calling a model")
   .action(async (opts) => {
     banner();
     console.log(chalk.cyan("\n  Pipeline: PREPARE BRIEF\n") + "-".repeat(65));
 
     const contentManager = require("./agents/content/contentManager");
-    const result = await contentManager.prepareBrief({ force: opts.force });
+    const options = { force: opts.force };
+    if (opts.nativeProposal !== undefined) {
+      const fs = require('fs');
+      const stat = fs.lstatSync(opts.nativeProposal);
+      if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('Native proposal must be a regular JSON file');
+      options.nativeProposal = JSON.parse(fs.readFileSync(opts.nativeProposal, 'utf8'));
+    }
+    const result = await contentManager.prepareBrief(options);
 
     if (result.success) {
       console.log(chalk.green.bold("\n  Brief Ready"));
