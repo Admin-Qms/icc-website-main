@@ -12,6 +12,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
 ROUTINE_KIND=blog
+export ICC_ROUTINE_KIND=blog
 source team/scripts/routine-common.sh
 
 status() { echo; echo "$*"; }
@@ -34,6 +35,7 @@ case "${1:-}" in
       release_routine
       status "NOTHING_TO_PUBLISH"
     else
+      if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ] && cloud_run; then release_routine; fi
       status "PIPELINE_FAILED"
       exit 1
     fi
@@ -65,6 +67,9 @@ case "${1:-}" in
     title="$(node -e "const d=require(require('path').resolve('$draft'));process.stdout.write(d.title)")"
     verify() { npm run build && node team/scripts/check-links.js; }
     verify
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
+      node team/pm.js blog verify-native --fixture "$draft"
+    fi
     # Only the article and its images are committed, never code or drafts.
     slug="$(node -e 'const d=require(require("path").resolve(process.argv[1]));if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug||""))throw new Error("Managed blog slug required");process.stdout.write(d.slug)' "$draft")"
     FILES=("content/blog/$slug.md" "public/images/blog/$slug")
@@ -74,7 +79,13 @@ case "${1:-}" in
       commit -q -m "Publish blog: $title"
     before="$(git rev-parse HEAD)"
     git pull --no-rebase -q origin main
-    if [ "$(git rev-parse HEAD)" != "$before" ]; then verify; fi
+    if [ "$(git rev-parse HEAD)" != "$before" ]; then
+      if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
+        echo 'NATIVE_REVIEW_STALE: main changed after review; refusing publication' >&2
+        exit 1
+      fi
+      verify
+    fi
     assert_routine
     if cloud_run; then
       node team/scripts/routine-state.js assert-lock --kind publish

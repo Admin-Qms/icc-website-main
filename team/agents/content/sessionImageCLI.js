@@ -6,6 +6,8 @@ function run(action) {
   };
 }
 function registerBlogImageCommands(blog) {
+  blog.command('native-review-request').requiredOption('--fixture <draft.json>').action(run(options => require('./nativeBlogReview').reviewInput(options.fixture)));
+  blog.command('verify-native').requiredOption('--fixture <draft.json>').action(run(options => { const result = require('./nativeBlogReview').verifyManaged(options.fixture); return { pass: true, inputHash: result.inputHash }; }));
   blog.command('image-requests').requiredOption('--fixture <draft.json>').action(run(options => images.blogImageRequests(options.fixture)));
   blog.command('import-image').requiredOption('--fixture <draft.json>').requiredOption('--id <request-id>').requiredOption('--file <image>').action(run(options => images.importBlogImage(options.fixture, options.id, options.file)));
   blog.command('check-text').requiredOption('--fixture <draft.json>').action(run(async options => {

@@ -162,11 +162,12 @@ function savePreview(post) {
 async function publishDaily(options = {}) {
   const { dryRun = false, force = false, fixture = null, textOnly = false } = options;
   const cloudRun = process.env.ICC_CLOUD_ROUTINE === "1";
+  const nativeRun = process.env.ICC_BLOG_NATIVE_REVIEW === "1";
   const startTime = Date.now();
   const date = todayLocal();
   log("contentManager", "pipeline-v3", `starting daily blog publish${dryRun ? " (dry run)" : ""}${fixture ? ` from ${fixture}` : ""}`);
 
-  let keywordBrief, context, article, qaResult;
+  let keywordBrief, context, article, qaResult, nativeReview;
 
   const fail = (reason, extra = {}) => {
     log("contentManager", "failed", reason);
@@ -179,6 +180,7 @@ async function publishDaily(options = {}) {
   try {
     ensureDirs();
     let managedAssignment;
+    if (nativeRun && !cloudRun) return fail('Native Blog review requires Cloud mode');
     if (cloudRun) {
       if (!fixture) return fail('Cloud session requires a saved draft fixture; API writing is disabled');
       const saved = JSON.parse(fs.readFileSync(path.resolve(fixture), 'utf8'));
@@ -210,6 +212,7 @@ async function publishDaily(options = {}) {
           });
         }
       }
+      if (nativeRun) nativeReview = require('./nativeBlogReview').verifyManaged(fixture);
       context = await contextLoader.loadContext(keywordBrief);
       log("contentManager", "draft", `"${article.title}" — ${article.wordCount} words`);
 
@@ -217,7 +220,9 @@ async function publishDaily(options = {}) {
       // when a key exists. It does not get the model grammar pass: on a Claude-written
       // draft that pass rewrote the voice of every paragraph; spelling is enforced
       // deterministically in the gate instead.
-      if (hasLLMKey()) {
+      if (nativeRun) {
+        log("contentManager", "originality", `signed native review passed: ${nativeReview.verdict.originality.score}/100`);
+      } else if (hasLLMKey()) {
         try {
           const existingArticles = listPosts().slice(-15).map((p) => ({ title: p.title, body: toPlainText(p.body) }));
           const origResult = await plagiarismChecker.checkOriginality(article, existingArticles, managedAssignment);
@@ -319,7 +324,9 @@ async function publishDaily(options = {}) {
     // that can't pass costs nothing more.
     log("contentManager", "step-8", "text QA");
     article.body = normalizeBody(article.body, article.title);
-    qaResult = await contentQA.validateLocal(toPost(article, keywordBrief, slug, date), { phase: "text" });
+    const nativeClaimsCheck = nativeRun ? { standard: 2, name: 'Claims audit', pass: true, skipped: false, findings: [],
+      message: 'Signed independent native review passed', review: nativeReview.verdict.claims } : null;
+    qaResult = await contentQA.validateLocal(toPost(article, keywordBrief, slug, date), { phase: "text", ...(nativeRun ? { claimsCheck: nativeClaimsCheck } : {}) });
 
     let patches = 0;
     while (!qaResult.pass && patches < MAX_REWRITES && !require('./sessionImages').sessionMode()) {
@@ -680,6 +687,7 @@ async function prepareBrief(options = {}) {
 
   if (missedSlots.length) log('contentManager', 'brief', `Missed Toronto slots retained, never backdated: ${missedSlots.join(', ')}`);
   if (resumed) return { ...resumed, missedSlots };
+  if (process.env.ICC_BLOG_NATIVE_REVIEW === '1') return { success: false, reason: 'NATIVE_REVIEW_UNAVAILABLE: fresh brief is not supported in native mode' };
 
   const keywordBrief = await keywordResearcher.pickKeyword();
   const context = await contextLoader.loadContext(keywordBrief);

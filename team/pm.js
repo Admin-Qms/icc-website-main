@@ -4,8 +4,18 @@ const { Command } = require("commander");
 const chalk = require("chalk");
 const path = require("path");
 
-// Load env before anything else
+// Load env before anything else; an explicit native opt-in cannot be disabled by a local .env.
+const nativeBlogRequested = process.env.ICC_BLOG_NATIVE_REVIEW === '1';
 require("dotenv").config({ path: process.env.ICC_ENV_FILE || path.resolve(__dirname, ".env"), quiet: true, override: true });
+
+if (nativeBlogRequested) process.env.ICC_BLOG_NATIVE_REVIEW = '1';
+
+// Native Blog mode never falls back to a model provider or an unsupported command.
+if (process.env.ICC_BLOG_NATIVE_REVIEW === '1' && process.argv[2] === 'blog' &&
+    !['brief', 'check-text', 'publish', 'image-requests', 'import-image', 'native-review-request', 'verify-native'].includes(process.argv[3])) {
+  console.error('NATIVE_REVIEW_UNAVAILABLE: fresh brief and this command are not supported in native mode');
+  process.exit(1);
+}
 
 const program = new Command();
 
