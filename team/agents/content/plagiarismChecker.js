@@ -1,5 +1,5 @@
 const { claudeCallFast: claudeCall, claudeJSONFast } = require("../shared/claude");
-const { CLAUDE_API_KEY, CLAUDE_MODEL_FAST, CLOUD_ROUTINE, TEAM_ROOT } = require('../shared/config');
+const { CLAUDE_API_KEY, CLAUDE_MODEL_FAST, CLOUD_ROUTINE, TEAM_ROOT, BLOG_CODEX_REVIEW, BLOG_REVIEW_FAST_MODEL, OPENAI_API_KEY } = require('../shared/config');
 const fs = require('node:fs');
 const path = require('node:path');
 const { toPlainText } = require('../shared/contentStore');
@@ -34,7 +34,7 @@ async function checkOriginality(article, existingArticles, managedAssignment) {
 }
 
 const REVIEW_RECEIPT = 'originality-review-v1.json';
-const receiptSeal = payload => crypto.createHmac('sha256', CLAUDE_API_KEY)
+const receiptSeal = payload => crypto.createHmac('sha256', BLOG_CODEX_REVIEW ? OPENAI_API_KEY : CLAUDE_API_KEY)
   .update('icc-originality-review-v1\0').update(JSON.stringify(payload)).digest('hex');
 
 function readReceipt(file, fingerprint) {
@@ -204,11 +204,11 @@ ${selfPlagiarismContext}
 
 Score this article 0–100 for originality. Pass threshold is 85. Check for self-plagiarism against the existing articles above. Return ONLY valid JSON.`;
   const schema = CLOUD_ROUTINE ? originalitySchema(existingArticles, evidence) : null;
-  const receipt = CLOUD_ROUTINE && CLAUDE_API_KEY && managedAssignment
+  const receipt = CLOUD_ROUTINE && (BLOG_CODEX_REVIEW ? OPENAI_API_KEY : CLAUDE_API_KEY) && managedAssignment
     ? path.join(managedAssignment.directory, REVIEW_RECEIPT) : null;
   const fingerprint = receipt ? crypto.createHash('sha256').update(JSON.stringify({
     assignment: managedAssignment.draft, article, comparisons: (existingArticles || []).slice(0, 15),
-    model: CLAUDE_MODEL_FAST, systemPrompt, userPrompt, schema,
+    model: BLOG_CODEX_REVIEW ? BLOG_REVIEW_FAST_MODEL : CLAUDE_MODEL_FAST, ...(BLOG_CODEX_REVIEW ? { provider: 'openai', scope: 'blog-originality-v1' } : {}), systemPrompt, userPrompt, schema,
   })).digest('hex') : null;
   if (receipt) {
     const recorded = readReceipt(receipt, fingerprint);

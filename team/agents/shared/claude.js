@@ -10,6 +10,7 @@ const {
   OPENAI_TEXT_MODEL,
   OPENAI_TEXT_MODEL_FAST,
   CLOUD_ROUTINE,
+  BLOG_CODEX_REVIEW, BLOG_REVIEW_MODEL, BLOG_REVIEW_FAST_MODEL,
 } = require("./config");
 
 // Every agent reaches the model through this file, so the provider switch lives here.
@@ -87,15 +88,16 @@ function withThinkingRoom(maxTokens) {
   return Math.max(maxTokens * 4, 16384);
 }
 
-async function callOpenAI(tier, systemPrompt, userMessage, maxTokens) {
+async function callOpenAI(tier, systemPrompt, userMessage, maxTokens, options = {}) {
   const res = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: { Authorization: `Bearer ${OPENAI_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: tier === "fast" ? OPENAI_TEXT_MODEL_FAST : OPENAI_TEXT_MODEL,
+      model: BLOG_CODEX_REVIEW ? (tier === "fast" ? BLOG_REVIEW_FAST_MODEL : BLOG_REVIEW_MODEL) : (tier === "fast" ? OPENAI_TEXT_MODEL_FAST : OPENAI_TEXT_MODEL),
       instructions: systemPrompt,
       input: userMessage,
       max_output_tokens: withThinkingRoom(maxTokens),
+      ...(options.schema ? { text: { format: { type: "json_schema", name: "icc_blog_review", strict: true, schema: options.schema } } } : {}),
     }),
   });
   const data = await res.json().catch(() => ({}));
@@ -103,6 +105,9 @@ async function callOpenAI(tier, systemPrompt, userMessage, maxTokens) {
     const err = new Error(`OpenAI ${res.status}: ${data.error?.message || res.statusText}`);
     err.status = res.status;
     throw err;
+  }
+  if (options.schema && (data.status !== 'completed' || (data.output || []).some(item => (item.content || []).some(part => part.type === 'refusal')))) {
+    throw new Error('OpenAI review refused or incomplete');
   }
   const text = (data.output || [])
     .filter((item) => item.type === "message")
@@ -112,7 +117,7 @@ async function callOpenAI(tier, systemPrompt, userMessage, maxTokens) {
     .join("");
   const truncated = data.status === "incomplete" && data.incomplete_details?.reason === "max_output_tokens";
   if (!text && !truncated) throw new Error(`OpenAI returned no text (status: ${data.status || "unknown"})`);
-  return { text, truncated };
+  return { text, truncated, ...(options.schema ? { stopReason: 'end_turn' } : {}) };
 }
 
 // Tests replace entries here to stand in for the real APIs.
@@ -170,13 +175,34 @@ async function callText(tier, systemPrompt, userMessage, maxTokens) {
   return text;
 }
 
+// Validate the schema subset used by Blog reviewer contracts locally as well as on the wire.
+function schemaMatches(value, schema) {
+  if (schema.anyOf && !schema.anyOf.some(choice => schemaMatches(value, choice))) return false;
+  if (schema.enum && !schema.enum.includes(value)) return false;
+  if (schema.type === 'null') return value === null;
+  if (schema.type === 'string' && typeof value !== 'string') return false;
+  if (schema.type === 'boolean' && typeof value !== 'boolean') return false;
+  if (schema.type === 'number' && (typeof value !== 'number' || !Number.isFinite(value))) return false;
+  if (schema.type === 'integer' && !Number.isInteger(value)) return false;
+  if (schema.type === 'array') return Array.isArray(value) && (schema.minItems == null || value.length >= schema.minItems) && value.every(item => schemaMatches(item, schema.items || {}));
+  if (schema.type === 'object') {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    if ((schema.required || []).some(key => !Object.hasOwn(value, key))) return false;
+    if (schema.additionalProperties === false && Object.keys(value).some(key => !Object.hasOwn(schema.properties || {}, key))) return false;
+    return Object.entries(value).every(([key, item]) => !schema.properties?.[key] || schemaMatches(item, schema.properties[key]));
+  }
+  return true;
+}
+
 async function callJSON(tier, systemPrompt, userMessage, maxTokens, options) {
   const { text, truncated, stopReason } = await callLLM(tier, systemPrompt, userMessage, maxTokens, options);
   options?.onResponse?.({ text, truncated, stopReason });
   if (truncated) throw new Error(`Model JSON reply was cut off at the ${maxTokens}-token limit`);
   if (options?.schema && stopReason !== 'end_turn') throw new Error('Schema-bound JSON reply requires end_turn completion');
   const cleaned = text.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
-  return JSON.parse(cleaned);
+  const parsed = JSON.parse(cleaned);
+  if (BLOG_CODEX_REVIEW && options?.schema && !schemaMatches(parsed, options.schema)) throw new Error("Blog review does not match required schema");
+  return parsed;
 }
 
 /**

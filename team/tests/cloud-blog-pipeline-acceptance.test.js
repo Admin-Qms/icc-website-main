@@ -47,17 +47,18 @@ async function setup(t) {
   assert.equal(imported.length, 3);
   return { root, env, fixture, imported };
 }
-function runPipeline(f, reviewAvailable, { textOnly = false, dryRun = true, originalityScore = 100 } = {}) {
+function runPipeline(f, reviewAvailable, { textOnly = false, dryRun = true, originalityScore = 100, codex = false } = {}) {
   const script = `
     const fs = require('node:fs'); const path = require('node:path');
     const root = process.argv[1], fixture = process.argv[2], run = JSON.parse(process.argv[3]);
     const blocked = () => { throw new Error('Acceptance run attempted network access'); };
     globalThis.fetch = blocked; require('node:http').request = blocked; require('node:https').request = blocked;
+    if (run.codex) { process.argv[1] = 'team/pm.js'; process.argv[2] = 'blog'; }
     const config = require('./team/agents/shared/config');
     config.REPORTS_DIR = path.join(root, 'reports'); config.MEMORY_DIR = path.join(root, 'memory'); config.KEYWORD_QUEUE_PATH = path.join(root, 'memory/queue.json');
     const llm = require('./team/agents/shared/claude');
     let originalityCalls = 0;
-    llm._providers.claude = async (_tier,_system,_user,_budget,options) => {
+    llm._providers[run.codex ? 'openai' : 'claude'] = async (_tier,_system,_user,_budget,options) => {
       const isClaims = Boolean(options?.schema?.properties?.findings);
       if (!isClaims) originalityCalls++;
       return {text:JSON.stringify(isClaims ? {findings:[]} : {score:run.originalityScore,pass:run.originalityScore >= 85,flaggedSentences:[],selfPlagiarismFlags:[],aiClicheCount:0,genericParagraphCount:0,overallAssessment:'Fixture review.',rewriteInstructions:null}),truncated:false,stopReason:'end_turn'};
@@ -65,7 +66,7 @@ function runPipeline(f, reviewAvailable, { textOnly = false, dryRun = true, orig
     require('./team/agents/content/contentManager').publishDaily({fixture,dryRun:run.dryRun,textOnly:run.textOnly})
       .then(result => fs.writeFileSync(path.join(root, 'result.json'), JSON.stringify({...result, originalityCalls})))
       .catch(error => { console.error(error.message); process.exitCode=1; });`;
-  const result = spawnSync(process.execPath, ['-e', script, f.root, f.fixture, JSON.stringify({ textOnly, dryRun, originalityScore })], { cwd: ROOT, env: { ...f.env, CLAUDE_API_KEY: reviewAvailable ? 'offline-acceptance-fixture' : '' }, encoding: 'utf8', timeout: 20000 });
+  const result = spawnSync(process.execPath, ['-e', script, f.root, f.fixture, JSON.stringify({ textOnly, dryRun, originalityScore, codex })], { cwd: ROOT, env: { ...f.env, CLAUDE_API_KEY: reviewAvailable ? 'offline-acceptance-fixture' : '', OPENAI_API_KEY: reviewAvailable && codex ? 'offline-codex-fixture' : '', ICC_BLOG_CODEX_REVIEW: codex ? '1' : '' }, encoding: 'utf8', timeout: 20000 });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   return JSON.parse(fs.readFileSync(path.join(f.root, 'result.json'), 'utf8'));
 }
@@ -147,5 +148,28 @@ test('an edited receipt cannot turn a failed review into a pass', async t => {
   const rejected = runPipeline(f, true, { dryRun: false, originalityScore: 82 });
   assert.match(rejected.reason, /82\/100/);
   assert.equal(rejected.originalityCalls, 1);
+  assertNoPublication(f);
+});
+
+
+test('Blog Codex text and dry-run pass only independent OpenAI fixture reviews and do not reuse Claude receipts', async t => {
+  const f = await setup(t);
+  const legacy = runPipeline(f, true, { textOnly: true, originalityScore: 88 });
+  assert.equal(legacy.success, true, legacy.reason);
+  const codex = runPipeline(f, true, { textOnly: true, originalityScore: 82, codex: true });
+  assert.equal(codex.success, false, 'Claude receipt cannot authorize the Codex path');
+  assert.equal(codex.originalityCalls, 1);
+  const corrected = runPipeline(f, true, { textOnly: true, originalityScore: 90, codex: true });
+  // A prior failing receipt is a real verdict and is reused for the same inputs.
+  assert.equal(corrected.success, false);
+});
+
+test('Blog Codex fixture text and dry-run pass with verified images', async t => {
+  const f = await setup(t);
+  const text = runPipeline(f, true, { textOnly: true, originalityScore: 90, codex: true });
+  assert.equal(text.success, true, text.reason);
+  const dry = runPipeline(f, true, { originalityScore: 80, codex: true });
+  assert.equal(dry.success, true, dry.reason);
+  assert.equal(dry.originalityCalls, 0);
   assertNoPublication(f);
 });

@@ -898,7 +898,8 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
   if (post.slug != null && (typeof post.slug !== 'string' || !checkSlug({ slug: { current: post.slug } }).pass)) throw new Error('Invalid slug for claims audit cache');
   const { loadStandardsFacts } = require('./contextLoader');
   const facts = loadStandardsFacts();
-  const cloud = require('../shared/config').CLOUD_ROUTINE;
+  const config = require('../shared/config');
+  const cloud = config.CLOUD_ROUTINE;
   const { claimsScreenSchema, claimsAdjudicationSchema, exactKeys, CLAIM_RULES } = require('./reviewContracts');
   const result = await (call || require('../shared/claude').claudeJSONFast)(
     CLAIMS_AUDIT_PROMPT,
@@ -929,7 +930,22 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
   const head = [claimText(post.title), claimText(post.description)].filter(Boolean);
   const cacheFile = post.slug ? path.join(cacheDir, `${post.slug}.json`) : null;
   let cleared = new Set();
-  try { if (cacheFile) cleared = new Set(JSON.parse(fs.readFileSync(cacheFile, 'utf8')).cleared); } catch { /* first audit for this slug */ }
+  // The Codex path cannot inherit an older provider's or rubric's paragraph approvals.
+  const cacheIdentity = config.BLOG_CODEX_REVIEW ? require('crypto').createHash('sha256').update(JSON.stringify({
+    scope: 'blog-claims-v1', provider: 'openai', models: [config.BLOG_REVIEW_FAST_MODEL, config.BLOG_REVIEW_MODEL],
+    screening: CLAIMS_AUDIT_PROMPT, adjudication: CLAIMS_ADJUDICATION_PROMPT,
+    schemas: [claimsScreenSchema, claimsAdjudicationSchema], facts,
+  })).digest('hex') : null;
+  const seal = payload => require('crypto').createHmac('sha256', config.OPENAI_API_KEY).update(JSON.stringify(payload)).digest('hex');
+  try {
+    if (cacheFile) {
+      const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+      if (!config.BLOG_CODEX_REVIEW && !Object.hasOwn(cached, 'identity') && !Object.hasOwn(cached, 'seal')) cleared = new Set(cached.cleared);
+      else if (config.OPENAI_API_KEY && cached.identity === cacheIdentity && Array.isArray(cached.cleared) &&
+        typeof cached.seal === 'string' && /^[a-f0-9]{64}$/.test(cached.seal) &&
+        require('crypto').timingSafeEqual(Buffer.from(cached.seal, 'hex'), Buffer.from(seal({ identity: cached.identity, cleared: cached.cleared }), 'hex'))) cleared = new Set(cached.cleared);
+    }
+  } catch { /* first audit or incompatible cache */ }
 
   const findings = []; const advisory = []; const flagged = new Set();
   for (const [index, finding] of raw.entries()) {
@@ -946,7 +962,8 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
   if (cacheFile) {
     try {
       fs.mkdirSync(cacheDir, { recursive: true });
-      fs.writeFileSync(cacheFile, JSON.stringify({ cleared: [...new Set([...cleared, ...paragraphs.filter((p) => !flagged.has(p.hash)).map((p) => p.hash)])] }));
+      const payload = { ...(config.BLOG_CODEX_REVIEW ? { identity: cacheIdentity } : {}), cleared: [...new Set([...cleared, ...paragraphs.filter((p) => !flagged.has(p.hash)).map((p) => p.hash)])] };
+      if (!config.BLOG_CODEX_REVIEW || config.OPENAI_API_KEY) fs.writeFileSync(cacheFile, JSON.stringify(config.BLOG_CODEX_REVIEW ? { ...payload, seal: seal(payload) } : payload));
     } catch { /* the cache only narrows retries; an audit without it still runs in full */ }
   }
   return { findings, advisory, review: { screeningFindings: raw, decisions } };
@@ -1002,7 +1019,7 @@ async function validateLocal(post, opts = {}) {
     findings = opts.claimsCheck.findings || [];
     add('claims-audit', opts.claimsCheck);
   } else if (requiredReview && !hasLLMKey()) {
-    add('claims-audit', { standard: 2, name: 'Claims audit', pass: false, message: 'Required Claude review unavailable: configure CLAUDE_API_KEY' });
+    add('claims-audit', { standard: 2, name: 'Claims audit', pass: false, message: require('../shared/config').BLOG_CODEX_REVIEW ? 'Required OpenAI review unavailable: configure OPENAI_API_KEY' : 'Required Claude review unavailable: configure CLAUDE_API_KEY' });
   } else if (!requiredReview && (opts.claimsAudit === false || !hasLLMKey())) {
     add('claims-audit', { standard: 2, name: 'Claims audit', pass: true, skipped: true, message: 'Skipped — no model key configured, so invented names and statistics were not checked' });
   } else {

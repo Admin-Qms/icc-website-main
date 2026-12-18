@@ -14,12 +14,23 @@ const CLAUDE_API_KEY = process.env.CLAUDE_API_KEY || "";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
 const CLOUD_ROUTINE = process.env.ICC_CLOUD_ROUTINE === '1';
+// Opt-in is meaningful only inside the Blog CLI or the Blog wrapper's status check.
+const BLOG_CODEX_REVIEW = CLOUD_ROUTINE && process.env.ICC_BLOG_CODEX_REVIEW === '1' &&
+  ((path.basename(process.argv[1] || '') === 'pm.js' && process.argv[2] === 'blog') ||
+   (path.basename(process.argv[1] || '') === 'provider-status.js' && process.env.ICC_ROUTINE_KIND === 'blog'));
+const BLOG_REVIEW_MODEL = process.env.ICC_BLOG_REVIEW_MODEL || 'gpt-6-luna';
+const BLOG_REVIEW_FAST_MODEL = process.env.ICC_BLOG_REVIEW_FAST_MODEL || 'gpt-6-luna';
+const BLOG_AUTHOR_MODEL = process.env.ICC_BLOG_AUTHOR_MODEL || 'gpt-6.1-terra';
+if (BLOG_CODEX_REVIEW && (!BLOG_REVIEW_MODEL.trim() || !BLOG_REVIEW_FAST_MODEL.trim() ||
+    [BLOG_REVIEW_MODEL, BLOG_REVIEW_FAST_MODEL].some(m => m.trim().toLowerCase() === BLOG_AUTHOR_MODEL.trim().toLowerCase()))) {
+  throw new Error('Blog reviewer models must be distinct from the session author model');
+}
 
 // Which APIs answer the text calls, tried in order: LLM_PROVIDERS=openai,gemini falls back
 // to Gemini when OpenAI fails. The older single LLM_PROVIDER still works; with neither set,
 // use whichever key is present.
 const LLM_PROVIDERS = (
-  CLOUD_ROUTINE ? 'claude' : process.env.LLM_PROVIDERS || process.env.LLM_PROVIDER || (CLAUDE_API_KEY ? "claude" : GEMINI_API_KEY ? "gemini" : "claude")
+  CLOUD_ROUTINE ? (BLOG_CODEX_REVIEW ? 'openai' : 'claude') : process.env.LLM_PROVIDERS || process.env.LLM_PROVIDER || (CLAUDE_API_KEY ? "claude" : GEMINI_API_KEY ? "gemini" : "claude")
 ).split(",").map((p) => p.trim().toLowerCase()).filter(Boolean);
 const LLM_PROVIDER = LLM_PROVIDERS[0];
 
@@ -38,6 +49,9 @@ module.exports = {
 
   LLM_PROVIDER,
   CLOUD_ROUTINE,
+  BLOG_CODEX_REVIEW,
+  BLOG_REVIEW_MODEL,
+  BLOG_REVIEW_FAST_MODEL,
   LLM_PROVIDERS,
   CLAUDE_API_KEY,
   CLAUDE_MODEL: "claude-sonnet-4-6",

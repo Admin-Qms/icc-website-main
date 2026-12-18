@@ -12,6 +12,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
 ROUTINE_KIND=blog
+export ICC_ROUTINE_KIND=blog
 source team/scripts/routine-common.sh
 
 status() { echo; echo "$*"; }
