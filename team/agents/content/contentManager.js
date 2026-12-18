@@ -647,7 +647,10 @@ const ARTICLE_STRUCTURES = {
 
 async function prepareBrief(options = {}) {
   const { force = false } = options;
+  const native = Object.hasOwn(options, 'nativeProposal');
+  if (native && (force || !require('./sessionImages').sessionMode())) throw new Error('Native brief requires the current managed Cloud slot without --force');
   const date = todayLocal();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Current Toronto slot is unavailable');
   ensureDirs();
   log("contentManager", "brief", "preparing a brief for a session-written article");
 
@@ -665,13 +668,18 @@ async function prepareBrief(options = {}) {
     for (const entry of fs.readdirSync(sessionDrafts, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       const folder = path.join(sessionDrafts, entry.name); const draftPath = path.join(folder, 'draft.json');
-      if (!fs.existsSync(draftPath)) continue;
+      if (!fs.existsSync(draftPath)) {
+        if (native && entry.name.startsWith(`${date}-`)) throw new Error(`An incomplete managed assignment exists for ${date}`);
+        continue;
+      }
       const draft = JSON.parse(fs.readFileSync(draftPath, 'utf8'));
       if (draft.slotDate && draft.slotDate < date && !publishedSlots.has(draft.slotDate)) missedSlots.push(draft.slotDate);
       if (draft.slotDate === date) {
         if (hasPlatformTopicIntent(draft.primaryKeyword) && isPlatformFirstTitle(draft.title)) {
+          if (native && resumed) throw new Error(`Multiple managed assignments exist for ${date}`);
           resumed = { success: true, resumed: true, folder, draftPath, briefPath: path.join(folder, 'brief.md'), title: draft.title, primaryKeyword: draft.primaryKeyword, slug: draft.slug, articleType: draft.articleType };
         } else {
+          if (native) throw new Error(`A conflicting managed assignment already exists for ${date}`);
           log('contentManager', 'brief', `Retained standards-first draft for ${date}; selecting a software or automation assignment for this slot.`);
         }
       }
@@ -681,7 +689,16 @@ async function prepareBrief(options = {}) {
   if (missedSlots.length) log('contentManager', 'brief', `Missed Toronto slots retained, never backdated: ${missedSlots.join(', ')}`);
   if (resumed) return { ...resumed, missedSlots };
 
-  const keywordBrief = await keywordResearcher.pickKeyword();
+  const keywordBrief = await keywordResearcher.pickKeyword(native ? { nativeProposal: options.nativeProposal } : {});
+  if (native && fs.existsSync(sessionDrafts)) {
+    for (const entry of fs.readdirSync(sessionDrafts, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const saved = path.join(sessionDrafts, entry.name, 'draft.json');
+      if (!fs.existsSync(saved)) continue;
+      const draft = JSON.parse(fs.readFileSync(saved, 'utf8'));
+      if (draft.slug === keywordBrief.slug) throw new Error('A managed assignment already uses this slug');
+    }
+  }
   const context = await contextLoader.loadContext(keywordBrief);
   try {
     context.diversityBrief = await contextLoader.loadDiversityBrief();
@@ -691,7 +708,8 @@ async function prepareBrief(options = {}) {
 
   const slug = keywordBrief.slug || slugify(keywordBrief.title);
   const folder = require('./sessionImages').sessionMode() ? path.join(sessionDrafts, `${date}-${slug}`) : path.join(path.resolve(__dirname, "../.."), "drafts", `${date}-${slug}`);
-  fs.mkdirSync(folder, { recursive: true });
+  if (native) fs.mkdirSync(folder); // never overwrite an existing folder or assignment
+  else fs.mkdirSync(folder, { recursive: true });
 
   const rules = articleWriter.loadWritingRules();
   const type = keywordBrief.articleType || "deep-guide";
