@@ -58,11 +58,12 @@ export const ANTHONY_MANNELLA: Person = {
   // ndtconsultant.ca/about/), checked 2026-10-15 and confirmed for this site
   // by the Owner the same day.
   experience:
-    "More than 30 years in manufacturing, as a production and maintenance manager, quality manager, quality engineer, supplier quality engineer and internal auditor.",
+    "More than 30 years in manufacturing, as a production and maintenance manager, quality manager, quality engineer, supplier quality engineer and internal auditor. He has helped more than 70 companies through certification.",
   credentials: [
     "Exemplar Global certified lead auditor for ISO 9001, ISO 13485, IATF 16949 and AS9100",
     "ISO 26262 functional safety engineer certification",
     "Lean Six Sigma Black Belt",
+    "BSc in Metallurgy and Materials Science",
   ],
   // From his Exemplar Global lead auditor credential above.
   standards: ["ISO 9001", "ISO 13485", "IATF 16949", "AS9100"],

@@ -74,6 +74,11 @@ const copy: PageCopy = {
   ],
   faqs: [
     {
+      question: "How much performance data should a site prepare for its first IATF 16949 audit?",
+      answer:
+        "Plan to have 12 months of manufacturing performance data ready for Stage 1 of first-time certification. Confirm the evidence required for your site with an IATF-recognized certification body, especially if the site has a shorter operating history. After certification, keep collecting performance data for surveillance audits. See the [IATF Rules 6th Edition Q&A](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2024/10/Rules-6th_Q-and-A_31-July-2024.pdf#page=190).",
+    },
+    {
       question: "Do you need ISO 9001 certification before IATF 16949?",
       answer:
         "Not as a separate certificate. IATF 16949 is implemented together with ISO 9001:2015, so the IATF 16949 certification audit covers the ISO 9001 requirements as well as the automotive ones. Many plants do start with ISO 9001 because it puts the basic system in place, but there is no rule that you hold an ISO 9001 certificate first.",

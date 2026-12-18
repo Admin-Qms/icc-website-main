@@ -16,11 +16,13 @@ Goal: when a manufacturer asks Google AI Mode, AI Overviews, Gemini, ChatGPT or 
 
 ### 2a. Google Business Profile and reviews
 
+Anthony confirmed that he manages the existing Google Business Profile. He already asks for reviews and plans to renew that effort while the work is fresh for clients. He can update the BBB description and will check whether he can add the updated site link. The public Google Business Profile URL is still needed.
+
 Text, categories and the review request email are in `docs/marketing/listing-kit.md`. When the profile is verified, send its public URL so it can be added to `SITE.profiles` in `lib/site.ts`; that feeds the `sameAs` link Google uses to connect the profile to the website.
 
 ### 2b. Expert profiles
 
-AI answers trust named people with checkable credentials. Only Anthony Mannella has a profile today (`lib/people.ts`). For each domain expert or project manager who should appear, send exactly what their own published bio or certificate says (nothing is added that cannot be checked):
+Additional profiles are optional. Their purpose is to show prospective clients who would support their standard or onboarding and to give them a public reference for that person’s qualifications. Anthony’s profile can stand on its own. Only Anthony Mannella has a profile today (`lib/people.ts`). For each domain expert or project manager who should appear, send exactly what their own published bio or certificate says (nothing is added that cannot be checked):
 
 | Field | Example of what to send |
 |---|---|
@@ -36,7 +38,17 @@ Once received, each gets a page at `/about/<name>/` with Person data. Setting `s
 
 ## Phase 3: ongoing
 
-### 3a. First-hand findings nobody else has (biggest single lift)
+### 3a. First-hand audit observations
+
+Anthony reported three recurring themes. The ISO 9001 service page summarizes them as qualitative observations.
+
+| ISO 9001:2015 clauses | Recurring issue | Cause Anthony described |
+|---|---|---|
+| 7.2 and 7.3, with 7.1.2 relevant to staffing | Training is informal and competence is poorly documented | Turnover and unclear job-specific training needs |
+| 8.7 and 10.2 | Nonconformities go undocumented and lessons rarely lead to corrective action | Staff lack training in the reporting process and root-cause analysis |
+| 8.4 | Supplier approval prioritizes price and delivery with limited quality assessment | Supplier qualification lacks a defined process and quality criteria |
+
+A findings report still needs a defined audit sample, dates and supporting records for any frequency or verified corrective-action claims. Anthony asked to leave certification-body names blank.
 
 AI engines cite original sources over rewrites. Planned article: "The most common nonconformities found in ISO 9001 and IATF 16949 audits", signed by the lead auditor who supplies the data. It can only be published from real, anonymized audit records. Fill this sheet from the last 12-24 months of audits (no client names):
 

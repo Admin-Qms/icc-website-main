@@ -102,6 +102,11 @@ const copy: PageCopy = {
   ],
   faqs: [
     {
+      question: "What ISO 9001 audit problems should manufacturers check first?",
+      answer:
+        "Anthony Mannella, an Exemplar Global certified lead auditor, frequently sees three issues in manufacturers: gaps in job-specific training and competence records, nonconforming outputs that go undocumented or never lead to corrective action, and suppliers approved on price and delivery without assessing quality. In ISO 9001:2015 these relate to clauses 7.2 and 7.3, 8.7 and 10.2, and 8.4 respectively. Start by defining training and competence checks for each role, showing staff how to record defects and investigate their causes, and including quality criteria in supplier approval.",
+    },
+    {
       question: "Is ISO 9001 certification mandatory in Canada?",
       answer:
         "No. For most businesses, no Canadian law requires ISO 9001 certification. It becomes a requirement through contracts: a customer, prime contractor or tender may make it a condition of doing business. Once a customer writes it into a supplier agreement, it is effectively mandatory for that relationship, so many companies pursue it when a key account asks rather than waiting to lose the work.",
