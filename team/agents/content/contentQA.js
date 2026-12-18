@@ -901,8 +901,38 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
   const config = require('../shared/config');
   const cloud = config.CLOUD_ROUTINE;
   const { claimsScreenSchema, claimsAdjudicationSchema, exactKeys, CLAIM_RULES } = require('./reviewContracts');
+  const crypto = require('crypto');
+  // Codex reviews every supplied field. Fixed metadata is not exempt from a
+  // current finding merely because the writer cannot change it.
+  const screenPrompt = config.BLOG_CODEX_REVIEW ? CLAIMS_AUDIT_PROMPT.replace(
+    'TITLE and META DESCRIPTION are fixed by the publisher and shown for context only: report text from DRAFT, copied exactly.',
+    'Review TITLE, META DESCRIPTION and DRAFT. Report offending text from any of them, copied exactly.'
+  ) : CLAIMS_AUDIT_PROMPT;
+  const adjudicationPrompt = config.BLOG_CODEX_REVIEW ? CLAIMS_ADJUDICATION_PROMPT.replace(
+    'TITLE and META DESCRIPTION are fixed by the publisher and shown for context only: report text from DRAFT, copied exactly.',
+    'Review TITLE, META DESCRIPTION and DRAFT. Report offending text from any of them, copied exactly.'
+  ) : CLAIMS_ADJUDICATION_PROMPT;
+  const cacheFile = post.slug ? path.join(cacheDir, `${post.slug}.json`) : null;
+  const receiptIdentity = config.BLOG_CODEX_REVIEW ? crypto.createHash('sha256').update(JSON.stringify({
+    scope: 'blog-claims-exact-pass-v2', slug: post.slug, title: post.title, description: post.description,
+    body: post.body, facts, provider: 'openai', models: [config.BLOG_REVIEW_FAST_MODEL, config.BLOG_REVIEW_MODEL],
+    screening: screenPrompt, adjudication: adjudicationPrompt, schemas: [claimsScreenSchema, claimsAdjudicationSchema],
+  })).digest('hex') : null;
+  const seal = payload => crypto.createHmac('sha256', config.OPENAI_API_KEY).update(JSON.stringify(payload)).digest('hex');
+  if (config.BLOG_CODEX_REVIEW && config.OPENAI_API_KEY && cacheFile) {
+    try {
+      const saved = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+      const payload = { version: 2, identity: receiptIdentity, pass: true, result: saved.result };
+      if (exactKeys(saved, ['version', 'identity', 'pass', 'result', 'seal']) && saved.version === 2 &&
+          saved.identity === receiptIdentity && saved.pass === true && saved.result &&
+          Array.isArray(saved.result.findings) && saved.result.findings.length === 0 &&
+          Array.isArray(saved.result.advisory) && saved.result.review &&
+          typeof saved.seal === 'string' && /^[a-f0-9]{64}$/.test(saved.seal) &&
+          crypto.timingSafeEqual(Buffer.from(saved.seal, 'hex'), Buffer.from(seal(payload), 'hex'))) return saved.result;
+    } catch { /* absent, malformed or incompatible receipt requires review */ }
+  }
   const result = await (call || require('../shared/claude').claudeJSONFast)(
-    CLAIMS_AUDIT_PROMPT,
+    screenPrompt,
     `${facts ? `${facts}\n\nFor rule 6, treat this table as correct even where it differs from what you remember: a draft that calls a superseded edition "current" is a violation.\n\n` : ''}TITLE: ${post.title}\nMETA DESCRIPTION: ${post.description}\n\nDRAFT:\n${post.body}`,
     4096, ...(cloud ? [{ schema: claimsScreenSchema }] : [])
   );
@@ -912,7 +942,7 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
   let decisions = [];
   if (raw.length) {
     const resolution = await (adjudicate || require('../shared/claude').claudeJSON)(
-      CLAIMS_ADJUDICATION_PROMPT,
+      adjudicationPrompt,
       JSON.stringify({ standardsFacts: facts, title: post.title, metaDescription: post.description,
         draft: post.body, screeningFindings: raw.map((finding, index) => ({ ...finding, index })) }),
       4096, ...(cloud ? [{ schema: claimsAdjudicationSchema }] : [])
@@ -928,24 +958,15 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
   }
   const paragraphs = claimParagraphs(post.body);
   const head = [claimText(post.title), claimText(post.description)].filter(Boolean);
-  const cacheFile = post.slug ? path.join(cacheDir, `${post.slug}.json`) : null;
   let cleared = new Set();
-  // The Codex path cannot inherit an older provider's or rubric's paragraph approvals.
-  const cacheIdentity = config.BLOG_CODEX_REVIEW ? require('crypto').createHash('sha256').update(JSON.stringify({
-    scope: 'blog-claims-v1', provider: 'openai', models: [config.BLOG_REVIEW_FAST_MODEL, config.BLOG_REVIEW_MODEL],
-    screening: CLAIMS_AUDIT_PROMPT, adjudication: CLAIMS_ADJUDICATION_PROMPT,
-    schemas: [claimsScreenSchema, claimsAdjudicationSchema], facts,
-  })).digest('hex') : null;
-  const seal = payload => require('crypto').createHmac('sha256', config.OPENAI_API_KEY).update(JSON.stringify(payload)).digest('hex');
-  try {
-    if (cacheFile) {
-      const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-      if (!config.BLOG_CODEX_REVIEW && !Object.hasOwn(cached, 'identity') && !Object.hasOwn(cached, 'seal')) cleared = new Set(cached.cleared);
-      else if (config.OPENAI_API_KEY && cached.identity === cacheIdentity && Array.isArray(cached.cleared) &&
-        typeof cached.seal === 'string' && /^[a-f0-9]{64}$/.test(cached.seal) &&
-        require('crypto').timingSafeEqual(Buffer.from(cached.seal, 'hex'), Buffer.from(seal({ identity: cached.identity, cleared: cached.cleared }), 'hex'))) cleared = new Set(cached.cleared);
-    }
-  } catch { /* first audit or incompatible cache */ }
+  if (!config.BLOG_CODEX_REVIEW) {
+    try {
+      if (cacheFile) {
+        const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+        if (!Object.hasOwn(cached, 'identity') && !Object.hasOwn(cached, 'seal')) cleared = new Set(cached.cleared);
+      }
+    } catch { /* no legacy cache */ }
+  }
 
   const findings = []; const advisory = []; const flagged = new Set();
   for (const [index, finding] of raw.entries()) {
@@ -955,18 +976,29 @@ async function auditClaims(post, { call, adjudicate, cacheDir = CLAIMS_CACHE_DIR
     }
     const needle = claimText(finding.text).split(/\.\.\.|…/).sort((a, b) => b.length - a.length)[0].trim();
     const where = needle && (paragraphs.find((p) => p.text.includes(needle)) || paragraphs.find((p) => p.text.includes(needle.slice(0, 60))));
-    if (!where && needle && head.some((h) => h.includes(needle) || needle.includes(h))) advisory.push({ ...finding, note: 'fixed title or meta description' });
-    else if (where && cleared.has(where.hash) && decisions[index]?.verdict !== 'uncertain') advisory.push({ ...finding, note: 'paragraph passed an earlier audit unchanged' });
+    if (!config.BLOG_CODEX_REVIEW && !where && needle && head.some((h) => h.includes(needle) || needle.includes(h))) advisory.push({ ...finding, note: 'fixed title or meta description' });
+    else if (!config.BLOG_CODEX_REVIEW && where && cleared.has(where.hash) && decisions[index]?.verdict !== 'uncertain') advisory.push({ ...finding, note: 'paragraph passed an earlier audit unchanged' });
     else { findings.push(finding); if (where) flagged.add(where.hash); }
   }
+  const auditResult = { findings, advisory, review: { screeningFindings: raw, decisions } };
   if (cacheFile) {
     try {
       fs.mkdirSync(cacheDir, { recursive: true });
-      const payload = { ...(config.BLOG_CODEX_REVIEW ? { identity: cacheIdentity } : {}), cleared: [...new Set([...cleared, ...paragraphs.filter((p) => !flagged.has(p.hash)).map((p) => p.hash)])] };
-      if (!config.BLOG_CODEX_REVIEW || config.OPENAI_API_KEY) fs.writeFileSync(cacheFile, JSON.stringify(config.BLOG_CODEX_REVIEW ? { ...payload, seal: seal(payload) } : payload));
-    } catch { /* the cache only narrows retries; an audit without it still runs in full */ }
+      if (config.BLOG_CODEX_REVIEW) {
+        if (config.OPENAI_API_KEY && findings.length === 0) {
+          const payload = { version: 2, identity: receiptIdentity, pass: true, result: auditResult };
+          fs.writeFileSync(cacheFile, JSON.stringify({ ...payload, seal: seal(payload) }), { mode: 0o600 });
+        } else {
+          // A rejected or unsealable review must not leave a previous pass reusable.
+          fs.rmSync(cacheFile, { force: true });
+        }
+      } else {
+        const payload = { cleared: [...new Set([...cleared, ...paragraphs.filter((p) => !flagged.has(p.hash)).map((p) => p.hash)])] };
+        fs.writeFileSync(cacheFile, JSON.stringify(payload));
+      }
+    } catch { /* a receipt is optional; the next attempt reviews again */ }
   }
-  return { findings, advisory, review: { screeningFindings: raw, decisions } };
+  return auditResult;
 }
 
 function countBannedPhrases(body) {
