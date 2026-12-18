@@ -70,7 +70,7 @@ A common mistake is to schedule verification solely because a calendar interval 
 
 Collect evidence after implementation and compare it with the issue and the intended outcome. An inspection result can show a measured condition on the work examined; it should not be presented as proof about every future job. A reviewer needs the context, including which work was checked and whether the method was appropriate.
 
-The Hamilton example turns on whether the affected work has run under conditions relevant to the fixture change. If it has not, the quality manager can record that the action was implemented while the effectiveness decision remains open. If it has, the reviewer can examine the agreed result and decide whether further investigation is needed.
+**Illustrative example:** The Hamilton shop checks whether the affected work has run under conditions relevant to the fixture change. If it has not, the quality manager can record that the action was implemented while the effectiveness decision remains open. If it has, the reviewer can examine the agreed result and decide whether further investigation is needed.
 
 **A task marked complete is not the same as a verified outcome.** Review the implementation record separately from the evidence of effectiveness. Check whether the evidence is identifiable, whether it relates to the affected process and whether it answers the question in the plan.
 
