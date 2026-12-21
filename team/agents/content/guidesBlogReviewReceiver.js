@@ -17,10 +17,11 @@ function makeReceiver({ exchange, context, pins }) {
     validateReviewContext(input,context(input));
     return { revision:message.revision, inputHash:digest(input), input };
   }
-  function respond({request,receipt,expectedParent,expiresAt}) {
+  function respond({request,receipt,expectedParent,expiresAt,saveOutcome}) {
     const current=receive();
     if (!request || current.revision!==request.revision || current.inputHash!==request.inputHash) throw Error('Request changed');
     if (receipt?.verdict?.trace?.reviewer!==GUIDES_ID || !verifyEnvelope({envelope:receipt,expectedInput:current.input,pinnedPublicKey:pins.publicKey})) throw Error('Signed receipt mismatch');
+    if (saveOutcome) saveOutcome(current,receipt);
     const check=receive();
     if (check.revision!==current.revision || check.inputHash!==current.inputHash) throw Error('Request changed');
     return exchange.publish({...pins.publish,type:'response',requestHash:current.inputHash,payload:receipt,expectedParent,expiresAt});
