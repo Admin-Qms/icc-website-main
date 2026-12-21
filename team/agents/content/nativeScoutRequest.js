@@ -1,7 +1,6 @@
 'use strict';
 
-// This registry is deliberately empty until a separately administered reviewer
-// public key is pinned in a reviewed release. No environment/file override.
+// The independent reviewer public key is pinned in this release.
 const REVIEWERS = Object.freeze({ "icc-guides-reviewer-38aef630-v1": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUUGz5pjPfy+Mfp+cFpSsnWhPSXCHIRTTdGYZ1joPJWg=\n-----END PUBLIC KEY-----\n" });
 const fs = require('node:fs');
 const crypto = require('node:crypto');
@@ -16,6 +15,8 @@ function checked(cmd, args) {
 
 function liveContext({ requirePublication = false } = {}) {
   if (process.env.ICC_CLOUD_ROUTINE !== '1') throw new Error('native Scout requires ICC_CLOUD_ROUTINE=1');
+  if (process.env.GUIDE_QUEUE_PATH || process.env.GUIDE_CONTENT_DIR) throw new Error('native Scout requires canonical guide paths');
+  if (checked('git', ['ls-files', '--others', '--exclude-standard', '--', 'content/guides']).length) throw new Error('untracked guide content');
   // This checks the current remote lease owner and expiry; do not expose its token.
   checked(process.execPath, ['team/scripts/routine-state.js', 'assert-lock', '--kind', 'scout']);
   if (requirePublication) checked(process.execPath, ['team/scripts/routine-state.js', 'assert-lock', '--kind', 'publish']);

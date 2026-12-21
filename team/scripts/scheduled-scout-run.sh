@@ -81,7 +81,9 @@ case "${1:-}" in
     publication_clean_index
     git add -- "${FILES[@]}"
     git "${GIT_ID[@]}" commit -q -m "Topic scout: $summary"
+    native_commit="$(git rev-parse HEAD)"
     git pull --no-rebase -q origin main
+    [ "$(git rev-parse HEAD)" = "$native_commit" ] || fail
     assert_routine
     node team/scripts/routine-state.js assert-lock --kind publish
     node team/scripts/publication-scope.js check "${FILES[@]}"
