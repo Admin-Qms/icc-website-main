@@ -1,5 +1,6 @@
 const { test } = require('node:test'); const assert = require('node:assert/strict');
 const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const SCRIPTS = path.resolve(__dirname, '../scripts');
 const env = { ...process.env, ICC_CLOUD_ROUTINE: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_TERMINAL_PROMPT: '0', GIT_AUTHOR_NAME: 'Acceptance fixture', GIT_AUTHOR_EMAIL: 'fixture@example.invalid', GIT_COMMITTER_NAME: 'Acceptance fixture', GIT_COMMITTER_EMAIL: 'fixture@example.invalid' };
@@ -24,6 +25,25 @@ function changeRemoteLease(f, kind, change) {
   Object.assign(leases[kind], change); fs.writeFileSync(file, JSON.stringify(leases));
   git(editor, 'add', 'leases.json'); git(editor, 'commit', '-qm', 'external ownership change'); git(editor, 'push', '-q', 'origin', 'icc-routine-locks');
 }
+test('new lease stores only its digest and a legacy owner can safely finish', t => {
+  const f = setup(t);
+  const local = JSON.parse(fs.readFileSync(path.join(f.clone, '.git/icc-blog-lease.json')));
+  let leases = JSON.parse(git(f.origin, 'show', 'icc-routine-locks:leases.json'));
+  assert.equal(leases.blog.token, undefined);
+  assert.equal(leases.blog.tokenHash, crypto.createHash('sha256').update(local.token).digest('hex'));
+  f.success('assert-lock', 'blog');
+  const second = path.join(f.root, 'other'); git(f.root, 'clone', '-q', f.origin, second);
+  const attempt = execute(second, process.execPath, ['team/scripts/routine-state.js', 'acquire', '--kind', 'blog']);
+  assert.notEqual(attempt.status, 0);
+  f.success('push', 'blog');
+  const editor = path.join(f.root, 'legacy-editor'); git(f.root, 'clone', '-q', '--branch', 'icc-routine-locks', f.origin, editor);
+  const file = path.join(editor, 'leases.json'); leases = JSON.parse(fs.readFileSync(file));
+  delete leases.blog.tokenHash; leases.blog.token = local.token; fs.writeFileSync(file, JSON.stringify(leases));
+  git(editor, 'add', 'leases.json'); git(editor, 'commit', '-qm', 'legacy fixture'); git(editor, 'push', '-q', 'origin', 'icc-routine-locks');
+  f.success('assert-lock', 'blog'); f.success('release', 'blog'); f.success('release', 'publish');
+  leases = JSON.parse(git(f.origin, 'show', 'icc-routine-locks:leases.json'));
+  assert.equal(leases.blog, undefined); assert.equal(leases.publish, undefined);
+});
 test('an owned blog publication pushes main and a fresh lease fence together', t => {
   const f = setup(t); const beforeLease = git(f.origin, 'rev-parse', 'icc-routine-locks'); const head = git(f.clone, 'rev-parse', 'HEAD');
   f.success('push', 'blog');
