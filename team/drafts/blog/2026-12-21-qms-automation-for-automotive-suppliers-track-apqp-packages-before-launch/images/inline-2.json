@@ -1,0 +1,20 @@
+{
+  "id": "inline-2",
+  "width": 1200,
+  "height": 675,
+  "sha256": "2f5a91b3b01fd2d26ece00bca25682364addd0e909e363cc9a59941491154bf9",
+  "source": "codex",
+  "sourceId": "fa1478cd390bff0db78978b3b8a7cd0bfc45871a381a4668c53561c479502f09",
+  "inputHash": "fa1478cd390bff0db78978b3b8a7cd0bfc45871a381a4668c53561c479502f09",
+  "alt": "a manufacturing quality technician in safety glasses and protective workwear examines a production sample beside a guarded workstation",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "56c459596f970050ec2a4508875b7297f70e884b4d21316a5163857316dafa5e",
+  "request": {
+    "id": "inline-2",
+    "scene": "a manufacturing quality technician in safety glasses and protective workwear examines a production sample beside a guarded workstation",
+    "kind": "inline",
+    "alt": "a manufacturing quality technician in safety glasses and protective workwear examines a production sample beside a guarded workstation",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nMid-shot of the task itself: hands, tool and part fill the frame, the background softly out of focus.\nScene: a manufacturing quality technician in safety glasses and protective workwear examines a production sample beside a guarded workstation.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-21T16:33:51.863Z"
+}

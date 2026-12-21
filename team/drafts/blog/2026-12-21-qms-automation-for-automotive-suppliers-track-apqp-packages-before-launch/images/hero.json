@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "width": 1200,
+  "height": 675,
+  "sha256": "dddcd5be4ba141d977cb4e5752321b9a0f7a90fe68c3196962d9f26fd3abd163",
+  "source": "codex",
+  "sourceId": "f80b0c26876c3937457800c2c4e1638bf4aefdead6439f8d8889d8deeab12d00",
+  "inputHash": "f80b0c26876c3937457800c2c4e1638bf4aefdead6439f8d8889d8deeab12d00",
+  "alt": "QMS Automation for Automotive Suppliers: Track APQP Packages Before Launch",
+  "licenseUrl": "https://openai.com/policies/terms-of-use/",
+  "requestHash": "e1d21bee350b807365bd4766ceb638789049330063e2a812edce84a1b68fb37d",
+  "request": {
+    "id": "hero",
+    "scene": "Industrial quality work related to qms automation for automotive suppliers",
+    "kind": "hero",
+    "alt": "QMS Automation for Automotive Suppliers: Track APQP Packages Before Launch",
+    "prompt": "Photorealistic editorial photograph for a manufacturing trade publication. Modern North American manufacturing interior: clean floor, organized workstations, real machinery. Natural daylight from high windows mixed with even overhead lighting. Palette: steel gray and navy blue machinery and workwear with muted safety-orange accents; no saturated reds or greens, no dramatic color grading, no HDR. 35 mm lens at eye level, shallow depth of field, slight film grain, true-to-life color. People wear real PPE (safety glasses, high-visibility vest, gloves) and are shown mid-task, never posed, never looking at the camera, no close-up faces.\nWide establishing shot of the whole work area, the subject in the middle distance, room to crop to 16:9.\nScene: Industrial quality work related to qms automation for automotive suppliers.\nAvoid: offices, boardrooms, desks, meetings, laptops as the subject, stock-photo smiles, text, logos, signage, labels or watermarks of any kind."
+  },
+  "importedAt": "2026-12-21T16:30:56.583Z"
+}
