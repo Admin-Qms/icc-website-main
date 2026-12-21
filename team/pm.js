@@ -849,6 +849,7 @@ blogCmd
     const contentManager = require("./agents/content/contentManager");
     const options = { force: opts.force };
     if (opts.nativeProposal !== undefined) {
+      if (process.env.ICC_BLOG_NATIVE_REVIEW !== '1' || process.env.ICC_CLOUD_ROUTINE !== '1') throw new Error('Native proposal requires native Blog Cloud mode');
       const fs = require('fs');
       const stat = fs.lstatSync(opts.nativeProposal);
       if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('Native proposal must be a regular JSON file');

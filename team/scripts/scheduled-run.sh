@@ -26,7 +26,12 @@ case "${1:-}" in
     npm ci --no-audit --no-fund
     node team/scripts/provider-status.js >&2
     if cloud_run; then routine_state restore; fi
-    out="$(node team/pm.js blog brief 2>&1 | tee /dev/stderr | tail -n 20)" || true
+    brief_args=(blog brief)
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
+      if [ "$#" -gt 2 ]; then echo 'usage: scheduled-run.sh prepare [native-proposal.json]' >&2; release_routine; exit 1; fi
+      if [ "$#" -eq 2 ]; then brief_args+=(--native-proposal "$2"); fi
+    elif [ "$#" -gt 1 ]; then echo 'Native proposal requires native Blog mode' >&2; release_routine; exit 1; fi
+    out="$(node team/pm.js "${brief_args[@]}" 2>&1 | tee /dev/stderr | tail -n 20)" || true
     folder="$(printf '%s\n' "$out" | sed -n 's/^BRIEF //p' | tail -n 1)"
     if [ -n "$folder" ]; then
       if cloud_run; then routine_state save >/dev/null; fi

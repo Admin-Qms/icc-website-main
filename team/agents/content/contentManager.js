@@ -654,8 +654,9 @@ const ARTICLE_STRUCTURES = {
 
 async function prepareBrief(options = {}) {
   const { force = false } = options;
-  const native = Object.hasOwn(options, 'nativeProposal');
-  if (native && (force || !require('./sessionImages').sessionMode())) throw new Error('Native brief requires the current managed Cloud slot without --force');
+  const hasNativeProposal = Object.hasOwn(options, 'nativeProposal');
+  const native = process.env.ICC_BLOG_NATIVE_REVIEW === '1' || hasNativeProposal;
+  if (native && (force || process.env.ICC_CLOUD_ROUTINE !== '1' || !require('./sessionImages').sessionMode())) throw new Error('Native brief requires the current managed Cloud slot without --force');
   const date = todayLocal();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Current Toronto slot is unavailable');
   ensureDirs();
@@ -669,6 +670,10 @@ async function prepareBrief(options = {}) {
   }
 
   const sessionDrafts = process.env.BLOG_DRAFT_DIR || path.join(path.resolve(__dirname, '../..'), 'drafts', 'blog');
+  if (native) {
+    if (fs.existsSync(sessionDrafts) && (!fs.lstatSync(sessionDrafts).isDirectory() || fs.lstatSync(sessionDrafts).isSymbolicLink())) throw new Error('Unsafe managed Blog draft directory');
+    fs.mkdirSync(sessionDrafts, { recursive: true });
+  }
   const publishedSlots = new Set(listPosts().map(post => post.date));
   const missedSlots = []; let resumed;
   if (require('./sessionImages').sessionMode() && fs.existsSync(sessionDrafts)) {
@@ -695,7 +700,7 @@ async function prepareBrief(options = {}) {
 
   if (missedSlots.length) log('contentManager', 'brief', `Missed Toronto slots retained, never backdated: ${missedSlots.join(', ')}`);
   if (resumed) return { ...resumed, missedSlots };
-  if (process.env.ICC_BLOG_NATIVE_REVIEW === '1') return { success: false, reason: 'NATIVE_REVIEW_UNAVAILABLE: fresh brief is not supported in native mode' };
+  if (native && !hasNativeProposal) return { success: false, reason: 'NATIVE_PROPOSAL_REQUIRED: provide a native proposal for a fresh brief' };
 
   const keywordBrief = await keywordResearcher.pickKeyword(native ? { nativeProposal: options.nativeProposal } : {});
   if (native && fs.existsSync(sessionDrafts)) {
