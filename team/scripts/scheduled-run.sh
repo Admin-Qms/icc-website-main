@@ -17,6 +17,13 @@ source team/scripts/routine-common.sh
 
 status() { echo; echo "$*"; }
 
+# The private handoff is not enabled until recipient pins, branch permissions,
+# and unattended phase persistence have been independently verified.
+if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ] && [ "${1:-}" != release ]; then
+  echo 'UNATTENDED_BLOG_UNAVAILABLE: private handoff is not provisioned' >&2
+  exit 1
+fi
+
 case "${1:-}" in
   prepare)
     claim_routine
