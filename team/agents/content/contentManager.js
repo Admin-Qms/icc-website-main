@@ -404,7 +404,7 @@ async function publishDaily(options = {}) {
 
     // Step 11: Publish — images, then the Markdown file
     log("contentManager", "step-11", "publishing to content/blog");
-    const publishResult = publishPost(post);
+    const publishResult = publishPost(post, { nativeIntegrity: nativeRun });
 
     try {
       fs.writeFileSync(path.join(REPORTS_DIR, "content", `${date}-${slug}.md`), `# ${article.title}\n\n${article.body}`);
@@ -421,6 +421,7 @@ async function publishDaily(options = {}) {
       url: publishResult.url,
       localUrl: publishResult.localUrl,
       files: publishResult.files,
+      ...(nativeRun ? { materialized: publishResult.materialized } : {}),
       pipelineDurationMs: Date.now() - startTime,
     };
 

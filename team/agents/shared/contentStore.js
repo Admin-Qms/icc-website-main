@@ -362,7 +362,7 @@ function imageMeta(slug, file, img) {
  *                         keywords[], articleType, targetCity, body, hero, inlineImages[] }
  *                       hero / inlineImages[] items: { buffer, alt, width, height, sha256, source, ... }
  */
-function publishPost(post) {
+function publishPost(post, { nativeIntegrity = false } = {}) {
   ensureDirs();
   const { slug } = post;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
@@ -378,6 +378,10 @@ function publishPost(post) {
   const mdPath = postPath(slug);
   const wordCount = countWords(post.body);
   const inlineImages = post.inlineImages || [];
+  if (nativeIntegrity && (inlineImages.length !== 2 || inlineImages[0].file !== 'inline-1.webp' || inlineImages[1].file !== 'inline-2.webp'))
+    throw new Error('Native publication requires exactly the two approved inline images');
+  if (nativeIntegrity && [mdPath, imageDir].some(p => { try { fs.lstatSync(p); return true; } catch (e) { if (e.code === 'ENOENT') return false; throw e; } }))
+    throw new Error('Native publication target or image directory already exists');
 
   const frontmatter = {
     title: post.title,
@@ -404,20 +408,27 @@ function publishPost(post) {
       delete frontmatter[key];
   }
 
+  const markdown = matter.stringify(`\n${post.body.trim()}\n`, frontmatter);
+  const expected = nativeIntegrity ? [
+    { path: `content/blog/${slug}.md`, sha256: crypto.createHash('sha256').update(markdown).digest('hex') },
+    ...[{ file: 'hero.webp', buffer: post.hero.buffer }, ...inlineImages].map(img => ({ path: `public/images/blog/${slug}/${img.file}`, sha256: crypto.createHash('sha256').update(img.buffer).digest('hex') })),
+  ] : null;
+  let madeImageDir = false;
   try {
-    fs.mkdirSync(imageDir, { recursive: true });
-    fs.writeFileSync(path.join(imageDir, "hero.webp"), post.hero.buffer);
+    fs.mkdirSync(imageDir, { recursive: !nativeIntegrity });
+    madeImageDir = true;
+    fs.writeFileSync(path.join(imageDir, "hero.webp"), post.hero.buffer, nativeIntegrity ? { flag: 'wx' } : undefined);
     for (const img of inlineImages)
-      fs.writeFileSync(path.join(imageDir, img.file), img.buffer);
+      fs.writeFileSync(path.join(imageDir, img.file), img.buffer, nativeIntegrity ? { flag: 'wx' } : undefined);
     // "wx" fails instead of overwriting if the file appeared since the check above.
     fs.writeFileSync(
       mdPath,
-      matter.stringify(`\n${post.body.trim()}\n`, frontmatter),
+      markdown,
       { flag: "wx" },
     );
   } catch (err) {
-    fs.rmSync(imageDir, { recursive: true, force: true });
-    if (err.code !== "EEXIST") fs.rmSync(mdPath, { force: true });
+    if (!nativeIntegrity || madeImageDir) fs.rmSync(imageDir, { recursive: true, force: true });
+    if (!nativeIntegrity && err.code !== "EEXIST") fs.rmSync(mdPath, { force: true });
     throw err;
   }
 
@@ -441,6 +452,7 @@ function publishPost(post) {
     localUrl: `/blog/${slug}`,
     wordCount,
     readTime: frontmatter.readTime,
+    ...(nativeIntegrity ? { materialized: { version: 1, slug, files: expected } } : {}),
     files: [
       mdPath,
       path.join(imageDir, "hero.webp"),

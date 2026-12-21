@@ -52,10 +52,20 @@ case "${1:-}" in
 
   publish)
     publication_clean_index
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then git diff --quiet || { echo 'Tracked worktree changed' >&2; exit 1; }; fi
     claim_publication
     git pull --no-rebase -q origin main
     draft="${2:?usage: scheduled-run.sh publish <draft.json>}"
-    if ! node team/pm.js blog publish --fixture "$draft"; then
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
+      node team/scripts/native-blog-output.js preflight "$draft"
+      native_tmp="$(mktemp -d)"
+      trap 'rm -rf "$native_tmp"; release_publication' EXIT
+      if ! node team/pm.js blog publish --fixture "$draft" --native-output-receipt "$native_tmp/materialized.json"; then
+        status "PIPELINE_FAILED"
+        exit 1
+      fi
+      node team/scripts/native-blog-output.js verify "$draft" "$native_tmp/materialized.json"
+    elif ! node team/pm.js blog publish --fixture "$draft"; then
       status "PIPELINE_FAILED"
       exit 1
     fi
@@ -74,7 +84,9 @@ case "${1:-}" in
     slug="$(node -e 'const d=require(require("path").resolve(process.argv[1]));if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug||""))throw new Error("Managed blog slug required");process.stdout.write(d.slug)' "$draft")"
     FILES=("content/blog/$slug.md" "public/images/blog/$slug")
     publication_clean_index
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js verify "$draft" "$native_tmp/materialized.json"; fi
     git add -- "${FILES[@]}"
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js verify-staged "$draft" "$native_tmp/materialized.json"; fi
     git -c user.name="${GIT_AUTHOR_NAME:-ICC blog pipeline}" -c user.email="${GIT_AUTHOR_EMAIL:-blog@isocertificationconsultants.ca}" \
       commit -q -m "Publish blog: $title"
     before="$(git rev-parse HEAD)"
