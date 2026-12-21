@@ -1,0 +1,33 @@
+{
+  "jobId": "20261221184208-first-use-forklift-capacity-evidence-c248e0",
+  "topicId": "first-use-forklift-capacity-evidence",
+  "sources": [
+    {
+      "id": "ccohs-forklift-maintenance",
+      "sourceType": "primary",
+      "title": "Forklift Trucks - Maintenance",
+      "publisher": "Canadian Centre for Occupational Health and Safety",
+      "url": "https://www.ccohs.ca/oshanswers/safety_haz/forklift/maintain.html",
+      "retrievedAt": "2026-12-21T18:43:00Z",
+      "supportedClaims": [
+        "CCOHS recommends that forklift maintenance inspections be performed by a trained, qualified maintenance technician.",
+        "CCOHS describes a lifting capacity inspection as determining whether the lift truck can handle the maximum load on its nameplate, and says it should be done before first use, when acquired by a new owner, and at the manufacturer's recommended frequency, at least annually.",
+        "The fact sheet identifies CSA B335-15 (R2020) as its cited edition and says it was last revised on December 19, 2024; it does not establish current requirements for every jurisdiction or truck."
+      ]
+    },
+    {
+      "id": "icc-assets",
+      "sourceType": "primary",
+      "title": "Equipment and Asset Management Software",
+      "publisher": "ISO Certification Consultants Inc.",
+      "url": "https://isocertificationconsultants.ca/solutions/calibration-maintenance/",
+      "retrievedAt": "2026-12-21T18:43:00Z",
+      "supportedClaims": [
+        "The ICC Assets page describes an equipment register, inspection checklists and programmes, and e-signatures for the person who performed and the person who reviewed an inspection.",
+        "The page describes equipment records and configuration in general; it does not verify a specific forklift lifting-capacity inspection form, comparison, approval, workflow or implementation at a particular facility.",
+        "The page says AI outputs are suggestions a person reviews before they enter a controlled record."
+      ]
+    }
+  ],
+  "capabilityIds": []
+}
