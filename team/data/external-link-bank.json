@@ -161,6 +161,14 @@
         "verified": "http",
         "addedBy": "topic-scout",
         "addedAt": "2026-11-26"
+      },
+      {
+        "url": "https://www.ccohs.ca/oshanswers/safety_haz/forklift/maintain.html",
+        "name": "CCOHS forklift maintenance",
+        "context": "First-use lifting capacity inspection by trained qualified technicians.",
+        "verified": "http",
+        "addedBy": "topic-scout",
+        "addedAt": "2026-12-21"
       }
     ],
     "general_quality": [
