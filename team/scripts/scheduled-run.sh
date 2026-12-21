@@ -19,12 +19,14 @@ status() { echo; echo "$*"; }
 
 case "${1:-}" in
   prepare)
-    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js prepare-check; fi
     claim_routine
     git fetch origin main
     git checkout -q -B main origin/main
     npm ci --prefix team --no-audit --no-fund
     npm ci --no-audit --no-fund
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
+      if ! node team/scripts/native-blog-output.js prepare-check; then release_routine; exit 1; fi
+    fi
     node team/scripts/provider-status.js >&2
     if cloud_run; then routine_state restore; fi
     out="$(node team/pm.js blog brief 2>&1 | tee /dev/stderr | tail -n 20)" || true
