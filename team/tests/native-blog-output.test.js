@@ -11,11 +11,12 @@ test('native prepare checks output after dependency installation and before rest
   const script = fs.readFileSync(path.join(source, 'team/scripts/scheduled-run.sh'), 'utf8');
   const prepare = script.split('  prepare)')[1].split('  save-state)')[0];
   const check = prepare.indexOf('node team/scripts/native-blog-output.js prepare-check');
-  for (const step of ['npm ci --prefix team', 'npm ci --no-audit', 'routine_state restore', 'node team/pm.js blog brief']) assert.notEqual(prepare.indexOf(step), -1);
+  for (const step of ['npm ci --prefix team', 'npm ci --no-audit', 'routine_state restore', 'brief_args=(blog brief)', 'node team/pm.js "${brief_args[@]}"']) assert.notEqual(prepare.indexOf(step), -1);
   assert.ok(check > prepare.indexOf('npm ci --prefix team'));
   assert.ok(check > prepare.indexOf('npm ci --no-audit'));
   assert.ok(check < prepare.indexOf('routine_state restore'));
-  assert.ok(check < prepare.indexOf('node team/pm.js blog brief'));
+  assert.ok(check < prepare.indexOf('brief_args=(blog brief)'));
+  assert.ok(check < prepare.indexOf('node team/pm.js "${brief_args[@]}"'));
   assert.match(prepare, /prepare-check; then release_routine; exit 1; fi/);
 });
 function setup(t) {
