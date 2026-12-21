@@ -7,6 +7,17 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const source = path.resolve(__dirname, '../..');
+test('native prepare checks output after dependency installation and before restore or brief', () => {
+  const script = fs.readFileSync(path.join(source, 'team/scripts/scheduled-run.sh'), 'utf8');
+  const prepare = script.split('  prepare)')[1].split('  save-state)')[0];
+  const check = prepare.indexOf('node team/scripts/native-blog-output.js prepare-check');
+  for (const step of ['npm ci --prefix team', 'npm ci --no-audit', 'routine_state restore', 'node team/pm.js blog brief']) assert.notEqual(prepare.indexOf(step), -1);
+  assert.ok(check > prepare.indexOf('npm ci --prefix team'));
+  assert.ok(check > prepare.indexOf('npm ci --no-audit'));
+  assert.ok(check < prepare.indexOf('routine_state restore'));
+  assert.ok(check < prepare.indexOf('node team/pm.js blog brief'));
+  assert.match(prepare, /prepare-check; then release_routine; exit 1; fi/);
+});
 function setup(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(),'icc-output-fixture-')); t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   for (const d of ['team/scripts','team/agents/shared','content/blog','public/images/blog']) fs.mkdirSync(path.join(root,d),{recursive:true});
