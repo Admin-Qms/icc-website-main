@@ -12,6 +12,7 @@ const NO_DEPLOY = '{"git":{"deploymentEnabled":false}}\n';
 const args = process.argv.slice(2); const operation = args.shift();
 const option = key => { const at = args.indexOf(key); return at < 0 ? undefined : args[at + 1]; };
 const kind = option('--kind');
+const nativeReceiptId = option('--native-receipt-id');
 function git(argv, { env = {}, input, binary = false, allowMissing = false } = {}) {
   const result = spawnSync('git', argv, { input, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', ...env }, encoding: binary ? undefined : 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.status !== 0) {
@@ -75,6 +76,12 @@ function fencedPush(commit, branch, publication = false) {
     if (!current || !local || local.token !== current.token || current.expiresAt <= Date.now()) throw new Error('Routine lease is absent, expired or owned by another run');
     current.expiresAt = Date.now() + 3 * 60 * 60 * 1000;
     current.fence = crypto.randomUUID();
+  }
+  if (nativeReceiptId !== undefined) {
+    if (!publication || kind !== 'scout' || !/^[a-f0-9]{64}$/.test(nativeReceiptId)) throw new Error('Invalid native receipt fence');
+    const used = leases.scout.usedNativeReceipts || [];
+    if (!Array.isArray(used) || used.includes(nativeReceiptId)) throw new Error('Native receipt already used');
+    leases.scout.usedNativeReceipts = [...used, nativeReceiptId];
   }
   const blob = git(['hash-object', '-w', '--stdin'], { input: JSON.stringify(leases) + '\n' });
   const tree = leaseTree(blob);
@@ -181,5 +188,6 @@ try {
     if (kind === 'publish') throw new Error('Publication requires its routine kind');
     fencedPush(git(['rev-parse', 'HEAD']), 'main', true);
     console.log('PUBLICATION_PUSHED');
-  } else if (['restore', 'save'].includes(operation)) stateOperation(); else leaseOperation();
+  } else if (nativeReceiptId !== undefined) throw new Error('Native receipt fence requires publication push');
+  else if (['restore', 'save'].includes(operation)) stateOperation(); else leaseOperation();
 } catch (error) { console.error(`ROUTINE_STATE_FAILED: ${error.message}`); process.exitCode = 1; }
