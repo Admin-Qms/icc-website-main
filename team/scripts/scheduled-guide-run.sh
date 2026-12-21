@@ -32,13 +32,13 @@ status() { echo; echo "$*"; }
 fail() { status "GUIDE_FAILED"; exit 1; }
 restore_state() {
   if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
-    echo 'Native Guide private restore is not configured' >&2; return 1
+    node -e "require('./team/agents/content/nativeGuidePrivateLifecycle').productionLifecycle().restore()"; return
   fi
   routine_state restore
 }
 save_state() {
   if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
-    echo 'Native Guide private checkpoint is not configured' >&2; return 1
+    node -e "require('./team/agents/content/nativeGuidePrivateLifecycle').productionLifecycle().save()"; return
   fi
   assert_routine; routine_state save
 }
