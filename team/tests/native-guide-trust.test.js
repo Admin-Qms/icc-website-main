@@ -1,0 +1,5 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');const {validateTrustedReviewers}=require('../agents/content/nativeGuideTrust');
+const make=()=>crypto.generateKeyPairSync('ed25519').publicKey.export({type:'spki',format:'pem'});const good=()=>({id:'blog',environmentId:'blog-cloud',publicKey:make()});
+test('only a distinct pinned reviewer is provisioned',()=>{const k=good();assert.equal(validateTrustedReviewers([k],'guides-cloud')[0],k);assert.throws(()=>validateTrustedReviewers([],'guides-cloud'));assert.throws(()=>validateTrustedReviewers([k],'blog-cloud'));assert.throws(()=>validateTrustedReviewers([k,k],'guides-cloud'));assert.throws(()=>validateTrustedReviewers([{...k,publicKey:'invalid'}],'guides-cloud'));});
+test('the existing Guides Cloud signer cannot review its own Guide',()=>{const guidesKey='-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUUGz5pjPfy+Mfp+cFpSsnWhPSXCHIRTTdGYZ1joPJWg=\n-----END PUBLIC KEY-----\n';assert.throws(()=>validateTrustedReviewers([{id:'relabeled-guides',environmentId:'different-label',publicKey:guidesKey}],'guides-cloud'),/not separate/);});
