@@ -70,9 +70,20 @@ test('local exchange refs contain only encrypted data and reject stale writers',
   assert.throws(() => transport.receive({ repo: reader, type: 'request', requestHash: '0'.repeat(64), recipientCertificate: pair.cert, recipientPin: pair.pin, privateKey: pair.key, ...verifier(pair) }));
   const next = transport.publish({ ...args, expectedParent: revision }); assert.notEqual(next, revision);
 });
-test('unprovisioned unattended wrapper fails before any state operation', () => {
+test('unprovisioned unattended wrapper fails before any state operation', t => {
   const { spawnSync } = require('node:child_process');
-  const repo = path.resolve(__dirname, '../..');
+  const source = path.resolve(__dirname, '../..');
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'icc-unprovisioned-test-'));
+  t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
+  const repo = path.join(temporary, 'repo');
+  execFileSync('git', ['clone', '-q', '--shared', source, repo]);
+  const registry = path.join(repo, 'team/agents/content/nativeBlogExchangeRecipients.js');
+  const original = fs.readFileSync(registry, 'utf8');
+  const changed = original.replace(/guides: Object\.freeze\(\{[^\n]+\}\)/, 'guides: null');
+  assert.notEqual(changed, original);
+  fs.writeFileSync(registry, changed);
+  execFileSync('git', ['add', 'team/agents/content/nativeBlogExchangeRecipients.js'], { cwd: repo });
+  execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'unprovisioned fixture'], { cwd: repo });
   const env = { ...process.env, ICC_CLOUD_ROUTINE: '1', ICC_BLOG_NATIVE_REVIEW: '1', ICC_BLOG_UNATTENDED: '1' };
   for (const operation of ['prepare', 'save-state', 'publish']) {
     const r = spawnSync('bash', ['team/scripts/scheduled-run.sh', operation], { cwd: repo, env, encoding: 'utf8' });
