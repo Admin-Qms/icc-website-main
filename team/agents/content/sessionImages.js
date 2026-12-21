@@ -119,7 +119,7 @@ async function missingRequests({ directory, requests }, options) {
   return missing;
 }
 const blogImageRequests = fixture => missingRequests(blogAssignment(fixture));
-const guideImageRequests = id => missingRequests(guideAssignment(id), { allowLegacy: true });
+const guideImageRequests = id => missingRequests(guideAssignment(id), { allowLegacy: process.env.ICC_GUIDE_NATIVE_REVIEW !== '1' });
 async function importAssigned(assignment, id, file) {
   const request = assignment.requests.find(request => request.id === id);
   if (!request) throw new Error('Unknown image request');

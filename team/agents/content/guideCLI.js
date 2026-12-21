@@ -24,8 +24,11 @@ function run(action) {
     }
   };
 }
+const nativeMode = () => process.env.ICC_GUIDE_NATIVE_REVIEW === '1';
+function refuseNativeProviderCommand() { if (nativeMode()) throw new Error('Native Guide uses author-written research and independent native review commands'); }
 function registerGuideCommands(program) {
   const guide = program.command('guide').description('Software guides: shared research, chapter drafts, strict QA and local publication');
+  guide.hook('preAction', () => { if (nativeMode()) require('./nativeGuideRuntime').authorize(); });
   require('./sessionImageCLI').registerGuideImageCommands(guide);
   const topics = guide.command('topics').description('Guide topic backlog');
   topics.command('list').action(run(() => ({ topics: researcher.loadGuideQueue().map(q => ({ ...q, published: store.published().some(g => g.manifest.topicId === q.id), reserved: store.reservedTopicIds().has(q.id) })) })));
@@ -42,6 +45,7 @@ function registerGuideCommands(program) {
     return store.withJobLock(pack.jobId, () => manager.checkpointResearch(pack.jobId, pack, { refresh: Boolean(options.refresh) }));
   }));
   guide.command('outline').requiredOption('--fixture <research.json>').description('Use the existing outline architect to refine a researched guide before freezing briefs').action(run(async options => {
+    refuseNativeProviderCommand();
     const pack = JSON.parse(fs.readFileSync(path.resolve(options.fixture), 'utf8'));
     const job = store.loadJob(pack.jobId);
     if (Object.keys(job.pages).length) throw new Error('Refine the outline before writing chapters');
@@ -57,15 +61,19 @@ function registerGuideCommands(program) {
     return { ...budget, pass: budget.possible };
   }));
   guide.command('resume').requiredOption('--job <id>').action(run(options => manager.resumeGuide(options.job)));
-  guide.command('write').requiredOption('--job <id>').requiredOption('--page <slug>').description('Optional API writer followed by required chapter review').action(run(options => store.withJobLock(options.job, async () => {
+  guide.command('write').requiredOption('--job <id>').requiredOption('--page <slug>').description('Optional API writer followed by required chapter review').action(run(options => { refuseNativeProviderCommand(); return store.withJobLock(options.job, async () => {
     const written = await manager.writeGuidePage(options.job, options.page);
     const review = await manager.reviewChapter(options.job, options.page);
     return { ...written, success: review.pass, review };
-  })));
-  guide.command('review-chapter').requiredOption('--job <id>').requiredOption('--page <slug>').action(run(options => store.withJobLock(options.job, () => manager.reviewChapter(options.job, options.page))));
-  guide.command('revise').requiredOption('--job <id>').requiredOption('--page <slug>').description('At most two targeted subsection corrections, with mandatory review').action(run(options => store.withJobLock(options.job, () => manager.reviseGuidePage(options.job, options.page))));
+  }); }));
+  guide.command('review-chapter').requiredOption('--job <id>').requiredOption('--page <slug>').action(run(options => { refuseNativeProviderCommand(); return store.withJobLock(options.job, () => manager.reviewChapter(options.job, options.page)); }));
+  guide.command('revise').requiredOption('--job <id>').requiredOption('--page <slug>').description('At most two targeted subsection corrections, with mandatory review').action(run(options => { refuseNativeProviderCommand(); return store.withJobLock(options.job, () => manager.reviseGuidePage(options.job, options.page)); }));
   guide.command('audit').option('--job <id>').option('--fixture <guide.json>').option('--reuse-passing', 'reuse a verified passing Cloud audit of the same inputs')
-    .action(run(options => manager.reviewGuide(jobId(options), { reusePassing: Boolean(options.reusePassing) })));
+    .action(run(options => nativeMode() ? require('./nativeGuideRuntime').verifyAudit(jobId(options)) : manager.reviewGuide(jobId(options), { reusePassing: Boolean(options.reusePassing) })));
+  guide.command('native-request-chapter').requiredOption('--job <id>').requiredOption('--page <slug>').requiredOption('--out <file>').action(run(options => require('./nativeGuideRuntime').chapterRequest(options.job,options.page,options.out)));
+  guide.command('native-accept-chapter').requiredOption('--job <id>').requiredOption('--page <slug>').requiredOption('--receipt <file>').action(run(options => require('./nativeGuideRuntime').chapterAccept(options.job,options.page,options.receipt)));
+  guide.command('native-request-audit').requiredOption('--job <id>').requiredOption('--out <file>').action(run(options => require('./nativeGuideRuntime').auditRequest(options.job,options.out)));
+  guide.command('native-accept-audit').requiredOption('--job <id>').requiredOption('--receipt <file>').action(run(options => require('./nativeGuideRuntime').auditAccept(options.job,options.receipt)));
   guide.command('validate').option('--job <id>').option('--fixture <guide.json>').action(run(options => manager.validateJob(jobId(options))));
   guide.command('preview').option('--job <id>').option('--fixture <guide.json>').option('--port <port>', 'development preview port', '3502').action(run(async options => {
     const id = jobId(options); const { bundle } = manager.readCurrentBundle(id);

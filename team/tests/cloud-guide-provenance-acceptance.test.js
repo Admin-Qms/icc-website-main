@@ -56,3 +56,9 @@ test('guide consumption refuses an imported image when its assigned scene has ch
   await assert.rejects(() => sourceGuideImages(f.bundle, f.directory), /request|scene|changed|reconcil/i);
   assert.deepEqual(JSON.parse(fs.readFileSync(f.sidecar, 'utf8')), f.record);
 });
+
+test('native Guide mode refuses a legacy image without session provenance', async t => {
+  const f=await fixture(t);const old=process.env.ICC_GUIDE_NATIVE_REVIEW;t.after(()=>{if(old===undefined)delete process.env.ICC_GUIDE_NATIVE_REVIEW;else process.env.ICC_GUIDE_NATIVE_REVIEW=old;});
+  const legacy={...f.record,source:'pexels',sourceId:'synthetic-legacy',licenseUrl:'https://www.pexels.com/license/'};for(const key of ['requestHash','inputHash','request','importedAt'])delete legacy[key];fs.writeFileSync(f.sidecar,JSON.stringify(legacy));
+  process.env.ICC_GUIDE_NATIVE_REVIEW='1';await assert.rejects(()=>sourceGuideImages(f.bundle,f.directory),/provenance|request|changed/i);
+});

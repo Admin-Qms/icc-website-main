@@ -24,10 +24,24 @@ cd "$ROOT"
 
 ROUTINE_KIND=guides
 source team/scripts/routine-common.sh
+if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+  unset CLAUDE_API_KEY ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY PEXELS_API_KEY
+  export ICC_ENV_FILE=/dev/null
+fi
 status() { echo; echo "$*"; }
 fail() { status "GUIDE_FAILED"; exit 1; }
-restore_state() { routine_state restore; }
-save_state() { assert_routine; routine_state save; }
+restore_state() {
+  if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+    node -e "require('./team/agents/content/nativeGuidePrivateLifecycle').productionLifecycle().restore()"; return
+  fi
+  routine_state restore
+}
+save_state() {
+  if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+    node -e "require('./team/agents/content/nativeGuidePrivateLifecycle').productionLifecycle().save()"; return
+  fi
+  assert_routine; routine_state save
+}
 GIT_ID=(-c "user.name=${GIT_AUTHOR_NAME:-ICC guide pipeline}" -c "user.email=${GIT_AUTHOR_EMAIL:-guides@isocertificationconsultants.ca}")
 
 require_job() {
@@ -41,7 +55,11 @@ case "${1:-}" in
     git checkout -q -B main origin/main
     npm ci --prefix team --no-audit --no-fund
     npm ci --no-audit --no-fund
-    node team/scripts/provider-status.js >&2
+    if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+      node -e "require('./team/agents/content/nativeGuideRuntime').ready()" || { release_routine || true; fail; }
+    else
+      node team/scripts/provider-status.js >&2
+    fi
     restore_state
     out="$(mktemp)"
     node team/pm.js guide brief --scheduled 2>&1 | tee "$out" >&2 || true
@@ -87,7 +105,7 @@ case "${1:-}" in
       exit 0
     fi
     title="$(node -e "const j=require('./team/agents/shared/guideStore').loadJob(process.argv[1]);process.stdout.write((j.publishedManifest||j.manifest).title)" "$job")"
-    verify() { run_content_tests && npm run build && node team/scripts/check-guide-links.js && node team/scripts/check-guide-metadata.js; }
+    verify() { ( unset ICC_GUIDE_NATIVE_REVIEW; run_content_tests ) && npm run build && node team/scripts/check-guide-links.js && node team/scripts/check-guide-metadata.js; }
     verify || { save_state "verify $job" >/dev/null; fail; }
     # Only the guide manifest, its pages and its images are committed, never code or drafts.
     slug="$(node -e 'const j=require("./team/agents/shared/guideStore").loadJob(process.argv[1]);process.stdout.write((j.publishedManifest||j.manifest).slug)' "$job")"
@@ -98,6 +116,7 @@ case "${1:-}" in
     before="$(git rev-parse HEAD)"
     git pull --no-rebase -q origin main
     if [ "$(git rev-parse HEAD)" != "$before" ]; then
+      if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then save_state "main-changed $job" >/dev/null; fail; fi
       echo "[publish] main moved during the run; re-verifying the merged tree"
       verify || { save_state "verify-after-pull $job" >/dev/null; fail; }
     fi
