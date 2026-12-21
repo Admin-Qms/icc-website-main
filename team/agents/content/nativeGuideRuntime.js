@@ -1,0 +1,65 @@
+'use strict';
+// Guide-only local request/receipt entry points. Transport is deliberately not
+// implemented here. Receipt authority comes only from the source-pinned registry.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
+const config=require('../shared/guideConfig'),store=require('../shared/guideStore');
+const keys=require('./nativeGuideReviewKeys');
+const {validateTrustedReviewers}=require('./nativeGuideTrust');
+const {createNativeGuideChapterService}=require('./nativeGuideChapterService');
+const {createNativeGuideAuditService}=require('./nativeGuideAuditService');
+const {verifyNativeAuditProof}=require('./nativeGuideAuditProof');
+const CODE_FILES=['agents/content/guideChapterReview.js','agents/content/guideChapterResolution.js','agents/content/guideEditorial.js','agents/content/guideAudit.js','agents/content/guideAuditComparisons.js','agents/content/guideQA.js','agents/content/guideResearch.js','agents/content/nativeGuideEnvelope.js','agents/content/nativeGuidePayload.js','agents/content/nativeGuideVerdicts.js','agents/content/nativeGuideChapterCore.js','agents/content/nativeGuideChapterService.js','agents/content/nativeGuidePredecessors.js','agents/content/nativeGuideFailureHistory.js','agents/content/nativeGuideAuditHistory.js','agents/content/nativeGuideAuditCore.js','agents/content/nativeGuideAuditService.js','agents/content/nativeGuideAuditProof.js','agents/content/nativeGuideRuntime.js','agents/content/nativeGuideReviewKeys.js','agents/content/nativeGuideTrust.js'];
+function trusted() { return validateTrustedReviewers(keys,process.env.CODEX_ENVIRONMENT_ID); }
+function ready() {
+  if(process.env.ICC_CLOUD_ROUTINE!=='1'||process.env.ICC_GUIDE_NATIVE_REVIEW!=='1')throw new Error('Native Guide requires its explicit Cloud mode');
+  if(!process.env.CODEX_ENVIRONMENT_ID)throw new Error('Native Guide author environment identity is unavailable');
+  if(['GUIDE_CONTENT_DIR','GUIDE_IMAGE_DIR','GUIDE_DRAFT_DIR','GUIDE_REPORT_DIR','GUIDE_QUEUE_PATH','GUIDE_CAPABILITY_PATH'].some(k=>process.env[k]))throw new Error('Native Guide requires canonical managed paths');
+  if(process.env.GUIDE_STATE_BRANCH && process.env.GUIDE_STATE_BRANCH!=='guide-state')throw new Error('Native Guide requires the production Guide state branch');
+  trusted();
+  // Fail closed until audit failure retention/retry limits and cross-Cloud
+  // interoperability have been independently completed and reviewed.
+  throw new Error('Native Guide integration is not yet release-ready');
+}
+function checked(cmd,args) {
+  try { return execFileSync(cmd,args,{cwd:config.SITE_ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim(); }
+  catch { throw new Error('Native Guide source or lease verification failed'); }
+}
+function assertSource() {
+  const names=CODE_FILES.map(f=>'team/'+f).concat(['team/GUIDE-WRITER.md','team/data/guide-writing-rules.md','team/agents/content/nativeReviewEnvelope.js','lib/guide-contract.cjs']);
+  checked('git',['ls-files','--error-unmatch','--',...names]);
+  if(checked('git',['status','--porcelain','--untracked-files=no']))throw new Error('Native Guide requires a clean tracked checkout');
+}
+function assertLease(){ checked(process.execPath,['team/scripts/routine-state.js','assert-lock','--kind','guides']); }
+function authorize(){ready();assertSource();assertLease();}
+function identity(){
+  ready();assertSource();assertLease();
+  const leasePath=path.resolve(config.SITE_ROOT,checked('git',['rev-parse','--git-path','icc-guides-lease.json']));
+  if(!fs.lstatSync(leasePath).isFile())throw new Error('Native Guide lease is unavailable');
+  const lease=JSON.parse(fs.readFileSync(leasePath,'utf8'));
+  if(typeof lease.token!=='string'||!lease.token||!Number.isFinite(lease.expiresAt)||lease.expiresAt<=Date.now())throw new Error('Native Guide lease is unavailable or expired');
+  return {checkout:checked('git',['rev-parse','HEAD']),leaseFingerprint:crypto.createHash('sha256').update(lease.token).digest('hex'),authorEnvironment:process.env.CODEX_ENVIRONMENT_ID};
+}
+function rules(){return ['AGENTS.md','team/CLOUD-SETUP.md','.agents/skills/write-software-guide/SKILL.md','team/GUIDE-WRITER.md','team/GUIDE-ROUTINE.md','team/data/guide-writing-rules.md'].map(f=>'--- '+f+' ---\n'+fs.readFileSync(path.join(config.SITE_ROOT,f),'utf8')).join('\n');}
+function code(){return Object.fromEntries(CODE_FILES.map(f=>[f,fs.readFileSync(path.join(config.SITE_ROOT,'team',f),'utf8')]));}
+function services(){
+  ready();
+  const manager=require('./guideManager');
+  const deps={store,manager,trust:trusted(),loadRules:rules,loadReviewCode:code,liveIdentity:identity,assertLease};
+  return {chapter:createNativeGuideChapterService(deps),audit:createNativeGuideAuditService(deps),manager};
+}
+function output(file,data){
+  const dest=path.resolve(file),root=fs.realpathSync('/tmp'),parent=fs.realpathSync(path.dirname(dest));
+  if(!(parent===root||parent.startsWith(root+path.sep)))throw new Error('Native Guide request output must be under /tmp');
+  fs.writeFileSync(dest,JSON.stringify(data)+'\n',{flag:'wx',mode:0o600});
+  return {request:dest};
+}
+function receipt(file){const p=path.resolve(file),st=fs.lstatSync(p);if(!st.isFile()||st.size>4*1024*1024)throw new Error('Native Guide receipt must be a small regular file');return JSON.parse(fs.readFileSync(p,'utf8'));}
+function chapterRequest(id,page,file){return output(file,services().chapter.request(id,page));}
+function chapterAccept(id,page,file){return services().chapter.accept(id,page,receipt(file));}
+async function auditRequest(id,file){return output(file,await services().audit.request(id));}
+function auditAccept(id,file){return services().audit.accept(id,receipt(file));}
+async function verifyAudit(id){
+  const s=services(),i=identity();
+  return verifyNativeAuditProof({store,manager:s.manager,id,trust:trusted(),checkout:i.checkout,authorEnvironment:i.authorEnvironment,rules:rules(),reviewCode:code()});
+}
+module.exports={ready,authorize,chapterRequest,chapterAccept,auditRequest,auditAccept,verifyAudit};
