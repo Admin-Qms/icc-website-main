@@ -56,6 +56,7 @@ test('native Blog commands require a pinned exact review without provider access
   fs.writeFileSync(receipt,JSON.stringify(signedBySeparateProcess));assert.notEqual(check().status,0,'empty registry must block');
   pin([{id:'fixture-reviewer',publicKey:pub}]);
   const passed=check();assert.equal(passed.status,0,passed.stderr || passed.stdout);assert.match(passed.stdout,/"success": true/);
+  assert.equal(require('../agents/content/nativeBlogUnattended').planRequest(digest(input), signedBySeparateProcess.inputHash, null), 'review-ready', 'a verified unchanged signed receipt does not request another review');
   const resumeSigned=command(['brief']);assert.equal(resumeSigned.status,0,resumeSigned.stderr||resumeSigned.stdout);assert.match(resumeSigned.stdout,/BRIEF /);assert.equal(check().status,0,'unchanged signed review must survive same-day resume');
   const override=path.join(tmp,'override.env');fs.writeFileSync(override,'ICC_BLOG_NATIVE_REVIEW=0\n');env.ICC_ENV_FILE=override;assert.equal(check().status,0,'local env must not disable native review');env.ICC_ENV_FILE=path.join(tmp,'absent.env');
   const reqs=command(['image-requests','--fixture',fixture]);assert.equal(reqs.status,0,reqs.stderr);const images=JSON.parse(reqs.stdout);assert.equal(images.length,3);
