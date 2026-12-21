@@ -31,6 +31,18 @@ test('an owned blog publication pushes main and a fresh lease fence together', t
   assert.notEqual(git(f.origin, 'rev-parse', 'icc-routine-locks'), beforeLease, 'publication advances the lease fence atomically');
   assert.equal(git(f.origin, 'show', 'main:content/blog/own-post.md'), '# Approved fixture post');
 });
+test('a native Scout receipt is consumed with the atomic publication fence', t => {
+  const f = setup(t); f.success('acquire', 'scout'); const receipt = 'ab'.repeat(32);
+  const push = () => execute(f.clone, process.execPath, ['team/scripts/routine-state.js', 'push', '--kind', 'scout', '--native-receipt-id', receipt]);
+  assert.equal(push().status, 0);
+  const after = git(f.origin, 'rev-parse', 'main');
+  const leases = JSON.parse(git(f.origin, 'show', 'icc-routine-locks:leases.json'));
+  assert.deepEqual(leases.scout.usedNativeReceipts, [receipt]);
+  fs.writeFileSync(path.join(f.clone, 'content/blog/own-post.md'), '# Another fixture');
+  git(f.clone, 'add', 'content/blog/own-post.md'); git(f.clone, 'commit', '-qm', 'second fixture');
+  assert.notEqual(push().status, 0, 'same receipt cannot publish a second commit');
+  assert.equal(git(f.origin, 'rev-parse', 'main'), after);
+});
 test('an expired or stolen routine/publication lease prevents main advancement and preserves the local commit', async t => {
   for (const [kind, change] of [['blog', { expiresAt: 0 }], ['publish', { expiresAt: 0 }], ['blog', { token: 'different-run-token' }], ['publish', { token: 'different-run-token' }]]) {
     await t.test(`${kind} ${change.token ? 'stolen' : 'expired'}`, t => {
