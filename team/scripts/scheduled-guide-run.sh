@@ -27,6 +27,16 @@ source team/scripts/routine-common.sh
 if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
   unset CLAUDE_API_KEY ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY PEXELS_API_KEY
   export ICC_ENV_FILE=/dev/null
+  private_dir=/workspace/icc-guides-private-state
+  [ -d "$private_dir" ] && [ ! -L "$private_dir" ] && [ -O "$private_dir" ] && [ "$(realpath -e "$private_dir")" = "$private_dir" ] || { echo 'Unsafe Guide private directory' >&2; exit 1; }
+  private_mode="$(stat -c '%a' "$private_dir")"
+  (( (8#$private_mode & 077) == 0 )) || { echo 'Unsafe Guide private directory permissions' >&2; exit 1; }
+  lock="$private_dir/lifecycle.lock"
+  [ ! -L "$lock" ] || { echo 'Unsafe Guide lifecycle lock' >&2; exit 1; }
+  if [ -e "$lock" ]; then [ -f "$lock" ] && [ -O "$lock" ] && (( (8#$(stat -c '%a' "$lock") & 077) == 0 )) || { echo 'Unsafe Guide lifecycle lock' >&2; exit 1; }; fi
+  umask 077
+  exec 9>>"$lock"
+  flock -n 9 || { echo 'GUIDE_PRIVATE_BUSY: lifecycle operation active' >&2; exit 1; }
 fi
 status() { echo; echo "$*"; }
 fail() { status "GUIDE_FAILED"; exit 1; }
@@ -126,7 +136,12 @@ case "${1:-}" in
     assert_routine
     if cloud_run; then node team/scripts/routine-state.js assert-lock --kind publish; fi
     push_publication "${FILES[@]}"
-    save_state "published $job" >/dev/null
+    if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+      if ! save_state "published $job" >/dev/null; then status "GUIDE_PUBLISHED_RECOVERY_PENDING $before checkpoint"; exit 1; fi
+      if ! node team/scripts/native-guide-private-retire.js "$job" "$before"; then status "GUIDE_PUBLISHED_RECOVERY_PENDING $before retirement"; exit 1; fi
+    else
+      save_state "published $job" >/dev/null
+    fi
     release_routine
     status "PUBLISHED $title"
     ;;
