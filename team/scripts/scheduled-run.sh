@@ -17,25 +17,61 @@ source team/scripts/routine-common.sh
 
 status() { echo; echo "$*"; }
 
-# The private handoff is not enabled until recipient pins, branch permissions,
-# and unattended phase persistence have been independently verified.
+# No unattended operation may acquire a lease until its committed digest-only
+# dependency, pinned identities and owner-only workspace pass preflight.
 if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ] && [ "${1:-}" != release ]; then
-  echo 'UNATTENDED_BLOG_UNAVAILABLE: private handoff is not provisioned' >&2
-  exit 1
+  node team/scripts/native-blog-private-preflight.js
+  umask 077
+  private_lock=/workspace/icc-blog-private-state/worker.lock
+  [ ! -L "$private_lock" ] || { echo 'Unsafe private worker lock' >&2; exit 1; }
+  exec 9>>"$private_lock"
+  flock -n 9 || { echo 'PRIVATE_BLOG_BUSY: another callback is active' >&2; exit 1; }
 fi
 
 case "${1:-}" in
-  prepare)
-    claim_routine
+  init-private)
+    [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ] || { echo 'Unattended mode required' >&2; exit 1; }
     git fetch origin main
-    git checkout -q -B main origin/main
+    [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || { echo 'PRIVATE_BLOG_STALE_SOURCE' >&2; exit 1; }
     npm ci --prefix team --no-audit --no-fund
     npm ci --no-audit --no-fund
-    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
-      if ! node team/scripts/native-blog-output.js prepare-check; then release_routine; exit 1; fi
+    node team/scripts/native-blog-output.js prepare-check
+    acquired="$(routine_state acquire)"
+    [ "$acquired" = LOCK_ACQUIRED ] || { echo 'PRIVATE_BLOG_BUSY: an owned lease already exists' >&2; exit 1; }
+    trap 'release_routine || true' EXIT
+    node team/scripts/native-blog-digest-lease.js
+    node team/scripts/native-blog-private-state.js init
+    release_routine
+    trap - EXIT
+    status 'PRIVATE_BLOG_INITIALIZED'
+    ;;
+
+  prepare)
+    if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ]; then
+      git fetch origin main
+      [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || { echo 'PRIVATE_BLOG_STALE_SOURCE' >&2; exit 1; }
+      npm ci --prefix team --no-audit --no-fund
+      npm ci --no-audit --no-fund
+      node team/scripts/native-blog-output.js prepare-check
+      if node -e 'const s=require("./team/agents/shared/contentStore");const p=s.listPosts().filter(x=>x.date===s.todayLocal());process.exit(p.length===0?0:p.length===1?10:11)'; then :; else
+        code=$?; if [ "$code" = 10 ]; then status 'NOTHING_TO_PUBLISH'; exit 0; fi
+        echo 'PRIVATE_BLOG_AMBIGUOUS_SLOT' >&2; exit 1
+      fi
+      claim_routine
+      node team/scripts/native-blog-digest-lease.js
+      node team/scripts/native-blog-private-state.js resume
+    else
+      claim_routine
+      git fetch origin main
+      git checkout -q -B main origin/main
+      npm ci --prefix team --no-audit --no-fund
+      npm ci --no-audit --no-fund
+      if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
+        if ! node team/scripts/native-blog-output.js prepare-check; then release_routine; exit 1; fi
+      fi
+      if cloud_run; then routine_state restore; fi
     fi
     node team/scripts/provider-status.js >&2
-    if cloud_run; then routine_state restore; fi
     brief_args=(blog brief)
     if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
       if [ "$#" -gt 2 ]; then echo 'usage: scheduled-run.sh prepare [native-proposal.json]' >&2; release_routine; exit 1; fi
@@ -44,7 +80,10 @@ case "${1:-}" in
     out="$(node team/pm.js "${brief_args[@]}" 2>&1 | tee /dev/stderr | tail -n 20)" || true
     folder="$(printf '%s\n' "$out" | sed -n 's/^BRIEF //p' | tail -n 1)"
     if [ -n "$folder" ]; then
-      if cloud_run; then routine_state save >/dev/null; fi
+      if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ]; then
+        node team/scripts/native-blog-private-state.js checkpoint "$folder/draft.json"
+        node team/scripts/native-blog-private-state.js claim
+      elif cloud_run; then routine_state save >/dev/null; fi
       status "BRIEF $folder"
     elif printf '%s\n' "$out" | grep -q '^NOTHING_TO_PUBLISH'; then
       release_routine
@@ -58,7 +97,7 @@ case "${1:-}" in
 
   save-state)
     assert_routine
-    routine_state save
+    if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ]; then node team/scripts/native-blog-private-state.js checkpoint "${2:-}"; else routine_state save; fi
     ;;
 
   release)
@@ -66,6 +105,10 @@ case "${1:-}" in
     ;;
 
   publish)
+    if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ]; then
+      node team/scripts/native-blog-digest-lease.js
+      node team/scripts/native-blog-private-state.js checkpoint "${2:?managed draft required}"
+    fi
     publication_clean_index
     if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then git diff --quiet || { echo 'Tracked worktree changed' >&2; exit 1; }; fi
     claim_publication
@@ -136,7 +179,10 @@ case "${1:-}" in
     fi
     if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js verify-commit "$draft" "$native_tmp/materialized.json" "$native_base"; fi
     push_publication "${FILES[@]}"
-    if cloud_run; then routine_state save >/dev/null; fi
+    if [ "${ICC_BLOG_UNATTENDED:-0}" = 1 ]; then
+      node team/scripts/native-blog-private-state.js checkpoint "$draft"
+      node team/scripts/native-blog-private-state.js published "$draft"
+    elif cloud_run; then routine_state save >/dev/null; fi
     release_routine
     status "PUBLISHED $title"
     ;;

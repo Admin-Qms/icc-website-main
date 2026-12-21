@@ -1,7 +1,11 @@
 const path = require("path");
 const nativeBlogRequested = process.env.ICC_BLOG_NATIVE_REVIEW === '1';
+const unattendedBlogRequested = process.env.ICC_BLOG_UNATTENDED === '1';
+const cloudRequested = process.env.ICC_CLOUD_ROUTINE === '1';
 require("dotenv").config({ path: process.env.ICC_ENV_FILE || path.resolve(__dirname, "../../.env"), quiet: true, override: true });
 if (nativeBlogRequested) process.env.ICC_BLOG_NATIVE_REVIEW = '1';
+if (unattendedBlogRequested) process.env.ICC_BLOG_UNATTENDED = '1';
+if (unattendedBlogRequested && cloudRequested) process.env.ICC_CLOUD_ROUTINE = '1';
 
 const TEAM_ROOT = path.resolve(__dirname, "../..");
 const SITE_ROOT = path.resolve(TEAM_ROOT, "..");

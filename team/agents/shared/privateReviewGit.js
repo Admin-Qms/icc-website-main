@@ -51,4 +51,5 @@ function receive({ channel = 'blog', repo, type, requestHash, recipientCertifica
   const ciphertext = readCommit(repo, ref, revision);
   return { revision, payload: exchange.open({ channel, ciphertext, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) };
 }
-module.exports = { REFS, GUIDE_REFS, publish, receive };
+function head({ repo, type, channel = 'blog' }) { return current(repo, refFor(type, channel)); }
+module.exports = { REFS, GUIDE_REFS, publish, receive, head };
