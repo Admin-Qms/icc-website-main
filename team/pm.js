@@ -6,9 +6,16 @@ const path = require("path");
 
 // Load env before anything else; an explicit native opt-in cannot be disabled by a local .env.
 const nativeBlogRequested = process.env.ICC_BLOG_NATIVE_REVIEW === '1';
+const cloudRoutineRequested = process.env.ICC_CLOUD_ROUTINE === '1';
 require("dotenv").config({ path: process.env.ICC_ENV_FILE || path.resolve(__dirname, ".env"), quiet: true, override: true });
 
 if (nativeBlogRequested) process.env.ICC_BLOG_NATIVE_REVIEW = '1';
+if (cloudRoutineRequested) process.env.ICC_CLOUD_ROUTINE = '1';
+
+if (process.env.ICC_CLOUD_ROUTINE === '1' && process.argv[2] === 'guide' && process.argv[3] === 'outline') {
+  console.error('CLOUD_TEXT_PROVIDER_BLOCKED: Guide outline requires a direct text provider');
+  process.exit(1);
+}
 
 // Native Blog mode never falls back to a model provider or an unsupported command.
 if (process.env.ICC_BLOG_NATIVE_REVIEW === '1' && process.argv[2] === 'blog' &&

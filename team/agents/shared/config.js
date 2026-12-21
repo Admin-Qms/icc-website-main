@@ -1,7 +1,9 @@
 const path = require("path");
 const nativeBlogRequested = process.env.ICC_BLOG_NATIVE_REVIEW === '1';
+const cloudRoutineRequested = process.env.ICC_CLOUD_ROUTINE === '1';
 require("dotenv").config({ path: process.env.ICC_ENV_FILE || path.resolve(__dirname, "../../.env"), quiet: true, override: true });
 if (nativeBlogRequested) process.env.ICC_BLOG_NATIVE_REVIEW = '1';
+if (cloudRoutineRequested) process.env.ICC_CLOUD_ROUTINE = '1';
 
 const TEAM_ROOT = path.resolve(__dirname, "../..");
 const SITE_ROOT = path.resolve(TEAM_ROOT, "..");
@@ -12,10 +14,11 @@ const REPORTS_DIR = path.join(TEAM_ROOT, "reports");
 const CONTENT_DIR = process.env.BLOG_CONTENT_DIR || path.join(SITE_ROOT, "content", "blog");
 const BLOG_IMAGE_DIR = process.env.BLOG_IMAGE_DIR || path.join(SITE_ROOT, "public", "images", "blog");
 
-const CLAUDE_API_KEY = process.env.CLAUDE_API_KEY || "";
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
 const CLOUD_ROUTINE = process.env.ICC_CLOUD_ROUTINE === '1';
+const providerLocked = CLOUD_ROUTINE && ['blog', 'guide', 'scout'].includes(process.argv[2]);
+const CLAUDE_API_KEY = providerLocked ? '' : process.env.CLAUDE_API_KEY || "";
+const GEMINI_API_KEY = providerLocked ? '' : process.env.GEMINI_API_KEY || "";
+const OPENAI_API_KEY = providerLocked ? '' : process.env.OPENAI_API_KEY || "";
 
 // Which APIs answer the text calls, tried in order: LLM_PROVIDERS=openai,gemini falls back
 // to Gemini when OpenAI fails. The older single LLM_PROVIDER still works; with neither set,

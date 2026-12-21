@@ -249,7 +249,7 @@ async function designGuideOutline(topic, research, { call = require('../shared/c
   for (let attempt = 1; attempt <= attempts; attempt++) {
     let result;
     try { result = await call(GUIDE_OUTLINE_PROMPT, JSON.stringify({ topic, research, seed }), 16384); }
-    catch (e) { rejected.push(`attempt ${attempt}: ${e.message}`); continue; }
+    catch (e) { if (e.code === 'CLOUD_TEXT_PROVIDER_BLOCKED') throw e; rejected.push(`attempt ${attempt}: ${e.message}`); continue; }
     const outline = repairGuideOutline(unwrapGuideOutline(result), seed, research);
     const report = validateGuideOutline(outline, research, topic);
     if (report.pass && approvedChapters?.some((chapter, index) => outline.chapters[index + 2].slug !== chapter.slug)) {

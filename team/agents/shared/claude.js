@@ -146,6 +146,11 @@ async function callWithRetries(call, tier, systemPrompt, userMessage, maxTokens,
  * @returns {Promise<{text: string, truncated: boolean}>}
  */
 async function callLLM(tier, systemPrompt, userMessage, maxTokens, options) {
+  if (process.env.ICC_CLOUD_ROUTINE === '1' && ['blog', 'guide', 'scout'].includes(process.argv[2])) {
+    const error = new Error('CLOUD_TEXT_PROVIDER_BLOCKED: Cloud Blog, Guide and Scout prohibit direct text provider calls');
+    error.code = 'CLOUD_TEXT_PROVIDER_BLOCKED';
+    throw error;
+  }
   if (process.env.ICC_BLOG_NATIVE_REVIEW === '1' && process.argv[2] === 'blog') {
     throw new Error('Native Blog mode prohibits model provider calls');
   }
