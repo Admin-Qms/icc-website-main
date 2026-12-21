@@ -50,4 +50,5 @@ function receive({ repo, type, requestHash, recipientCertificate, recipientPin, 
   const ciphertext = readCommit(repo, ref, revision);
   return { revision, payload: exchange.open({ ciphertext, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) };
 }
-module.exports = { REFS, publish, receive };
+function head({ repo, type }) { return current(repo, refFor(type)); }
+module.exports = { REFS, publish, receive, head };

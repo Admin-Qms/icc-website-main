@@ -12,13 +12,20 @@ const native = require('./nativeBlogReview');
 const { digest, verifyEnvelope } = require('./nativeReviewEnvelope');
 const reviewers = require('./nativeBlogReviewKeys');
 const recipients = require('./nativeBlogExchangeRecipients');
+const PRIVATE_DIR = '/workspace/icc-blog-private-state';
 function enabled() {
   if (process.env.ICC_CLOUD_ROUTINE !== '1' || process.env.ICC_BLOG_NATIVE_REVIEW !== '1' || process.env.ICC_BLOG_UNATTENDED !== '1') throw new Error('Unattended native Blog Cloud mode required');
   if (!recipients.guides || !recipients.blog) throw new Error('Exchange recipient certificate is not provisioned');
 }
 function ownedLease() {
-  const r = spawnSync(process.execPath, ['team/scripts/routine-state.js', 'assert-lock', '--kind', 'blog'], { cwd: SITE_ROOT, env: process.env, stdio: 'ignore' });
+  const r = spawnSync(process.execPath, ['team/scripts/native-blog-digest-lease.js'], { cwd: SITE_ROOT, env: process.env, stdio: 'ignore' });
   if (r.status !== 0 || r.error) throw new Error('Current Blog lease not verified');
+}
+function ownedCheckpoint(fixture) {
+  const r = spawnSync(process.execPath, ['team/scripts/native-blog-private-state.js', 'verify'], { cwd: SITE_ROOT, env: process.env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  if (r.status !== 0 || r.error) throw new Error('Private checkpoint not verified');
+  let state; try { state = JSON.parse(r.stdout); } catch { throw new Error('Private checkpoint not verified'); }
+  if (state.status !== 'resumed' || path.resolve(state.fixture || '') !== path.resolve(fixture)) throw new Error('Private checkpoint assignment mismatch');
 }
 function recipient(name) {
   const entry = recipients[name];
@@ -30,20 +37,62 @@ function recipient(name) {
   if (path.dirname(file) !== root) throw new Error('Invalid exchange certificate path');
   return { recipientCertificate: file, recipientPin: entry.sha256 };
 }
+function privateDirectory() {
+  const dir = fs.lstatSync(PRIVATE_DIR);
+  if (!dir.isDirectory() || dir.isSymbolicLink() || (dir.mode & 0o077) || (process.getuid && dir.uid !== process.getuid())) throw new Error('Private Blog state unavailable');
+  return PRIVATE_DIR;
+}
+function atomicJson(file, value) {
+  const temporary = `${file}.${crypto.randomUUID()}.tmp`;
+  fs.writeFileSync(temporary, JSON.stringify(value), { flag: 'wx', mode: 0o600 });
+  try { fs.renameSync(temporary, file); } finally { if (fs.existsSync(temporary)) fs.unlinkSync(temporary); }
+}
+function planRequest(requestHash, verifiedHash, pending) {
+  if (!/^[a-f0-9]{64}$/.test(requestHash || '')) throw new Error('Invalid current request digest');
+  if (verifiedHash === requestHash) return 'review-ready';
+  if (pending?.requestHash === requestHash) {
+    if (pending.status === 'sent' && /^[a-f0-9]{40,64}$/.test(pending.revision || '')) return 'awaiting-review';
+    return 'uncertain';
+  }
+  return 'send';
+}
 function sendRequest({ fixture, expectedParent }) {
-  enabled(); const peer = recipient('guides'); ownedLease();
+  enabled(); const peer = recipient('guides'); ownedLease(); ownedCheckpoint(fixture);
   const input = native.reviewInput(fixture); const requestHash = digest(input);
+  let verifiedHash = null;
+  try { verifiedHash = native.verifyManaged(fixture).inputHash; } catch { /* A new review is required. */ }
+  if (planRequest(requestHash, verifiedHash, null) === 'review-ready') return { status: 'review-ready', requestHash };
+  const dir = privateDirectory(), lock = path.join(dir, 'request-update.lock'), pendingFile = path.join(dir, 'pending-request.json');
+  fs.writeFileSync(lock, '', { flag: 'wx', mode: 0o600 });
+  try {
+    let st = null;
+    try { st = fs.lstatSync(pendingFile); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    if (st) {
+      if (!st.isFile() || st.isSymbolicLink() || (st.mode & 0o077) || st.size > 4096) throw new Error('Pending request requires reconciliation');
+      const pending = JSON.parse(fs.readFileSync(pendingFile));
+      if (pending.requestHash === requestHash) {
+        if (planRequest(requestHash, null, pending) === 'awaiting-review') return { status: 'awaiting-review', requestHash, revision: pending.revision };
+        throw new Error('Prior request outcome is uncertain; reconcile before retry');
+      }
+      const old = fs.readFileSync(pendingFile), archived = path.join(dir, `pending-${crypto.createHash('sha256').update(old).digest('hex')}.json`);
+      try { fs.writeFileSync(archived, old, { flag: 'wx', mode: 0o600 }); }
+      catch (e) { if (e.code !== 'EEXIST' || !fs.lstatSync(archived).isFile() || fs.lstatSync(archived).isSymbolicLink() || !fs.readFileSync(archived).equals(old)) throw new Error('Cannot preserve prior request'); }
+    }
   const git = spawnSync('git', ['rev-parse', '--git-path', 'icc-blog-lease.json'], { cwd: SITE_ROOT, encoding: 'utf8' });
   if (git.status !== 0 || git.error) throw new Error('Current Blog lease unavailable');
   const lease = JSON.parse(fs.readFileSync(path.resolve(SITE_ROOT, git.stdout.trim())));
   if (!Number.isSafeInteger(lease.expiresAt) || lease.expiresAt <= Date.now()) throw new Error('Current Blog lease expired');
-  const expiresAt = Math.min(lease.expiresAt, Date.now() + 60 * 60 * 1000);
-  const revision = exchange.publish({ repo: SITE_ROOT, type: 'request', expectedParent, requestHash, payload: input, ...peer, senderId: 'icc-blogs-guide-reviewer-67cf51fcb334-v1', senderPrivateKey: '/workspace/icc-blog-cloud-identities/guide-review-private.pem', senderKeyPin: '67cf51fcb334268c92d2963288356991f38f001acd09a81082fcb81bcc1e0a56', expiresAt });
+  const expiresAt = Math.min(lease.expiresAt, Date.now() + 3 * 60 * 60 * 1000);
+  const parent = expectedParent === 'auto' ? exchange.head({ repo: SITE_ROOT, type: 'request' }) : expectedParent;
+  atomicJson(pendingFile, { version: 1, requestHash, status: 'prepared', parent });
+  const revision = exchange.publish({ repo: SITE_ROOT, type: 'request', expectedParent: parent, requestHash, payload: input, ...peer, senderId: 'icc-blogs-guide-reviewer-67cf51fcb334-v1', senderPrivateKey: '/workspace/icc-blog-cloud-identities/guide-review-private.pem', senderKeyPin: '67cf51fcb334268c92d2963288356991f38f001acd09a81082fcb81bcc1e0a56', expiresAt });
   ownedLease();
-  return { requestHash, revision, slot: input.slot, checkout: input.checkout };
+  atomicJson(pendingFile, { version: 1, requestHash, status: 'sent', revision });
+  return { status: 'awaiting-review', requestHash, revision, slot: input.slot, checkout: input.checkout };
+  } finally { fs.unlinkSync(lock); }
 }
 function acceptResponse({ fixture, privateKey }) {
-  enabled(); const self = recipient('blog'); ownedLease();
+  enabled(); const self = recipient('blog'); ownedLease(); ownedCheckpoint(fixture);
   const input = native.reviewInput(fixture); const requestHash = digest(input);
   const sender = reviewers.find(k => k.id === 'icc-guides-reviewer-38aef630-v1');
   if (!sender || typeof sender.publicKey !== 'string') throw new Error('Guides sender identity unavailable');
@@ -55,9 +104,7 @@ function acceptResponse({ fixture, privateKey }) {
   ownedLease();
   const destination = path.join(path.dirname(path.resolve(fixture)), 'native-review.json');
   const bytes = Buffer.from(JSON.stringify(receipt) + '\n');
-  const privateDir = '/workspace/icc-blog-private-state';
-  const dir = fs.lstatSync(privateDir);
-  if (!dir.isDirectory() || dir.isSymbolicLink() || (dir.mode & 0o077) || (process.getuid && dir.uid !== process.getuid())) throw new Error('Private Blog state unavailable');
+  const privateDir = privateDirectory();
   const lock = path.join(privateDir, 'receipt-update.lock');
   fs.writeFileSync(lock, '', { flag: 'wx', mode: 0o600 });
   const tmp = path.join(path.dirname(destination), `.native-review-${crypto.randomUUID()}.tmp`);
@@ -98,4 +145,4 @@ function acceptResponse({ fixture, privateKey }) {
   native.verifyManaged(fixture);
   return { requestHash, revision: received.revision };
 }
-module.exports = { sendRequest, acceptResponse };
+module.exports = { sendRequest, acceptResponse, planRequest };

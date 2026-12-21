@@ -70,13 +70,13 @@ test('local exchange refs contain only encrypted data and reject stale writers',
   assert.throws(() => transport.receive({ repo: reader, type: 'request', requestHash: '0'.repeat(64), recipientCertificate: pair.cert, recipientPin: pair.pin, privateKey: pair.key, ...verifier(pair) }));
   const next = transport.publish({ ...args, expectedParent: revision }); assert.notEqual(next, revision);
 });
-test('unattended selector blocks public Blog state and unprovisioned wrapper', () => {
+test('unprovisioned unattended wrapper fails before any state operation', () => {
   const { spawnSync } = require('node:child_process');
   const repo = path.resolve(__dirname, '../..');
   const env = { ...process.env, ICC_CLOUD_ROUTINE: '1', ICC_BLOG_NATIVE_REVIEW: '1', ICC_BLOG_UNATTENDED: '1' };
   for (const operation of ['prepare', 'save-state', 'publish']) {
     const r = spawnSync('bash', ['team/scripts/scheduled-run.sh', operation], { cwd: repo, env, encoding: 'utf8' });
-    assert.notEqual(r.status, 0); assert.match(r.stderr, /private handoff is not provisioned/);
+    assert.notEqual(r.status, 0); assert.match(r.stderr, /PRIVATE_BLOG_PREFLIGHT_FAILED/);
   }
 });
 test('author phases fail closed until trusted recipients are provisioned', () => {
@@ -101,4 +101,12 @@ test('exchange refuses an unexpected remote tree before decrypting', t => {
   execFileSync('git', ['push', '-q', 'origin', 'HEAD:refs/heads/icc-blog-private-review-request'], { cwd: writer });
   const transport = require('../agents/shared/privateReviewGit');
   assert.throws(() => transport.receive({ repo: writer, type: 'request', requestHash: '0'.repeat(64), recipientCertificate: pair.cert, recipientPin: pair.pin, privateKey: pair.key, ...verifier(pair) }), /Invalid exchange tree/);
+});
+test('callback request planning reuses an exact verified review and never blindly resends an uncertain request', () => {
+  const { planRequest } = require('../agents/content/nativeBlogUnattended');
+  const current = 'a'.repeat(64), changedLease = 'b'.repeat(64), prior = { requestHash: current, status: 'sent', revision: 'c'.repeat(40) };
+  assert.equal(planRequest(current, current, prior), 'review-ready');
+  assert.equal(planRequest(current, null, prior), 'awaiting-review');
+  assert.equal(planRequest(current, null, { requestHash: current, status: 'prepared' }), 'uncertain');
+  assert.equal(planRequest(changedLease, null, prior), 'send');
 });
