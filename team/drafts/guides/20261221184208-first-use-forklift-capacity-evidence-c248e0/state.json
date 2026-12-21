@@ -1,0 +1,76 @@
+{
+  "id": "20261221184208-first-use-forklift-capacity-evidence-c248e0",
+  "topic": {
+    "id": "first-use-forklift-capacity-evidence",
+    "topic": "First-use forklift lifting-capacity inspection evidence software",
+    "aliases": [],
+    "primaryKeyword": "forklift lifting capacity inspection software",
+    "secondaryKeywords": [],
+    "moduleSlugs": [
+      "calibration-maintenance"
+    ],
+    "audience": "Canadian manufacturing safety and maintenance teams",
+    "problem": "A team needs to review signed first-use forklift lifting capacity inspection evidence against the truck nameplate and document its human decision.",
+    "priority": 10,
+    "proposedAt": "2026-12-21T17:09:46.894Z",
+    "proposedBy": "topic-scout",
+    "outlineChapters": [
+      {
+        "slug": "identify-forklift",
+        "title": "Identify the forklift and inspection",
+        "subsections": [
+          "Identify the truck",
+          "Record the nameplate",
+          "Identify the qualified technician"
+        ]
+      },
+      {
+        "slug": "capture-capacity-evidence",
+        "title": "Capture first-use inspection evidence",
+        "subsections": [
+          "Prepare the inspection record",
+          "Record the technician result",
+          "Identify missing inspection evidence"
+        ]
+      },
+      {
+        "slug": "review-signed-result",
+        "title": "Review the signed inspection result",
+        "subsections": [
+          "Confirm the truck identity",
+          "Compare the result to the nameplate",
+          "Record a human review decision"
+        ]
+      },
+      {
+        "slug": "retain-review-record",
+        "title": "Retain and retrieve the reviewed record",
+        "subsections": [
+          "Link the signed result",
+          "Record unresolved evidence gaps",
+          "Retrieve the completed decision"
+        ]
+      }
+    ],
+    "approval": "approved",
+    "approvedBy": "scout-reviewer",
+    "approvedAt": "2026-12-21T17:09:46.894Z",
+    "reviewRules": {
+      "R1_SCOPE": "pass",
+      "R2_DISTINCT": "pass",
+      "R3_SOURCES": "pass",
+      "R4_ACCURACY": "pass",
+      "R5_FIT": "pass"
+    },
+    "reviewFindings": [],
+    "sources": [
+      "https://isocertificationconsultants.ca/solutions/calibration-maintenance/",
+      "https://www.ccohs.ca/oshanswers/safety_haz/forklift/maintain.html"
+    ]
+  },
+  "productionSlotId": "2026-W52-slot-1",
+  "stage": "reserved",
+  "pages": {},
+  "createdAt": "2026-12-21T18:42:08.010Z",
+  "updatedAt": "2026-12-21T18:42:08.010Z"
+}
