@@ -28,6 +28,12 @@ const atomic = (file, value) => {
 };
 function gitFile(name) { return path.resolve(git(['rev-parse', '--git-path', name])); }
 function readJson(file) { return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; }
+const tokenDigest = token => crypto.createHash('sha256').update(token).digest('hex');
+function ownsLease(local, current, now = Date.now()) {
+  if (!current || typeof local?.token !== 'string' || !local.token || !(current.expiresAt > now)) return false;
+  if (typeof current.tokenHash === 'string' && !Object.hasOwn(current, 'token')) return current.tokenHash === tokenDigest(local.token);
+  return typeof current.token === 'string' && !Object.hasOwn(current, 'tokenHash') && local.token === current.token;
+}
 function fetchBranch(branch) {
   git(['check-ref-format', `refs/heads/${branch}`]);
   const found = git(['ls-remote', '--exit-code', '--heads', 'origin', `refs/heads/${branch}`], { allowMissing: true });
@@ -73,7 +79,7 @@ function fencedPush(commit, branch, publication = false) {
   for (const name of publication ? [kind, 'publish'] : [kind]) {
     const local = readJson(gitFile(`icc-${name}-lease.json`));
     const current = leases[name];
-    if (!current || !local || local.token !== current.token || current.expiresAt <= Date.now()) throw new Error('Routine lease is absent, expired or owned by another run');
+    if (!ownsLease(local, current)) throw new Error('Routine lease is absent, expired or owned by another run');
     current.expiresAt = Date.now() + 3 * 60 * 60 * 1000;
     current.fence = crypto.randomUUID();
   }
@@ -159,7 +165,8 @@ function leaseOperation() {
   const local = readJson(file); const revision = fetchBranch(branch);
   const leases = revision ? JSON.parse(git(['show', `${revision}:leases.json`])) : {};
   const current = leases[kind]; const now = Date.now();
-  const owned = current && local?.token === current.token && current.expiresAt > now;
+  const owned = ownsLease(local, current, now);
+  let newToken;
   if (operation === 'assert-lock') {
     if (!owned) throw new Error('Routine lease is absent, expired or owned by another run; preserve local work');
     console.log('LOCK_HELD'); return;
@@ -167,8 +174,8 @@ function leaseOperation() {
   if (operation === 'acquire') {
     if (owned) { console.log('LOCK_HELD'); return; }
     if (current && current.expiresAt > now) throw new Error('Routine already owned by another run');
-    const token = crypto.randomUUID();
-    leases[kind] = { token, expiresAt: now + 3 * 60 * 60 * 1000 };
+    newToken = crypto.randomUUID();
+    leases[kind] = { tokenHash: tokenDigest(newToken), expiresAt: now + 3 * 60 * 60 * 1000 };
   } else if (operation === 'release') {
     if (!owned) throw new Error('Only the current routine owner may release its lease');
     delete leases[kind];
@@ -177,7 +184,7 @@ function leaseOperation() {
   const tree = leaseTree(blob);
   const commit = createCommit(tree, revision, `ICC ${kind} lease ${operation}`);
   pushCommit(commit, branch); // competing updates reject without clobbering owners
-  if (operation === 'acquire') atomic(file, JSON.stringify(leases[kind]));
+  if (operation === 'acquire') atomic(file, JSON.stringify({ token: newToken, expiresAt: leases[kind].expiresAt }));
   else fs.rmSync(file);
   console.log(operation === 'acquire' ? 'LOCK_ACQUIRED' : 'LOCK_RELEASED');
 }
