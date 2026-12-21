@@ -8,7 +8,7 @@ const { signReceipt } = require('./nativeGuideReceiptSigner');
 const { verifyReceipt } = require('./nativeGuideEnvelope');
 function createReviewer({exchange, receiveOptions, publishOptions, context, checkpoint, signer}) {
   if (!exchange || typeof context!=='function' || !checkpoint || !signer) throw Error('Reviewer dependencies unavailable');
-  function open(){const packet=exchange.receive({...receiveOptions,channel:'guide',type:'request',requestHash:null});const checked=validatePacket(packet.payload,context(packet.payload));return {revision:packet.revision,request:packet.payload,...checked};}
+  function open(){const packet=exchange.receive({...receiveOptions,channel:'guide',type:'request',requestHash:null});const live=context(packet.payload),checked=validatePacket(packet.payload,live);return {revision:packet.revision,request:packet.payload,...checked,...(live.comparisons?{comparisons:live.comparisons}:{})};}
   async function respond({expected,verdict,claim,expectedParent}) {
     const current=open();if (!expected || current.revision!==expected.revision || current.inputHash!==expected.inputHash) throw Error('Guide request changed');
     const identity={inputHash:current.inputHash,revision:current.revision};let receipt;
