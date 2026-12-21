@@ -30,8 +30,18 @@ if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
 fi
 status() { echo; echo "$*"; }
 fail() { status "GUIDE_FAILED"; exit 1; }
-restore_state() { routine_state restore; }
-save_state() { assert_routine; routine_state save; }
+restore_state() {
+  if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+    echo 'Native Guide private restore is not configured' >&2; return 1
+  fi
+  routine_state restore
+}
+save_state() {
+  if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
+    echo 'Native Guide private checkpoint is not configured' >&2; return 1
+  fi
+  assert_routine; routine_state save
+}
 GIT_ID=(-c "user.name=${GIT_AUTHOR_NAME:-ICC guide pipeline}" -c "user.email=${GIT_AUTHOR_EMAIL:-guides@isocertificationconsultants.ca}")
 
 require_job() {
