@@ -102,3 +102,20 @@ test('exchange refuses an unexpected remote tree before decrypting', t => {
   const transport = require('../agents/shared/privateReviewGit');
   assert.throws(() => transport.receive({ repo: writer, type: 'request', requestHash: '0'.repeat(64), recipientCertificate: pair.cert, recipientPin: pair.pin, privateKey: pair.key, ...verifier(pair) }), /Invalid exchange tree/);
 });
+test('receiver handles signed review through encrypted disposable refs and rejects changed context', t => {
+  const blog=keypair(t), guides=keypair(t), dir=fs.mkdtempSync(path.join(os.tmpdir(),'icc-review-receiver-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const bare=path.join(dir,'origin.git'), author=path.join(dir,'author'), reviewer=path.join(dir,'reviewer');
+  for(const [args,cwd] of [[['init','--bare','-q',bare],dir],[['init','-q',author],dir],[['init','-q',reviewer],dir],[['remote','add','origin',bare],author],[['remote','add','origin',bare],reviewer]])execFileSync('git',args,{cwd,stdio:'ignore'});
+  const transport=require('../agents/shared/privateReviewGit'), {makeReceiver}=require('../agents/content/guidesBlogReviewReceiver'), {VERSION}=require('../agents/content/nativeReviewEnvelope');
+  const input={assignment:{draft:{slotDate:'2026-12-21',title:'Title',metaDescription:'Meta'}},slot:'2026-12-21',checkout:'a'.repeat(40),run:'b'.repeat(64),title:'Title',meta:'Meta',body:'Body',normalizedBody:'body',comparisons:[],rubric:'rules',facts:'facts',capabilities:'capabilities'};
+  let lease={tokenHash:input.run,expiresAt:Date.now()+60000};const context=()=>({slot:input.slot,checkout:input.checkout,lease,now:Date.now(),normalizedBody:'body',comparisons:[],rubric:'rules',facts:'facts',capabilities:'capabilities'});
+  const requestHash=digest(input);transport.publish({repo:author,type:'request',expectedParent:null,requestHash,payload:input,recipientCertificate:guides.cert,recipientPin:guides.pin,...sender(blog)});
+  const reviewId='icc-guides-reviewer-38aef630-v1',pub=fs.readFileSync(guides.signPublic,'utf8');
+  const receiver=makeReceiver({exchange:transport,context,pins:{publicKey:pub,receive:{repo:reviewer,recipientCertificate:guides.cert,recipientPin:guides.pin,privateKey:guides.key,...verifier(blog)},publish:{repo:reviewer,recipientCertificate:blog.cert,recipientPin:blog.pin,senderId:reviewId,senderPrivateKey:guides.signPrivate,senderKeyPin:guides.signPin}}});
+  const request=receiver.receive();const verdict={completion:'completed',trace:{reviewer:reviewId,nativeEvidence:'independent test'},originality:{pass:true,score:90,flaggedSentences:[],selfPlagiarismFlags:[],aiClicheCount:0,genericParagraphCount:0,overallAssessment:'Distinct',rewriteInstructions:null},claims:{screening:{findings:[]},adjudication:{decisions:[]}},productClaims:{reviewed:true,pass:true,assessments:[]}};
+  const statement={version:VERSION,inputHash:requestHash,verdict}, signature=crypto.sign(null,Buffer.from(canonical(statement)),fs.readFileSync(guides.signPrivate)).toString('base64'),receipt={...statement,signature};
+  lease={tokenHash:'c'.repeat(64),expiresAt:Date.now()+60000};assert.throws(()=>receiver.respond({request,receipt,expectedParent:null,expiresAt:Date.now()+30000}),/lease/i);lease={tokenHash:input.run,expiresAt:Date.now()+60000};
+  assert.throws(()=>receiver.respond({request,receipt:{...receipt,inputHash:'f'.repeat(64)},expectedParent:null,expiresAt:Date.now()+30000}),/receipt/i);
+  receiver.respond({request,receipt,expectedParent:null,expiresAt:Date.now()+30000});
+  const got=transport.receive({repo:author,type:'response',requestHash,recipientCertificate:blog.cert,recipientPin:blog.pin,privateKey:blog.key,expectedSender:reviewId,senderPublicKey:pub,senderKeyPin:guides.signPin});assert.deepEqual(got.payload,receipt);
+});
