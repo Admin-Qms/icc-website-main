@@ -825,13 +825,25 @@ blogCmd
   .description("Run the full daily blog pipeline — pick keyword, write, QA, publish")
   .option("--dry-run", "run every step and check, but write nothing to the site")
   .option("--force", "publish even if an article dated today already exists")
-  .option("--fixture <file>", "publish a ready-written draft (JSON) through the checks instead of calling the writer")
+   .option("--fixture <file>", "publish a ready-written draft (JSON) through the checks instead of calling the writer")
+  .option("--native-output-receipt <file>", "write validated materialization details for the restricted wrapper")
   .action(async (opts) => {
     banner();
     console.log(chalk.cyan(`\n  Pipeline: DAILY BLOG PUBLISH${opts.dryRun ? " (dry run)" : ""}\n`) + "-".repeat(65));
 
     const contentManager = require("./agents/content/contentManager");
+    if (opts.nativeOutputReceipt && (process.env.ICC_BLOG_NATIVE_REVIEW !== '1' || opts.dryRun || !opts.fixture)) throw new Error('Native output receipt requires a native publication');
+    if (process.env.ICC_BLOG_NATIVE_REVIEW === '1' && !opts.dryRun) {
+      if (!opts.fixture || !opts.nativeOutputReceipt) throw new Error('Native publication requires a materialization receipt');
+      require('./scripts/native-blog-output').preflight(opts.fixture);
+    }
     const result = await contentManager.publishDaily({ dryRun: opts.dryRun, force: opts.force, fixture: opts.fixture });
+    if (opts.nativeOutputReceipt) {
+      if (!result.success || result.skipped || result.dryRun || !result.materialized) {
+        printBlogResult(result); process.exitCode = 1; return;
+      }
+      require('fs').writeFileSync(opts.nativeOutputReceipt, JSON.stringify(result.materialized), { flag: 'wx', mode: 0o600 });
+    }
     printBlogResult(result);
 
     console.log("\n" + "=".repeat(65) + "\n");

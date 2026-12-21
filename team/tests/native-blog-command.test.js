@@ -28,7 +28,7 @@ test('native Blog commands require a pinned exact review without provider access
   const network = path.join(tmp,'network-block.cjs');
   fs.writeFileSync(network, "global.fetch=()=>{throw Error('Unexpected network call')};for(const name of ['node:http','node:https'])require(name).request=()=>{throw Error('Unexpected network call')};\n");
   const contentDir=path.join(tmp,'content/blog'), imagesDir=path.join(tmp,'public/images/blog'); fs.rmSync(contentDir,{recursive:true,force:true});fs.mkdirSync(contentDir,{recursive:true}); fs.mkdirSync(imagesDir,{recursive:true});
-  const prior=path.join(contentDir,'prior-post.md');fs.writeFileSync(prior,'---\ntitle: Prior post\ndate: 2026-12-01\n---\nA separate comparison article.\n');git('add','content/blog/prior-post.md');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-q','-m','comparison corpus');
+  const prior=path.join(contentDir,'prior-post.md');fs.writeFileSync(prior,'---\ntitle: Prior post\ndate: 2026-12-01\n---\nA separate comparison article.\n');git('add','content/blog/prior-post.md');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-q','-m','comparison corpus');git('update-ref','refs/remotes/origin/main','HEAD');
   const env = {...process.env, ICC_ENV_FILE:path.join(tmp,'absent.env'), ICC_CLOUD_ROUTINE:'1', ICC_BLOG_NATIVE_REVIEW:'1', BLOG_CONTENT_DIR:contentDir, BLOG_IMAGE_DIR:imagesDir, BLOG_DRAFT_DIR:path.join(tmp,'team/drafts/blog'), NODE_OPTIONS:`--require=${network}`, CLAUDE_API_KEY:'fixture-not-a-real-key', OPENAI_API_KEY:''};
   const command = args => spawnSync(process.execPath,['team/pm.js','blog',...args],{cwd:tmp,env,encoding:'utf8',timeout:30000,maxBuffer:20000000});
   const seed=path.join(tmp,'team/drafts/iso-certification-audit-stage-1-vs-stage-2');
@@ -61,6 +61,17 @@ test('native Blog commands require a pinned exact review without provider access
   const reqs=command(['image-requests','--fixture',fixture]);assert.equal(reqs.status,0,reqs.stderr);const images=JSON.parse(reqs.stdout);assert.equal(images.length,3);
   for(const [index,image] of images.entries()) { const raster=path.join(tmp,`image-${index}.png`);await sharp({create:{width:1500,height:900,channels:3,background:{r:35+index*60,g:70,b:110}}}).png().toFile(raster);const imported=command(['import-image','--fixture',fixture,'--id',image.id,'--file',raster]);assert.equal(imported.status,0,imported.stderr); }
   const dry=command(['publish','--fixture',fixture,'--dry-run']);assert.equal(dry.status,0,dry.stderr || dry.stdout);assert.match(dry.stdout,/26\/26 passed/);
+  const skipStub=path.join(tmp,'skip-stub.cjs');fs.writeFileSync(skipStub,`const m=require(${JSON.stringify(path.join(tmp,'team/agents/content/contentManager.js'))});m.publishDaily=async()=>({success:false,skipped:true,reason:'fixture skipped'});`);
+  const skipReceipt=path.join(tmp,'skip-receipt.json');const falseSuccess=spawnSync(process.execPath,['--require',skipStub,'team/pm.js','blog','publish','--fixture',fixture,'--native-output-receipt',skipReceipt],{cwd:tmp,env,encoding:'utf8',timeout:30000});
+  assert.notEqual(falseSuccess.status,0,'a CLI skip must fail the publication contract');assert.equal(fs.existsSync(skipReceipt),false);
+  const stale=path.join(contentDir,'stale-other.md');fs.writeFileSync(stale,`---\ntitle: Stale unrelated\ndate: ${draft.slotDate}\n---\nUnapproved.\n`);
+  const materialization=path.join(tmp,'materialization.json');const skipped=command(['publish','--fixture',fixture,'--native-output-receipt',materialization]);
+  assert.notEqual(skipped.status,0,'a skip cannot be a materialized success');assert.equal(fs.existsSync(materialization),false);assert.ok(fs.existsSync(stale));fs.unlinkSync(stale);
+  const materialized=command(['publish','--fixture',fixture,'--native-output-receipt',materialization]);assert.equal(materialized.status,0,materialized.stderr||materialized.stdout);
+  const output=JSON.parse(fs.readFileSync(materialization));assert.equal(output.files.length,4);
+  for(const item of output.files) assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(tmp,item.path))).digest('hex'),item.sha256);
+  fs.unlinkSync(path.join(tmp,output.files[0].path));fs.rmSync(path.join(tmp,'public/images/blog',output.slug),{recursive:true,force:true});fs.unlinkSync(materialization);
+
   const targetSlug=require('../agents/shared/contentStore').slugify(draft.title),localTarget=path.join(contentDir,`${targetSlug}.md`);fs.writeFileSync(localTarget,`---\ntitle: ${JSON.stringify(draft.title)}\ndate: ${draft.slotDate}\n---\nLocal candidate.\n`);const finalVerify=command(['verify-native','--fixture',fixture]);assert.equal(finalVerify.status,0,finalVerify.stderr);fs.unlinkSync(localTarget);
   fs.writeFileSync(prior,'---\ntitle: Prior post\ndate: 2026-12-01\n---\nChanged comparison corpus.\n');assert.notEqual(check().status,0,'changed comparison must block');fs.writeFileSync(prior,'---\ntitle: Prior post\ndate: 2026-12-01\n---\nA separate comparison article.\n');
   const rogue=path.join(contentDir,'untracked.md');fs.writeFileSync(rogue,'---\ntitle: Unexpected\ndate: 2026-12-01\n---\nUnexpected.\n');assert.notEqual(check().status,0,'untracked comparison must block');fs.unlinkSync(rogue);
