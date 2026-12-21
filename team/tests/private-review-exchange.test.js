@@ -119,6 +119,10 @@ test('receiver handles signed review through encrypted disposable refs and rejec
   const statement={version:VERSION,inputHash:requestHash,verdict}, signature=crypto.sign(null,Buffer.from(canonical(statement)),fs.readFileSync(guides.signPrivate)).toString('base64'),receipt={...statement,signature};
   lease={tokenHash:'c'.repeat(64),expiresAt:Date.now()+60000};assert.throws(()=>receiver.respond({request,receipt,expectedParent:null,expiresAt:Date.now()+30000}),/lease/i);lease={tokenHash:input.run,expiresAt:Date.now()+60000};
   assert.throws(()=>receiver.respond({request,receipt:{...receipt,inputHash:'f'.repeat(64)},expectedParent:null,expiresAt:Date.now()+30000}),/receipt/i);
-  receiver.respond({request,receipt,expectedParent:null,expiresAt:Date.now()+30000});
+  const checkpointDir=path.join(dir,'checkpoint');fs.mkdirSync(checkpointDir,{mode:0o700});const store=require('../agents/content/guidesReviewCheckpoint').createCheckpoint(checkpointDir),owner=store.claim(request);
+  const first=receiver.respond({request,receipt,expectedParent:null,expiresAt:Date.now()+30000,saveOutcome:(r,v)=>store.save(r,owner.claim,v)});
+  const saved=store.claim(receiver.receive());assert.equal(saved.status,'reviewed');assert.deepEqual(saved.receipt,receipt);
+  assert.throws(()=>receiver.respond({request,receipt:saved.receipt,expectedParent:null,expiresAt:Date.now()+30000}),/Stale exchange revision/);
+  const second=receiver.respond({request,receipt:saved.receipt,expectedParent:first,expiresAt:Date.now()+30000});assert.notEqual(second,first);
   const got=transport.receive({repo:author,type:'response',requestHash,recipientCertificate:blog.cert,recipientPin:blog.pin,privateKey:blog.key,expectedSender:reviewId,senderPublicKey:pub,senderKeyPin:guides.signPin});assert.deepEqual(got.payload,receipt);
 });
