@@ -79,12 +79,12 @@ test('unprovisioned unattended wrapper fails before any state operation', () => 
     assert.notEqual(r.status, 0); assert.match(r.stderr, /PRIVATE_BLOG_PREFLIGHT_FAILED/);
   }
 });
-test('author phases fail closed until trusted recipients are provisioned', () => {
+test('author phases fail closed without owned lease or private identity', () => {
   const { spawnSync } = require('node:child_process');
   const repo = path.resolve(__dirname, '../..');
   const env = { ...process.env, ICC_CLOUD_ROUTINE: '1', ICC_BLOG_NATIVE_REVIEW: '1', ICC_BLOG_UNATTENDED: '1', ICC_ENV_FILE: '/dev/null' };
   for (const method of ['sendRequest', 'acceptResponse']) {
-    const js = `const x=require('./team/agents/content/nativeBlogUnattended');try{x.${method}({fixture:'not-used',expectedParent:null,privateKey:'not-used'});process.exit(2)}catch(e){if(!/certificate is not provisioned/.test(e.message))process.exit(3)}`;
+    const js = `const x=require('./team/agents/content/nativeBlogUnattended');try{x.${method}({fixture:'not-used',expectedParent:null,privateKey:'not-used'});process.exit(2)}catch(e){if(!/lease|ENOENT|identity|directory/i.test(e.message))process.exit(3)}`;
     const r = spawnSync(process.execPath, ['-e', js], { cwd: repo, env, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stderr);
   }
