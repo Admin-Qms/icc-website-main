@@ -51,24 +51,27 @@ require_job() {
 case "${1:-}" in
   prepare)
     claim_routine
+    if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then trap 'release_routine || true' EXIT; fi
     git fetch origin main
     git checkout -q -B main origin/main
     npm ci --prefix team --no-audit --no-fund
     npm ci --no-audit --no-fund
     if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then
-      node -e "require('./team/agents/content/nativeGuideRuntime').ready()" || { release_routine || true; fail; }
+      node -e "require('./team/agents/content/nativeGuideRuntime').ready()" || fail
     else
       node team/scripts/provider-status.js >&2
     fi
-    restore_state
+    restore_state || fail
     out="$(mktemp)"
     node team/pm.js guide brief --scheduled 2>&1 | tee "$out" >&2 || true
     folder="$(sed -n 's/^GUIDE_BRIEF //p' "$out" | tail -n 1)"
     if [ -n "$folder" ]; then
       save_state "prepare $(basename "$folder")" >/dev/null
+      if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then trap - EXIT; fi
       status "GUIDE_BRIEF $folder"
     elif grep -q '^NOTHING_TO_GENERATE' "$out"; then
       release_routine
+      if [ "${ICC_GUIDE_NATIVE_REVIEW:-0}" = 1 ]; then trap - EXIT; fi
       status "NOTHING_TO_GENERATE"
     else
       fail
