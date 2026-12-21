@@ -8,7 +8,7 @@ const {validateTrustedReviewers}=require('./nativeGuideTrust');
 const {createNativeGuideChapterService}=require('./nativeGuideChapterService');
 const {createNativeGuideAuditService}=require('./nativeGuideAuditService');
 const {verifyNativeAuditProof}=require('./nativeGuideAuditProof');
-const CODE_FILES=['agents/content/guideChapterReview.js','agents/content/guideChapterResolution.js','agents/content/guideEditorial.js','agents/content/guideAudit.js','agents/content/guideAuditComparisons.js','agents/content/guideQA.js','agents/content/guideResearch.js','agents/content/nativeGuideEnvelope.js','agents/content/nativeGuidePayload.js','agents/content/nativeGuideVerdicts.js','agents/content/nativeGuideChapterCore.js','agents/content/nativeGuideChapterService.js','agents/content/nativeGuidePredecessors.js','agents/content/nativeGuideFailureHistory.js','agents/content/nativeGuideAuditHistory.js','agents/content/nativeGuideAuditCore.js','agents/content/nativeGuideAuditService.js','agents/content/nativeGuideAuditProof.js','agents/content/nativeGuideRuntime.js','agents/content/nativeGuideReviewKeys.js','agents/content/nativeGuideTrust.js'];
+const CODE_FILES=['agents/content/guideChapterReview.js','agents/content/guideChapterResolution.js','agents/content/guideEditorial.js','agents/content/guideAudit.js','agents/content/guideAuditComparisons.js','agents/content/guideQA.js','agents/content/guideResearch.js','agents/content/nativeGuideEnvelope.js','agents/content/nativeGuidePayload.js','agents/content/nativeGuideVerdicts.js','agents/content/nativeGuideChapterCore.js','agents/content/nativeGuideChapterService.js','agents/content/nativeGuidePredecessors.js','agents/content/nativeGuideFailureHistory.js','agents/content/nativeGuideAuditHistory.js','agents/content/nativeGuideAuditCore.js','agents/content/nativeGuideAuditService.js','agents/content/nativeGuideAuditProof.js','agents/content/nativeGuideRuntime.js','agents/content/nativeGuideConfiguration.js','agents/content/nativeGuideReviewKeys.js','agents/content/nativeGuideTrust.js'];
 function trusted() { return validateTrustedReviewers(keys,process.env.CODEX_ENVIRONMENT_ID); }
 function ready() {
   if(process.env.ICC_CLOUD_ROUTINE!=='1'||process.env.ICC_GUIDE_NATIVE_REVIEW!=='1')throw new Error('Native Guide requires its explicit Cloud mode');
@@ -16,9 +16,12 @@ function ready() {
   if(['GUIDE_CONTENT_DIR','GUIDE_IMAGE_DIR','GUIDE_DRAFT_DIR','GUIDE_REPORT_DIR','GUIDE_QUEUE_PATH','GUIDE_CAPABILITY_PATH'].some(k=>process.env[k]))throw new Error('Native Guide requires canonical managed paths');
   if(process.env.GUIDE_STATE_BRANCH && process.env.GUIDE_STATE_BRANCH!=='guide-state')throw new Error('Native Guide requires the production Guide state branch');
   trusted();
-  // Fail closed until audit failure retention/retry limits and cross-Cloud
-  // interoperability have been independently completed and reviewed.
-  throw new Error('Native Guide integration is not yet release-ready');
+  const {verifyConfiguration}=require('./nativeGuideConfiguration');
+  verifyConfiguration({environment:process.env.CODEX_ENVIRONMENT_ID,expectedEnvironment:'ccarenv_b64_Y2NhcmVudl8zOGFlZjYzMGUwZDA4MTkxYmJmZTE5MDk4Mjk4OThiYg',identityDir:'/workspace/icc-guides-cloud-identities',privateDir:'/workspace/icc-guides-private-state',guidesCertPin:'99ac61ec8d5a6abc3fef675d30913eabe01ce2b167c8fc1084951df1e6534afc',blogCertPin:'2036b575d1c7f3b3eb37c6fae202126cc95aa8c32dda03441b9ab0c636bddb43',signerPin:'de135a562aae8099fe5916cb2dbdb80c7e77888de8eac4879c4e38a0f67d1906'});
+  const origin=checked('git',['remote','get-url','origin']);
+  if(!/(?:github\.com[:/])Admin-Qms\/icc-website-main(?:\.git)?$/i.test(origin))throw new Error('Guide repository identity mismatch');
+  const head=checked('git',['rev-parse','HEAD']);const remote=checked('git',['ls-remote','--exit-code','--heads','origin','refs/heads/main']).split(/\s+/)[0];if(head!==remote)throw new Error('Guide main changed');
+  assertSource();assertLease();assertDigestLease();
 }
 function checked(cmd,args) {
   try { return execFileSync(cmd,args,{cwd:config.SITE_ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim(); }
@@ -30,6 +33,14 @@ function assertSource() {
   if(checked('git',['status','--porcelain','--untracked-files=no']))throw new Error('Native Guide requires a clean tracked checkout');
 }
 function assertLease(){ checked(process.execPath,['team/scripts/routine-state.js','assert-lock','--kind','guides']); }
+function assertDigestLease(){
+ const rev=checked('git',['ls-remote','--exit-code','--heads','origin','refs/heads/icc-routine-locks']).split(/\s+/)[0];
+ checked('git',['fetch','-q','--no-tags','origin','+refs/heads/icc-routine-locks:refs/remotes/origin/icc-routine-locks']);
+ if(checked('git',['rev-parse','refs/remotes/origin/icc-routine-locks'])!==rev)throw Error('Guide lease changed');
+ const remote=JSON.parse(checked('git',['show',rev+':leases.json'])).guides;
+ const local=JSON.parse(fs.readFileSync(path.resolve(config.SITE_ROOT,checked('git',['rev-parse','--git-path','icc-guides-lease.json'])),'utf8'));
+ if(typeof local.token!=='string'||!local.token||!remote||Object.hasOwn(remote,'token')||remote.tokenHash!==crypto.createHash('sha256').update(local.token).digest('hex')||!Number.isFinite(remote.expiresAt)||remote.expiresAt<=Date.now())throw Error('Digest Guide lease unavailable');
+}
 function authorize(){ready();assertSource();assertLease();}
 function identity(){
   ready();assertSource();assertLease();
