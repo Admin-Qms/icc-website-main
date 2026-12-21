@@ -8,7 +8,7 @@ const { validateReviewContext } = require('./guidesBlogReviewContext');
 const { digest, verifyEnvelope } = require('./nativeReviewEnvelope');
 const reviewers = require('./nativeBlogReviewKeys');
 const GUIDES_ID = 'icc-guides-reviewer-38aef630-v1';
-const configured = Object.freeze({ guidesCertificate: null, guidesPin: null });
+const configured = Object.freeze({ guidesCertificate: 'exchange-cert.pem', guidesPin: '99ac61ec8d5a6abc3fef675d30913eabe01ce2b167c8fc1084951df1e6534afc' });
 function makeReceiver({ exchange, context, pins }) {
   if (!exchange || typeof exchange.receive !== 'function' || typeof exchange.publish !== 'function' || typeof context !== 'function' || !pins?.receive || !pins?.publish || !pins.publicKey) throw Error('Reviewer configuration unavailable');
   function receive() {
