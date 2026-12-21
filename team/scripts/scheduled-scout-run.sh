@@ -19,8 +19,77 @@ source team/scripts/routine-common.sh
 
 status() { echo; echo "$*"; }
 fail() { status "SCOUT_FAILED"; exit 1; }
+native_failure_cleanup() {
+  local rc=$?
+  trap - EXIT
+  if [ "$rc" -ne 0 ]; then release_routine || true; fi
+  exit "$rc"
+}
+native_publication_cleanup() {
+  local rc=$?
+  trap - EXIT
+  release_publication || true
+  if [ "$rc" -ne 0 ]; then release_routine || true; fi
+  exit "$rc"
+}
 
 case "${1:-}" in
+  "native-prepare")
+    [ "${ICC_CLOUD_ROUTINE:-0}" = 1 ] || fail
+    claim_routine
+    trap native_failure_cleanup EXIT
+    git fetch origin main
+    git checkout -q -B main origin/main
+    npm ci --prefix team --no-audit --no-fund
+    npm ci --no-audit --no-fund
+    out="$(mktemp)"
+    node team/pm.js scout status | tee "$out"
+    if grep -q '^NOTHING_TO_SCOUT' "$out"; then release_routine; fi
+    trap - EXIT
+    ;;
+
+  "native-request")
+    [ "${ICC_CLOUD_ROUTINE:-0}" = 1 ] || fail
+    assert_routine
+    proposals="${2:?usage: native-request <proposals.json> <temporary-request>}"
+    request="${3:?usage: native-request <proposals.json> <temporary-request>}"
+    node team/pm.js scout native-request --proposal "$proposals" --out "$request"
+    ;;
+
+  "native-apply")
+    [ "${ICC_CLOUD_ROUTINE:-0}" = 1 ] || fail
+    publication_clean_index
+    trap native_failure_cleanup EXIT
+    claim_publication
+    trap native_publication_cleanup EXIT
+    git pull --no-rebase -q origin main
+    proposals="${2:?usage: native-apply <proposals.json> <receipt.json> <reviewer-id>}"
+    receipt="${3:?usage: native-apply <proposals.json> <receipt.json> <reviewer-id>}"
+    reviewer="${4:?usage: native-apply <proposals.json> <receipt.json> <reviewer-id>}"
+    out="$(mktemp)"
+    node team/pm.js scout native-apply --proposal "$proposals" --receipt "$receipt" --reviewer "$reviewer" 2>&1 | tee "$out" >&2 || fail
+    if grep -q '^SCOUT_NOTHING_ACCEPTED' "$out"; then
+      release_routine; status 'SCOUT_NOTHING_ACCEPTED'; exit 0
+    fi
+    grep -q '^SCOUT_APPLIED' "$out" || fail
+    [ -n "$(git status --porcelain -- "${FILES[@]}")" ] || fail
+    receipt_id="$(sed -n 's/^NATIVE_SCOUT_RECEIPT //p' "$out" | tail -n 1)"
+    [[ "$receipt_id" =~ ^[a-f0-9]{64}$ ]] || fail
+    run_content_tests || fail
+    summary="$(sed -n 's/^SCOUT_SUMMARY //p' "$out" | tail -n 1)"
+    [ -n "$summary" ] || fail
+    publication_clean_index
+    git add -- "${FILES[@]}"
+    git "${GIT_ID[@]}" commit -q -m "Topic scout: $summary"
+    git pull --no-rebase -q origin main
+    assert_routine
+    node team/scripts/routine-state.js assert-lock --kind publish
+    node team/scripts/publication-scope.js check "${FILES[@]}"
+    node team/scripts/routine-state.js push --kind scout --native-receipt-id "$receipt_id"
+    release_routine
+    status "SCOUT_PUSHED $summary"
+    ;;
+
   prepare)
     claim_routine
     git fetch origin main

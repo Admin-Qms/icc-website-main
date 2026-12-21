@@ -28,6 +28,17 @@ const relevantPage = async url => ({ ok: true, status: 200, text: `Guidance on c
 const passAll = Object.fromEntries(Object.keys(REVIEW_RULES).map(k => [k, 'pass']));
 const approveAll = async () => ({ rules: passAll, findings: [], overlapEvidence: [] });
 
+test('fail-closed native review does not park or bank an unavailable verdict', async t => {
+  const { scout, paths } = setup(t);
+  const report = await scout.applyProposals({ guideTopics: [topic()] }, {
+    fetchPage: relevantPage, reviewer: async () => { throw new Error('native receipt unavailable'); }, noPark: true,
+  });
+  assert.equal(report.guideTopics.pendingReview.length, 0);
+  assert.equal(report.guideTopics.rejected.length, 1);
+  assert.equal(report.bankAdded.length, 0);
+  assert.deepEqual(queue(paths), []);
+});
+
 function writePublishedGuide(paths) {
   const directory = path.join(paths.CONTENT_DIR, 'document-control-software');
   const chapters = [

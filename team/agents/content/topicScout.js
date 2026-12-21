@@ -193,7 +193,7 @@ ${Object.entries(REVIEW_RULES).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
     };
     const comparisons = new Map(existingTopics.map(entry => [entry.id, entry]));
     try {
-      const result = await reviewer(system, JSON.stringify(payload), 2048, topicReviewSchema(REVIEW_KEYS, existingTopics));
+      const result = await reviewer(system, JSON.stringify(payload), 2048, topicReviewSchema(REVIEW_KEYS, existingTopics), { pages });
       let rules = result?.rules;
       const valid = REVIEW_KEYS.every(key => ['pass', 'fail'].includes(rules?.[key])) && Array.isArray(result.findings)
         && (!CLOUD_ROUTINE || (exactKeys(result, ['rules', 'findings', 'overlapEvidence']) && exactKeys(rules, REVIEW_KEYS) && result.findings.every(f => typeof f === 'string' && f.trim())));
@@ -220,7 +220,7 @@ ${Object.entries(REVIEW_RULES).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
     for (const s of sources) {
       if (isBlocked(s.url, blocked)) return { verdict: 'reject', findings: [`${s.url}: domain is on the blocked-source list`], pages };
       const page = await fetchPage(s.url);
-      const entry = { ...s, trusted: isTrusted(s.url, trusted), reachable: Boolean(page?.ok), text: page?.text || '' };
+      const entry = { ...s, trusted: isTrusted(s.url, trusted), reachable: Boolean(page?.ok), status: Number(page?.status) || 0, text: page?.text || '' };
       pages.push(entry);
       if (!entry.reachable) return { verdict: 'reject', findings: [`${s.url}: could not be fetched (HTTP 200 required)`], pages };
       if (!isICC(s.url) && !known.has(normalizeUrl(s.url)) && !mentionsTopic(entry.text, topic)) return { verdict: 'reject', findings: [`${s.url}: fetched page does not mention the topic`], pages };
@@ -229,7 +229,7 @@ ${Object.entries(REVIEW_RULES).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
     return { ...review, pages };
   }
 
-  async function applyProposals(proposals, { now = new Date(), fetchPage = defaultFetchPage, reviewer = defaultReviewer, dryRun = false } = {}) {
+  async function applyProposals(proposals, { now = new Date(), fetchPage = defaultFetchPage, reviewer = defaultReviewer, dryRun = false, noPark = false } = {}) {
     const status = scoutStatus();
     const report = { blogKeywords: { added: [], rejected: [] }, guideTopics: { approved: [], rejected: [], pendingReview: [], reReviewed: [] }, topicSources: { stocked: [], rejected: [], unavailable: [] }, bankAdded: [], changed: false };
     const reject = (bucket, item, reasons) => report[bucket].rejected.push({ item, reasons: [].concat(reasons) });
@@ -329,6 +329,7 @@ ${Object.entries(REVIEW_RULES).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
       }
       const review = await judgeTopic(entry, sources, context(), judge);
       if (review.verdict === 'reject') { reject('guideTopics', label, review.findings); continue; }
+      if (review.verdict === 'unavailable' && noPark) { reject('guideTopics', label, review.findings); continue; }
       if (review.verdict === 'approve') {
         bankSources(review.pages); Object.assign(entry, approvalStamp(review), { sources: sources.map(s => s.url) }); report.guideTopics.approved.push(t.id);
       } else {
