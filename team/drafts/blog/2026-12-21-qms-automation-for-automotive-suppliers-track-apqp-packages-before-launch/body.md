@@ -6,7 +6,7 @@
 
 QMS automation for automotive suppliers can give a quality manager a more organized view of APQP packages across suppliers and parts. The immediate payoff is a clearer launch-readiness discussion: the team can identify the package under review, see its recorded status and ask who will resolve an outstanding supplier task before making a decision.
 
-**Illustrative example:** An Ontario automotive parts manufacturer is preparing to launch a new component sourced from a supplier. The quality manager finds an open supplier task associated with that part's APQP package and asks engineering to examine the supporting information. The team records its own readiness decision; a customer approval, if required, follows the customer's separate process.
+**Illustrative example:** An Ontario automotive parts manufacturer is preparing to launch a new component sourced from a supplier. The quality manager finds an open supplier task associated with that part's APQP package and asks engineering to examine the supporting information. The team records its own readiness decision after the review.
 
 [Book a demo](/contact/) to inspect a sample supplier and part, see the APQP package status and discuss how an open task reaches the people responsible for it.
 
@@ -18,7 +18,7 @@ Start with the decision the team needs to make, then establish which supplier an
 
 **A status has meaning only in context.** A quality manager should be able to explain which supplier and part the package represents, what work it covers and which review is pending. A completed item on one part should not be assumed to describe another part or an unreviewed revision.
 
-ICC's [Supplier Quality module](/solutions/supplier-quality/) tracks APQP packages by supplier and part and shows their approval status. That gives the buyer a specific workflow to evaluate. It does not decide whether the part conforms, whether a customer has approved it or whether a shipment should be released.
+ICC's [Supplier Quality module](/solutions/supplier-quality/) tracks APQP packages by supplier and part and shows their approval status. That gives the buyer a specific workflow to evaluate alongside the organization’s review process.
 
 Before the review, gather the details that let the team identify the work:
 
@@ -29,7 +29,7 @@ Before the review, gather the details that let the team identify the work:
 
 A common mistake is to ask whether a supplier is ready without specifying the part or the decision being considered. A supplier may support different products and tasks. Narrowing the question helps the responsible people investigate the right package rather than relying on a broad label.
 
-> **Key Consideration:** Internal package status and customer production-part approval are separate matters. Treat each according to the applicable process and customer instructions.
+> **Key Consideration:** An internal package status does not establish technical conformity or customer production-part approval. Follow the applicable customer process and retain evidence of its decision separately.
 
 ## Step 2: Map the APQP package to the launch work
 
@@ -39,15 +39,19 @@ Advanced Product Quality Planning, or APQP, organizes activities around product 
 
 The [Automotive Industry Action Group](https://www.aiag.org/) publishes automotive core-tools resources, including APQP and PPAP. Use the applicable manuals and customer instructions for the detailed obligations; a software display is not a substitute for either. The purpose of the internal tracking view is to support the team's own coordination and review.
 
-**Illustrative example:** The Ontario manufacturer identifies a supplier package for the new component and lists the items needed for its internal launch discussion. Engineering reviews the technical material, while the quality manager checks which supplier tasks remain open. The example does not imply that the list is a universal APQP checklist or that a customer has accepted the part.
+**Illustrative example:** If the customer asks for a control plan for the new component and it is missing, the quality manager asks the supplier for the plan and identifies an engineering reviewer. Engineering checks the received plan against the applicable instructions before the team records its internal decision. The example is not a universal APQP checklist.
 
 The [automotive industry page](/industries/automotive) provides broader context for manufacturers working with automotive quality systems. For the package itself, the responsible team should document the expected outputs and who reviews them. If a requirement is unclear, resolve that with the appropriate customer or internal authority rather than guessing from a status field.
 
+## Step 3: Check the evidence needed for the decision
+
+Identify the information the reviewers need for the particular launch and who is responsible for examining it. Use the customer instructions and the organization’s own checklist to distinguish an expected item from an assumption.
+
 A common mistake is to equate a package's presence with technical completeness. The package may be visible while a required review or supplier response is still outstanding. Ask what the recorded status means in your configured workflow, and confirm how the team identifies the outstanding work.
 
-> **Important:** A package tracking record can organize the work; it cannot establish technical conformity or override a customer's production-part approval process.
+> **Important:** Resolve an unclear requirement with the appropriate customer or internal authority before the team relies on the package.
 
-## Step 3: Review supplier tasks before the meeting
+## Step 4: Review supplier tasks before the meeting
 
 A launch meeting is more productive when the team knows which supplier tasks are open and who is responsible for the next response. ICC Supplier Quality provides a supplier task inbox for APQP items. A buyer can examine that inbox in a demonstration and compare it with the way its own team currently follows up.
 
@@ -64,25 +68,31 @@ Use a short preparation list before the review:
 
 A common mistake is to treat a supplier response as a completed engineering review. The person with the relevant authority needs to evaluate the response against the applicable requirements. If a response raises a new question, the team must decide what additional information or action is needed.
 
-The buyer should also ask how access is configured for the people who perform each step. The verified capability establishes an APQP supplier task inbox; it does not establish that every supplier can access a particular portal or that reminders are automatic. Test the offered configuration instead of promising a feature that has not been confirmed.
+The buyer should ask how access is configured for the people who perform each step. In the demo, inspect the APQP supplier task inbox and confirm whether the proposed setup supports the access and follow-up the team needs.
 
-## Step 4: Interpret package status without overreading it
+## Step 5: Interpret package status without overreading it
 
 An approval status can help the team locate work that needs attention. Its meaning depends on the organization's workflow and the specific package. Before using the status in a launch meeting, establish what each label represents, who may change it and which review the label actually reflects.
 
-**A recorded status is a prompt for the next question.** It is not a substitute for the engineering assessment behind the decision. For example, an internal status should not be described as customer approval unless the customer's separate process and evidence support that statement.
+**A recorded status is a prompt for the next question.** Ask the reviewer what has been examined and which work remains before the team relies on the label.
 
 **Illustrative example:** The manufacturer's quality manager sees that the component's package has a status awaiting review. The manager asks the engineering reviewer which outstanding task affects the launch discussion and records the next action under the company's procedure. No claim is made that software automatically blocks launch or resolves the issue.
 
 The [manufacturing process audit playbook](/blog/the-manufacturing-process-audit-playbook-iatf-16949-requirements-for-ontario) discusses how automotive suppliers can organize a process audit. That is a different activity from approving an APQP package. Both benefit from identifying the applicable work and the person responsible for a decision, but neither should be reduced to a status alone.
 
-A common mistake is to present an internal package view as a universal customer submission system. Customer portals, submission formats and acceptance requirements are separate. During the demo, ask how your team can distinguish its internal review record from a customer decision and how people will retrieve each piece of evidence.
+A common mistake is to assume that a status label has the same meaning for every organization. During the demo, ask what the proposed labels mean and how the team will retrieve the supporting information.
 
-## Step 5: Record the human launch-readiness decision
+## Step 6: Resolve the remaining review questions
+
+Before the decision, bring the package status and open supplier tasks together for the relevant quality and engineering reviewers. They need the applicable checklist, the outstanding information and a clear owner for each follow-up.
+
+A common mistake is to close the discussion without agreeing on the next review. The responsible people should decide what information is needed, who will obtain it and when the team will revisit the question under its own process.
+
+## Step 7: Record the human launch-readiness decision
 
 Once the team has reviewed the package and open work, the people with authority make the internal readiness decision under the organization's process. Record what was considered, any outstanding questions and who must act next. If the evidence is incomplete, the team decides what further review is required rather than asking a dashboard to infer approval.
 
-ICC's verified capability is limited to tracking APQP packages by supplier and part, showing their approval status and providing a supplier task inbox. Ask to see how the proposed setup supports your team's recordkeeping and permissions. Do not assume automatic conformity, shipment release or a universal block on exceptions.
+ICC Supplier Quality tracks APQP packages by supplier and part, shows their approval status and provides a supplier task inbox. Ask to see how the proposed setup supports the team’s recordkeeping and permissions.
 
 A buyer evaluating the platform can test a concrete sequence:
 
@@ -91,7 +101,7 @@ A buyer evaluating the platform can test a concrete sequence:
 - Examine the package's displayed status. Confirm what that status means within the proposed configuration.
 - Compare the internal record with the customer's separate submission and approval requirements. The organization remains accountable for both processes.
 
-IATF 16949:2016 is the current edition listed in the site's standards facts. [IATF's official description](https://www.iatfglobaloversight.org/iatf-169492016/about/) gives background on the automotive quality management standard. A supplier should verify applicable customer-specific obligations rather than inferring them from an internal software workflow.
+IATF 16949:2016 provides a quality management framework for automotive suppliers. [IATF's official description](https://www.iatfglobaloversight.org/iatf-169492016/about/) gives background on the automotive quality management standard. A supplier should verify applicable customer-specific obligations rather than inferring them from an internal software workflow.
 
 **People retain the decision.** The quality manager can use the package view to prepare the conversation, and engineering can assess the technical material. The organization determines who may make and record its launch-readiness decision; the customer determines its own acceptance where required.
 
