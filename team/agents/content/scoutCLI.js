@@ -53,7 +53,10 @@ function registerScoutCommands(program) {
       return native.verifyReceipt({ requestBytes, envelope, reviewerId: options.reviewer, context });
     } });
     if (report.guideTopics.rejected.some(entry => entry.reasons.some(reason => String(reason).startsWith('Reviewer unavailable:')))) throw new Error('native Scout review unavailable');
-    if (report.changed) console.log(`NATIVE_SCOUT_RECEIPT ${native.receiptId(envelope)}`);
+    if (report.changed) {
+      if (report.guideTopics.approved.length !== 1 || report.guideTopics.approved[0] !== proposals.guideTopics[0].id || report.guideTopics.pendingReview.length || report.guideTopics.reReviewed.length || report.topicSources.stocked.length || report.blogKeywords.added.length) throw new Error('unexpected native Scout result');
+      console.log(`NATIVE_SCOUT_RECEIPT ${native.receiptId(envelope)}`);
+    }
     console.log(report.changed ? 'SCOUT_APPLIED' : 'SCOUT_NOTHING_ACCEPTED');
     console.log(`SCOUT_SUMMARY ${scout.summarizeReport(report)}`); return report;
   }));

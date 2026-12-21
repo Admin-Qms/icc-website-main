@@ -75,6 +75,8 @@ case "${1:-}" in
     [ -n "$(git status --porcelain -- "${FILES[@]}")" ] || fail
     receipt_id="$(sed -n 's/^NATIVE_SCOUT_RECEIPT //p' "$out" | tail -n 1)"
     [[ "$receipt_id" =~ ^[a-f0-9]{64}$ ]] || fail
+    native_snapshot="$(mktemp)"
+    node team/agents/content/nativeScoutOutput.js snapshot "$proposals" > "$native_snapshot" || fail
     run_content_tests || fail
     summary="$(sed -n 's/^SCOUT_SUMMARY //p' "$out" | tail -n 1)"
     [ -n "$summary" ] || fail
@@ -84,6 +86,7 @@ case "${1:-}" in
     native_commit="$(git rev-parse HEAD)"
     git pull --no-rebase -q origin main
     [ "$(git rev-parse HEAD)" = "$native_commit" ] || fail
+    node team/agents/content/nativeScoutOutput.js verify "$native_snapshot" || fail
     assert_routine
     node team/scripts/routine-state.js assert-lock --kind publish
     node team/scripts/publication-scope.js check "${FILES[@]}"
