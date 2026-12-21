@@ -126,3 +126,17 @@ test('receiver handles signed review through encrypted disposable refs and rejec
   const second=receiver.respond({request,receipt:saved.receipt,expectedParent:first,expiresAt:Date.now()+30000});assert.notEqual(second,first);
   const got=transport.receive({repo:author,type:'response',requestHash,recipientCertificate:blog.cert,recipientPin:blog.pin,privateKey:blog.key,expectedSender:reviewId,senderPublicKey:pub,senderKeyPin:guides.signPin});assert.deepEqual(got.payload,receipt);
 });
+test('Guide refs bind channel across encrypted request and response', t => {
+ const a=keypair(t),dir=fs.mkdtempSync(path.join(os.tmpdir(),'icc-guide-ref-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));const bare=path.join(dir,'remote.git'),repo=path.join(dir,'work');
+ for(const args of [['init','--bare','-q',bare],['init','-q',repo]])execFileSync('git',args,{cwd:dir,stdio:'ignore'});execFileSync('git',['remote','add','origin',bare],{cwd:repo});
+ const tr=require('../agents/shared/privateReviewGit'),payload={title:'fixture'},requestHash=digest(payload),common={repo,channel:'guide',recipientCertificate:a.cert,recipientPin:a.pin};
+ const request=tr.publish({...common,type:'request',expectedParent:null,requestHash,payload,...sender(a)});
+ assert.deepEqual(tr.receive({...common,type:'request',requestHash,privateKey:a.key,...verifier(a)}).payload,payload);
+ const receipt={inputHash:requestHash,signature:'synthetic'};tr.publish({...common,type:'response',expectedParent:null,requestHash,payload:receipt,...sender(a)});
+ assert.deepEqual(tr.receive({...common,type:'response',requestHash,privateKey:a.key,...verifier(a)}).payload,receipt);
+ execFileSync('git',['push','-q','origin',`${request}:${tr.REFS.request}`],{cwd:repo});
+ assert.throws(()=>tr.receive({repo,type:'request',requestHash,recipientCertificate:a.cert,recipientPin:a.pin,privateKey:a.key,...verifier(a)}),/identity mismatch/);
+ const blogCipher=exchange.seal({type:'request',requestHash,payload,recipientCertificate:a.cert,recipientPin:a.pin,...sender(a)});
+ assert.throws(()=>exchange.open({channel:'guide',ciphertext:blogCipher,type:'request',requestHash,recipientCertificate:a.cert,recipientPin:a.pin,privateKey:a.key,...verifier(a)}),/identity mismatch/);
+ assert.throws(()=>tr.publish({...common,channel:'other',type:'request',expectedParent:null,requestHash,payload,...sender(a)}),/channel/);
+});

@@ -40,11 +40,12 @@ function validatePayload(type, requestHash, payload) {
 function validTime(issuedAt, expiresAt, now) {
   return Number.isSafeInteger(issuedAt) && Number.isSafeInteger(expiresAt) && issuedAt <= now + 60000 && expiresAt > now && expiresAt > issuedAt && expiresAt - issuedAt <= MAX_AGE_MS;
 }
-function seal({ type, requestHash, payload, recipientCertificate, recipientPin, senderId, senderPrivateKey, senderKeyPin, issuedAt = Date.now(), expiresAt }) {
+function seal({ channel = 'blog', type, requestHash, payload, recipientCertificate, recipientPin, senderId, senderPrivateKey, senderKeyPin, issuedAt = Date.now(), expiresAt }) {
+  if (!['blog', 'guide'].includes(channel)) throw new Error('Invalid channel');
   validatePayload(type, requestHash, payload); checkCertificate(recipientCertificate, recipientPin); checkFile(senderPrivateKey, true);
   if (typeof senderId !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(senderId) || !validTime(issuedAt, expiresAt, Date.now())) throw new Error('Invalid sender or expiry');
   const key = crypto.createPrivateKey(fs.readFileSync(senderPrivateKey)); pinKey(key, senderKeyPin);
-  const statement = { version: VERSION, type, requestHash, payloadHash: digest(payload), sender: senderId, issuedAt, expiresAt };
+  const statement = { version: VERSION, ...(channel === 'guide' ? { channel } : {}), type, requestHash, payloadHash: digest(payload), sender: senderId, issuedAt, expiresAt };
   const signature = crypto.sign(null, Buffer.from(DOMAIN + canonical(statement)), key).toString('base64');
   const plaintext = Buffer.from(JSON.stringify({ ...statement, payload, signature }));
   if (plaintext.length > MAX_PLAINTEXT) throw new Error('Exchange packet too large');
@@ -52,7 +53,8 @@ function seal({ type, requestHash, payload, recipientCertificate, recipientPin, 
   if (!result.length || result.length > MAX_CIPHERTEXT) throw new Error('Invalid encrypted packet size');
   return result;
 }
-function open({ ciphertext, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) {
+function open({ channel = 'blog', ciphertext, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) {
+  if (!['blog', 'guide'].includes(channel)) throw new Error('Invalid channel');
   if (!Buffer.isBuffer(ciphertext) || !ciphertext.length || ciphertext.length > MAX_CIPHERTEXT) throw new Error('Invalid encrypted packet size');
   if (requestHash === null ? type !== 'request' : !/^[a-f0-9]{64}$/.test(requestHash || '')) throw new Error('Expected request digest required');
   checkCertificate(recipientCertificate, recipientPin); checkFile(privateKey, true);
@@ -60,11 +62,11 @@ function open({ ciphertext, type, requestHash, recipientCertificate, recipientPi
   const plaintext = openssl(['cms', '-decrypt', '-binary', '-inform', 'DER', '-recip', recipientCertificate, '-inkey', privateKey], ciphertext, MAX_PLAINTEXT + 1);
   if (!plaintext.length || plaintext.length > MAX_PLAINTEXT) throw new Error('Invalid decrypted packet size');
   let data; try { data = JSON.parse(plaintext.toString('utf8')); } catch { throw new Error('Invalid exchange packet'); }
-  if (!data || Object.keys(data).sort().join(',') !== 'expiresAt,issuedAt,payload,payloadHash,requestHash,sender,signature,type,version' || data.version !== VERSION || data.type !== type || (requestHash !== null && data.requestHash !== requestHash) || data.sender !== expectedSender || !validTime(data.issuedAt, data.expiresAt, Date.now())) throw new Error('Exchange packet identity mismatch');
+  if (!data || Object.keys(data).sort().join(',') !== (channel === 'guide' ? 'channel,expiresAt,issuedAt,payload,payloadHash,requestHash,sender,signature,type,version' : 'expiresAt,issuedAt,payload,payloadHash,requestHash,sender,signature,type,version') || (channel === 'guide' && data.channel !== 'guide') || data.version !== VERSION || data.type !== type || (requestHash !== null && data.requestHash !== requestHash) || data.sender !== expectedSender || !validTime(data.issuedAt, data.expiresAt, Date.now())) throw new Error('Exchange packet identity mismatch');
   validatePayload(data.type, data.requestHash, data.payload);
   if (data.payloadHash !== digest(data.payload) || typeof data.signature !== 'string') throw new Error('Exchange payload mismatch');
   const signature = Buffer.from(data.signature, 'base64');
-  const statement = { version: data.version, type: data.type, requestHash: data.requestHash, payloadHash: data.payloadHash, sender: data.sender, issuedAt: data.issuedAt, expiresAt: data.expiresAt };
+  const statement = { version: data.version, ...(channel === 'guide' ? { channel: data.channel } : {}), type: data.type, requestHash: data.requestHash, payloadHash: data.payloadHash, sender: data.sender, issuedAt: data.issuedAt, expiresAt: data.expiresAt };
   if (signature.length !== 64 || signature.toString('base64') !== data.signature || !crypto.verify(null, Buffer.from(DOMAIN + canonical(statement)), key, signature)) throw new Error('Exchange sender authentication failed');
   return data.payload;
 }

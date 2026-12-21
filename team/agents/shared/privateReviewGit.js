@@ -4,6 +4,7 @@
 const { spawnSync } = require('node:child_process');
 const exchange = require('./privateReviewExchange');
 const REFS = Object.freeze({ request: 'refs/heads/icc-blog-private-review-request', response: 'refs/heads/icc-blog-private-review-response' });
+const GUIDE_REFS = Object.freeze({ request: 'refs/heads/icc-guide-private-review-request', response: 'refs/heads/icc-guide-private-review-response' });
 const MARKER = '{"git":{"deploymentEnabled":false}}\n';
 function git(repo, args, { input, missing = false, binary = false } = {}) {
   const r = spawnSync('git', args, { cwd: repo, input, encoding: binary ? null : 'utf8', env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, maxBuffer: 4 * 1024 * 1024 });
@@ -11,7 +12,7 @@ function git(repo, args, { input, missing = false, binary = false } = {}) {
   if (r.status !== 0 || r.error) throw new Error('Private exchange Git operation failed');
   return binary ? r.stdout : r.stdout.trim();
 }
-function refFor(type) { if (!Object.hasOwn(REFS, type)) throw new Error('Invalid exchange direction'); return REFS[type]; }
+function refFor(type, channel) { if (!['blog','guide'].includes(channel)) throw new Error('Invalid exchange channel'); const refs = channel === 'guide' ? GUIDE_REFS : REFS; if (!Object.hasOwn(refs, type)) throw new Error('Invalid exchange direction'); return refs[type]; }
 function current(repo, ref) {
   const result = git(repo, ['ls-remote', '--exit-code', '--heads', 'origin', ref], { missing: true });
   if (result === null) return null;
@@ -30,10 +31,10 @@ function readCommit(repo, ref, revision) {
   if (!ciphertext.length || ciphertext.length > exchange.MAX_CIPHERTEXT) throw new Error('Invalid exchange ciphertext');
   return ciphertext;
 }
-function publish({ repo, type, expectedParent, requestHash, payload, recipientCertificate, recipientPin, senderId, senderPrivateKey, senderKeyPin, expiresAt }) {
-  const ref = refFor(type);
+function publish({ channel = 'blog', repo, type, expectedParent, requestHash, payload, recipientCertificate, recipientPin, senderId, senderPrivateKey, senderKeyPin, expiresAt }) {
+  const ref = refFor(type, channel);
   if (expectedParent !== null && !/^[a-f0-9]{40,64}$/.test(expectedParent || '')) throw new Error('Expected exchange revision required');
-  const ciphertext = exchange.seal({ type, requestHash, payload, recipientCertificate, recipientPin, senderId, senderPrivateKey, senderKeyPin, expiresAt });
+  const ciphertext = exchange.seal({ channel, type, requestHash, payload, recipientCertificate, recipientPin, senderId, senderPrivateKey, senderKeyPin, expiresAt });
   const actual = current(repo, ref);
   if (actual !== expectedParent) throw new Error('Stale exchange revision');
   if (actual) readCommit(repo, ref, actual);
@@ -44,10 +45,10 @@ function publish({ repo, type, expectedParent, requestHash, payload, recipientCe
   git(repo, ['push', '-q', 'origin', `${commit}:${ref}`]);
   return commit;
 }
-function receive({ repo, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) {
-  const ref = refFor(type); const revision = current(repo, ref);
+function receive({ channel = 'blog', repo, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) {
+  const ref = refFor(type, channel); const revision = current(repo, ref);
   if (!revision) throw new Error('Exchange packet unavailable');
   const ciphertext = readCommit(repo, ref, revision);
-  return { revision, payload: exchange.open({ ciphertext, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) };
+  return { revision, payload: exchange.open({ channel, ciphertext, type, requestHash, recipientCertificate, recipientPin, privateKey, expectedSender, senderPublicKey, senderKeyPin }) };
 }
-module.exports = { REFS, publish, receive };
+module.exports = { REFS, GUIDE_REFS, publish, receive };
