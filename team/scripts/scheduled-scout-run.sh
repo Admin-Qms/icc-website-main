@@ -32,6 +32,13 @@ native_publication_cleanup() {
   if [ "$rc" -ne 0 ]; then release_routine || true; fi
   exit "$rc"
 }
+native_content_tests() (
+  unset ICC_CLOUD_ROUTINE IMAGE_PROVIDERS LLM_PROVIDERS LLM_PROVIDER
+  unset CLAUDE_API_KEY ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY PEXELS_API_KEY
+  export ICC_ENV_FILE=/dev/null
+  cd team
+  node --test --test-concurrency=1 "tests/*.test.js"
+)
 
 case "${1:-}" in
   "native-prepare")
@@ -77,7 +84,7 @@ case "${1:-}" in
     [[ "$receipt_id" =~ ^[a-f0-9]{64}$ ]] || fail
     native_snapshot="$(mktemp)"
     node team/agents/content/nativeScoutOutput.js snapshot "$proposals" > "$native_snapshot" || fail
-    run_content_tests || fail
+    native_content_tests || fail
     summary="$(sed -n 's/^SCOUT_SUMMARY //p' "$out" | tail -n 1)"
     [ -n "$summary" ] || fail
     publication_clean_index
