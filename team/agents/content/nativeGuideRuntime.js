@@ -73,4 +73,4 @@ async function verifyAudit(id){
   const s=services(),i=identity();
   return verifyNativeAuditProof({store,manager:s.manager,id,trust:trusted(),checkout:i.checkout,authorEnvironment:i.authorEnvironment,rules:rules(),reviewCode:code()});
 }
-module.exports={ready,authorize,chapterRequest,chapterAccept,auditRequest,auditAccept,verifyAudit};
+module.exports={ready,authorize,chapterRequest,chapterAccept,auditRequest,auditAccept,verifyAudit,rules,code};
