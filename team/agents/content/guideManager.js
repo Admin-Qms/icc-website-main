@@ -239,6 +239,7 @@ function createGuideManager({ store = defaultStore, model, reviewer, editModel, 
     return [...posts, ...store.published().flatMap(g => [g.introduction, ...g.chapters].map(p => p.image).filter(Boolean))];
   };
   async function validateJob(id, { requireImages = true } = {}) {
+    if (process.env.ICC_GUIDE_NATIVE_REVIEW === '1') await require('./nativeGuideRuntime').verifyAudit(id);
     getGuideContext(id, null, { complete: true });
     const { job, bundle, research } = readCurrentBundle(id);
     const researchReport = validateResearchPack(research, readCapabilities(), allowedSourceUrls());

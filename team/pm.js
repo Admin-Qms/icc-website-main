@@ -6,9 +6,15 @@ const path = require("path");
 
 // Load env before anything else; an explicit native opt-in cannot be disabled by a local .env.
 const nativeBlogRequested = process.env.ICC_BLOG_NATIVE_REVIEW === '1';
+const nativeGuideRequested = process.env.ICC_GUIDE_NATIVE_REVIEW === '1' && process.argv[2] === 'guide';
+if (nativeGuideRequested) {
+  process.env.ICC_ENV_FILE = '/dev/null';
+  for (const key of ['CLAUDE_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'GEMINI_API_KEY', 'PEXELS_API_KEY']) delete process.env[key];
+}
 require("dotenv").config({ path: process.env.ICC_ENV_FILE || path.resolve(__dirname, ".env"), quiet: true, override: true });
 
 if (nativeBlogRequested) process.env.ICC_BLOG_NATIVE_REVIEW = '1';
+if (nativeGuideRequested) process.env.ICC_GUIDE_NATIVE_REVIEW = '1';
 
 // Native Blog mode never falls back to a model provider or an unsupported command.
 if (process.env.ICC_BLOG_NATIVE_REVIEW === '1' && process.argv[2] === 'blog' &&

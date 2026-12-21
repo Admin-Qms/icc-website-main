@@ -13,7 +13,7 @@ async function sourceGuideImages(bundle, directory) {
     let raw;
     const session = require('./sessionImages');
     if (session.sessionMode()) {
-      raw = await session.readSessionImage(directory, session.requestFor({ id: page.slug, scene: page.imageBrief, alt: page.imageBrief }), { allowLegacy: true });
+      raw = await session.readSessionImage(directory, session.requestFor({ id: page.slug, scene: page.imageBrief, alt: page.imageBrief }), { allowLegacy: process.env.ICC_GUIDE_NATIVE_REVIEW !== '1' });
       if (!raw) throw new Error(`Missing session image checkpoint for ${page.slug}; generate it with the built-in tool and import it`);
     } else if (fs.existsSync(filename)) {
       const saved = page.image || (fs.existsSync(checkpoint) ? JSON.parse(fs.readFileSync(checkpoint, 'utf8')) : null);
