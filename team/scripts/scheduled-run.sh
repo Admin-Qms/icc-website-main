@@ -19,6 +19,7 @@ status() { echo; echo "$*"; }
 
 case "${1:-}" in
   prepare)
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js prepare-check; fi
     claim_routine
     git fetch origin main
     git checkout -q -B main origin/main
@@ -59,7 +60,22 @@ case "${1:-}" in
     if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then
       node team/scripts/native-blog-output.js preflight "$draft"
       native_tmp="$(mktemp -d)"
-      trap 'rm -rf "$native_tmp"; release_publication' EXIT
+      native_base="$(git rev-parse HEAD)"
+      native_commit_started=0
+      native_finish() {
+        local result=$?
+        if [ "$result" -ne 0 ] && [ "$native_commit_started" = 0 ] && [ -f "$native_tmp/materialized.json" ]; then
+          node team/scripts/native-blog-output.js cleanup "$draft" "$native_tmp/materialized.json" "$native_base" || echo 'NATIVE_OUTPUT_PRESERVED: cleanup could not establish ownership' >&2
+        fi
+        if [ "$result" -eq 0 ]; then
+          rm -rf "$native_tmp"
+        else
+          echo "NATIVE_OUTPUT_EVIDENCE: $native_tmp" >&2
+        fi
+        release_publication
+        return "$result"
+      }
+      trap native_finish EXIT
       if ! node team/pm.js blog publish --fixture "$draft" --native-output-receipt "$native_tmp/materialized.json"; then
         status "PIPELINE_FAILED"
         exit 1
@@ -87,6 +103,7 @@ case "${1:-}" in
     if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js verify "$draft" "$native_tmp/materialized.json"; fi
     git add -- "${FILES[@]}"
     if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js verify-staged "$draft" "$native_tmp/materialized.json"; fi
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then native_commit_started=1; fi
     git -c user.name="${GIT_AUTHOR_NAME:-ICC blog pipeline}" -c user.email="${GIT_AUTHOR_EMAIL:-blog@isocertificationconsultants.ca}" \
       commit -q -m "Publish blog: $title"
     before="$(git rev-parse HEAD)"
@@ -103,6 +120,7 @@ case "${1:-}" in
       node team/scripts/routine-state.js assert-lock --kind publish
       node -e 'const s=require("./team/agents/shared/contentStore"); const day=s.todayLocal(); if(s.listPosts().filter(p=>p.date===day).length!==1) throw new Error("Daily slot changed during publication; refusing duplicate")'
     fi
+    if [ "${ICC_BLOG_NATIVE_REVIEW:-0}" = 1 ]; then node team/scripts/native-blog-output.js verify-commit "$draft" "$native_tmp/materialized.json" "$native_base"; fi
     push_publication "${FILES[@]}"
     if cloud_run; then routine_state save >/dev/null; fi
     release_routine

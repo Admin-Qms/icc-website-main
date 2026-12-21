@@ -36,3 +36,28 @@ test('verified exact output is required and any working or staged tampering is r
   fs.appendFileSync(img,'changed');assert.notEqual(f.check('verify-staged',f.fixture,f.receipt).status,0);fs.writeFileSync(img,saved);
   f.git('reset','-q','--',f.files[1]);fs.writeFileSync(img,'alternate');f.git('add','--',f.files[1]);fs.writeFileSync(img,saved);assert.notEqual(f.check('verify-staged',f.fixture,f.receipt).status,0);
 });
+
+test('committed-tree verification detects a pre-commit hook changing staged artifact bytes', t => {
+  const f=setup(t);const base=f.git('rev-parse','HEAD');f.materialize();f.git('add','--',...f.files);
+  assert.equal(f.check('verify-staged',f.fixture,f.receipt).status,0);
+  const hook=path.join(f.root,'.git/hooks/pre-commit');fs.writeFileSync(hook,`#!/bin/sh\nprintf 'hook substitution' > public/images/blog/own-article/hero.webp\ngit add public/images/blog/own-article/hero.webp\n`);fs.chmodSync(hook,0o755);
+  f.git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','hook-tampered output');
+  const check=f.check('verify-commit',f.fixture,f.receipt,base);assert.notEqual(check.status,0);assert.match(check.stderr,/committed artifact changed/i);
+});
+test('committed-tree verification requires the expected parent and only the four artifacts', t => {
+  const f=setup(t);const base=f.git('rev-parse','HEAD');f.materialize();f.git('add','--',...f.files);
+  f.git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','valid output');
+  assert.equal(f.check('verify-commit',f.fixture,f.receipt,base).status,0);
+  assert.notEqual(f.check('verify-commit',f.fixture,f.receipt,'0'.repeat(40)).status,0);
+  fs.writeFileSync(path.join(f.root,'extra.txt'),'unrelated');f.git('add','extra.txt');
+  f.git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--amend','-qm','extra output');
+  const check=f.check('verify-commit',f.fixture,f.receipt,base);assert.notEqual(check.status,0);assert.match(check.stderr,/path set changed/i);
+});
+test('failed pre-commit output cleanup removes only matching generated files and preserves foreign material', t => {
+  const f=setup(t);const base=f.git('rev-parse','HEAD');f.materialize();
+  let clean=f.check('cleanup',f.fixture,f.receipt,base);assert.equal(clean.status,0,clean.stderr);assert.match(clean.stdout,/NATIVE_OUTPUT_CLEANED/);assert.equal(f.check('prepare-check').status,0);
+  f.materialize();const foreign=path.join(f.root,'public/images/blog/own-article/foreign.webp');fs.writeFileSync(foreign,'foreign');const changed=path.join(f.root,f.files[2]);fs.writeFileSync(changed,'foreign replacement');
+  clean=f.check('cleanup',f.fixture,f.receipt,base);assert.equal(clean.status,0,clean.stderr);assert.match(clean.stderr,/NATIVE_OUTPUT_PRESERVED/);assert.equal(fs.readFileSync(foreign,'utf8'),'foreign');assert.equal(fs.readFileSync(changed,'utf8'),'foreign replacement');
+  for(const n of [f.files[0],f.files[1],f.files[3]])assert.equal(fs.existsSync(path.join(f.root,n)),false);
+  assert.notEqual(f.check('prepare-check').status,0,'remaining foreign output prevents false published-day detection');
+});
