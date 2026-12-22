@@ -9,6 +9,7 @@ const {chapterRequest}=require('./nativeGuidePayload');
 const {evaluateNativeChapter}=require('./nativeGuideChapterCore');
 const {verifyNativePredecessors}=require('./nativeGuidePredecessors');
 const {verifyReceipt}=require('./nativeGuideEnvelope');
+const {canonical,digest}=require('./nativeReviewEnvelope');
 const {inspectNativeChapter}=require('./nativeGuideVerdicts');
 const {failedReport,chapterFailureHistory}=require('./nativeGuideFailureHistory');
 const {countGuideWords}=require('../../../lib/guide-contract.cjs');
@@ -29,11 +30,37 @@ function createNativeGuideChapterService({store,manager,trust,loadRules,loadRevi
     if(!budget.possible||words<budget.min||words>budget.max||!editorial.checkPageContent(page,job.pagePlans[slug],research).pass)throw new Error('Native chapter must pass deterministic checks and budget before review');
     const brief=readInside(job.directory,`chapter-briefs/${slug}.md`);
     let previousReview=null;try { previousReview=JSON.parse(readInside(job.directory,`chapter-reviews/${slug}.json`)); } catch(e) { if(e.code!=='ENOENT')throw e; }
-    if(lastFailureReport && hashValue(previousReview)!==hashValue(lastFailureReport))throw new Error('Native chapter failure report changed');
+    let historicalPass=null;
+    if(lastFailureReport && hashValue(previousReview)!==hashValue(lastFailureReport)){
+      // A later signed pass can have replaced the failed report before an
+      // upstream edit invalidated its context. Authenticate that exact pass
+      // against the current assignment and page before carrying the original
+      // failure forward into a fresh review under the new context.
+      if(previousReview?.pass!==true)throw new Error('Native chapter failure report changed');
+      const proof=JSON.parse(readInside(job.directory,`chapter-reviews/${slug}.native.json`));
+      const passed=JSON.parse(readInside(job.directory,`chapter-reviews/${slug}.passed.json`));
+      const prior=proof?.request?.payload;
+      if(!prior || hashValue(prior.previousReview)!==hashValue(lastFailureReport))throw new Error('Native chapter historical pass failure history changed');
+      const historical={job,page,context:prior.context,research,outline,brief,rules,reviewCode,previousReview:lastFailureReport,checkout:identity.checkout,leaseFingerprint:proof.request.leaseFingerprint,authorEnvironment:identity.authorEnvironment};
+      const expected=chapterRequest(historical);
+      if(canonical(expected)!==canonical(proof.request))throw new Error('Native chapter historical pass input changed');
+      const {nextContext,...report}=evaluateNativeChapter({...historical,receipt:proof.receipt,trust});
+      if(hashValue(report)!==hashValue(previousReview)||hashValue(report)!==hashValue(passed)||(job.chapterReviews?.[slug] && hashValue(report)!==hashValue(job.chapterReviews[slug])))throw new Error('Native chapter historical pass report changed');
+      historicalPass=proof;
+      previousReview=lastFailureReport;
+    }
     if(!lastFailureReport && previousReview?.pass===false)throw new Error('Native chapter cannot ignore an unsigned or unrelated failed review');
-    return {job,page,context,research,outline,brief,previousReview,rules,reviewCode,...identity};
+    return {job,page,context,research,outline,brief,previousReview,rules,reviewCode,historicalPass,...identity};
   }
   function request(id,slug) { return chapterRequest(input(id,slug)); }
+  function archiveHistoricalPass(x,slug) {
+    if(!x.historicalPass)return;
+    const archive=`chapter-reviews/${slug}.native-pass-${digest(x.historicalPass.request)}.json`;
+    const filename=path.join(x.job.directory,archive);
+    if(fs.existsSync(filename)){
+      if(canonical(JSON.parse(readInside(x.job.directory,archive)))!==canonical(x.historicalPass))throw new Error('Native chapter historical pass archive changed');
+    } else store.atomic(filename,x.historicalPass);
+  }
   function accept(id,slug,receipt) {
     return store.withJobLock(id,()=>{
       const x=input(id,slug),expected=chapterRequest(x);
@@ -41,6 +68,7 @@ function createNativeGuideChapterService({store,manager,trust,loadRules,loadRevi
       const inspection=inspectNativeChapter({verdict:receipt.verdict,page:x.page,research:x.research,previous:x.previousReview});
       if(!inspection.pass){
         assertLease();if(hashValue(chapterRequest(input(id,slug)))!==hashValue(expected))throw new Error('Native Guide inputs changed during failure retention');
+        archiveHistoricalPass(x,slug);
         const relative=`chapter-reviews/${slug}.native-failure-${crypto.randomUUID()}.json`;
         const bodySha256=crypto.createHash('sha256').update(x.page.body).digest('hex');
         const report=failedReport(inspection,x.page,receipt);
@@ -55,6 +83,7 @@ function createNativeGuideChapterService({store,manager,trust,loadRules,loadRevi
       // Re-check before mutating: an absent/changed lease or changed page fails.
       assertLease();const fresh=input(id,slug);
       if(hashValue(chapterRequest(fresh))!==hashValue(expected))throw new Error('Native Guide inputs changed during review acceptance');
+      archiveHistoricalPass(x,slug);
       store.checkpointPage(id,slug);
       const {nextContext,...report}=evaluation;
       store.atomic(path.join(x.job.directory,'chapter-reviews',`${slug}.native.json`),{request:expected,receipt});
