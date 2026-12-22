@@ -19,3 +19,47 @@ test('native chapter records at most two corrections after the initial failed re
 for(let i=0;i<3;i++){if(i){fs.appendFileSync(file,'\n\nA targeted correction '+['one','two'][i-1]+'.');x.store.checkpointPage(x.job.id,x.slug);}const req=svc.request(x.job.id,x.slug),review={...passedReview(),claims:'failed',findings:[{section:'Inputs',reason:'Finding '+i,action:'Resolve it'}],...(i?{previousFindingDecisions:[{index:0,verdict:'clear',reason:'Earlier finding resolved.',evidenceIds:['page:paragraph:1']}]}:{})},data={version:RECEIPT_VERSION,requestHash:digest(req),reviewerId:'independent',reviewerEnvironment:'blog-cloud',issuedAt:new Date().toISOString(),verdict:{copyedit:{cleaner:'passed',grammar:'passed',bodySha256:crypto.createHash('sha256').update(req.payload.page.body).digest('hex')},review}},receipt={...data,signature:crypto.sign(null,Buffer.from(DOMAIN+canonical(data)),privateKey).toString('base64')};assert.equal(svc.accept(x.job.id,x.slug,receipt).pass,false);}
 fs.appendFileSync(file,'\n\nAnother change.');x.store.checkpointPage(x.job.id,x.slug);assert.throws(()=>svc.request(x.job.id,x.slug),/correction limit exhausted/);assert.equal(x.store.loadJob(x.job.id).nativeChapterFailures[x.slug].length,3);
 });
+
+for(const rereviewFails of [false,true]) test(`resolved signed failure can be re-reviewed after a predecessor changes (new review ${rereviewFails?'fails':'passes'})`,t=>{
+  const x=fixture(t), first=x.slug, second=x.job.manifest.chapters[1].slug;
+  const {publicKey,privateKey}=crypto.generateKeyPairSync('ed25519');
+  const trust=[{id:'independent',environmentId:'blog-cloud',publicKey:publicKey.export({type:'spki',format:'pem'})}];
+  const svc=createNativeGuideChapterService({store:x.store,manager:x.service,trust,loadRules:()=> 'rules',loadReviewCode:()=>({chapter:'code'}),liveIdentity:()=>({checkout:'a'.repeat(40),leaseFingerprint:'b'.repeat(64),authorEnvironment:'guides-cloud'}),assertLease:()=>{}});
+  const sign=(request,review)=>{const data={version:RECEIPT_VERSION,requestHash:digest(request),reviewerId:'independent',reviewerEnvironment:'blog-cloud',issuedAt:new Date().toISOString(),verdict:{copyedit:{cleaner:'passed',grammar:'passed',bodySha256:crypto.createHash('sha256').update(request.payload.page.body).digest('hex')},review}};return {...data,signature:crypto.sign(null,Buffer.from(DOMAIN+canonical(data)),privateKey).toString('base64')}};
+  let req=svc.request(x.job.id,first);svc.accept(x.job.id,first,sign(req,passedReview()));
+  const secondFile=x.writePage(second);req=svc.request(x.job.id,second);const bad={...passedReview(),claims:'failed',findings:[{section:'Inputs',reason:'Unsupported statement',action:'Clarify evidence'}]};svc.accept(x.job.id,second,sign(req,bad));
+  assert.throws(()=>svc.request(x.job.id,second),/must change/);
+  fs.appendFileSync(secondFile,'\n\nThe owner checks the cited source.');x.store.checkpointPage(x.job.id,second);
+  const corrected=svc.request(x.job.id,second),resolved={...passedReview(),previousFindingDecisions:[{index:0,verdict:'clear',reason:'The correction clarifies the evidence.',evidenceIds:['page:paragraph:1']}]};svc.accept(x.job.id,second,sign(corrected,resolved));
+  const firstFile=path.join(x.job.directory,x.store.pageFile(x.store.loadJob(x.job.id),first));fs.appendFileSync(firstFile,'\n\nA revised upstream decision.');x.store.checkpointPage(x.job.id,first);
+  req=svc.request(x.job.id,first);svc.accept(x.job.id,first,sign(req,passedReview()));
+  const directory=path.join(x.job.directory,'chapter-reviews');
+  const proofPath=path.join(directory,second+'.native.json'),reportPath=path.join(directory,second+'.json'),passedPath=path.join(directory,second+'.passed.json');
+  const originalProof=fs.readFileSync(proofPath),originalReport=fs.readFileSync(reportPath),originalPassed=fs.readFileSync(passedPath);
+  const failurePath=path.join(x.job.directory,x.store.loadJob(x.job.id).nativeChapterFailures[second][0].file),originalFailure=fs.readFileSync(failurePath);
+  const alteredFailure=JSON.parse(originalFailure);alteredFailure.receipt.signature='bad';fs.writeFileSync(failurePath,JSON.stringify(alteredFailure));
+  assert.throws(()=>svc.request(x.job.id,second),/failure proof/);fs.writeFileSync(failurePath,originalFailure);
+  const tamperedProof=JSON.parse(originalProof);tamperedProof.receipt.signature='bad';fs.writeFileSync(proofPath,JSON.stringify(tamperedProof));
+  assert.throws(()=>svc.request(x.job.id,second),/receipt/);fs.writeFileSync(proofPath,originalProof);
+  const tamperedInput=JSON.parse(originalProof);tamperedInput.request.payload.page.title='Changed title';fs.writeFileSync(proofPath,JSON.stringify(tamperedInput));
+  assert.throws(()=>svc.request(x.job.id,second),/historical pass input changed/);fs.writeFileSync(proofPath,originalProof);
+  const alteredReport=JSON.parse(originalReport);alteredReport.summary='Altered report';fs.writeFileSync(reportPath,JSON.stringify(alteredReport));
+  assert.throws(()=>svc.request(x.job.id,second),/report changed/);fs.writeFileSync(reportPath,originalReport);
+  fs.writeFileSync(passedPath,'{}');assert.throws(()=>svc.request(x.job.id,second),/report changed/);fs.writeFileSync(passedPath,originalPassed);
+  fs.unlinkSync(proofPath);assert.throws(()=>svc.request(x.job.id,second),/ENOENT/);fs.writeFileSync(proofPath,originalProof);
+  const rerequest=svc.request(x.job.id,second);assert.equal(rerequest.payload.previousReview.pass,false);assert.notEqual(digest(rerequest),digest(corrected));
+  assert.throws(()=>svc.accept(x.job.id,second,sign(corrected,resolved)),/invalid|stale/);
+  const archive=path.join(directory,second+'.native-pass-'+digest(corrected)+'.json');
+  if(rereviewFails){
+    const newFailure={...resolved,claims:'failed',findings:[{section:'Context',reason:'New context issue',action:'Revise the affected passage'}]};
+    assert.equal(svc.accept(x.job.id,second,sign(rerequest,newFailure)).pass,false);
+    assert.deepEqual(JSON.parse(fs.readFileSync(archive)),JSON.parse(originalProof));
+    assert.equal(x.store.loadJob(x.job.id).nativeChapterFailures[second].length,2);
+    assert.throws(()=>svc.request(x.job.id,second),/must change/);
+    return;
+  }
+  assert.equal(svc.accept(x.job.id,second,sign(rerequest,resolved)).pass,true);
+  assert.deepEqual(JSON.parse(fs.readFileSync(archive)),JSON.parse(originalProof));
+  assert.deepEqual(fs.readFileSync(failurePath),originalFailure);
+  const third=x.job.manifest.chapters[2].slug;x.writePage(third);assert.equal(svc.request(x.job.id,third).page,third);
+});
