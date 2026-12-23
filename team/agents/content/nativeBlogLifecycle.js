@@ -27,10 +27,18 @@ function resume({ root, privateDir, slot, posts, run }) {
   if (posts.length === 1) return { status: 'published', slug: posts[0].slug };
   if (x.slot > slot) throw new Error('Private checkpoint is from a future slot');
   if (x.slot < slot || x.phase === 'transition') {
+    if (todayJobs(root, slot).length) throw new Error('Uncheckpointed current work requires reconciliation');
     if (x.phase !== 'transition') {
+      if (x.workerUntil && x.workerUntil > Date.now()) throw new Error('PRIVATE_BLOG_BUSY: prior-slot writer callback is active');
       let oldHash = null;
       if (x.phase === 'active' || x.phase === 'published') { const old = read(privateDir, 'current.json'); oldHash = hash(old); if (x.snapshotHash !== oldHash) throw new Error('Prior private checkpoint changed'); local.restore({ root, job: path.join(root, x.job), privateDir, slot: x.slot }); const archive = file(privateDir, `archive-${oldHash}.json`); try { fs.writeFileSync(archive, old, { flag: 'wx', mode: 0o600 }); } catch (e) { if (e.code !== 'EEXIST' || !read(privateDir, `archive-${oldHash}.json`).equals(old)) throw new Error('Cannot preserve prior checkpoint'); } }
       x = { version: 1, slot, phase: 'transition', oldHash }; write(privateDir, 'phase.json', x);
+    }
+    if (x.slot !== slot || (x.oldHash !== null && !/^[a-f0-9]{64}$/.test(x.oldHash || ''))) throw new Error('Prior private transition requires reconciliation');
+    if (x.oldHash) {
+      let archived;
+      try { archived = read(privateDir, `archive-${x.oldHash}.json`); } catch { throw new Error('Prior private archive unavailable'); }
+      if (hash(archived) !== x.oldHash) throw new Error('Prior private archive changed');
     }
     const current = file(privateDir, 'current.json');
     if (fs.existsSync(current)) { if (!x.oldHash || hash(read(privateDir, 'current.json')) !== x.oldHash) throw new Error('Prior private checkpoint requires reconciliation'); fs.unlinkSync(current); }
