@@ -15,3 +15,9 @@ test('historical source binding admits only the explicit job, slot, topic, check
  assert.deepEqual(historicalBinding({...base,request:live,legacyBinding:undefined}),{checkout:base.checkout,reviewCode:newCode});
  assert.throws(()=>historicalBinding({...base,request:{...live,payload:{reviewCode:oldCode}},legacyBinding:undefined}),/binding/);
 });
+test('future job has no historical dependency or legacy authorization',()=>{
+ const runtime=require('../agents/content/nativeGuideRuntime');
+ assert.equal(runtime.legacyBinding('future-guide-job'),null);
+ const old={a:'old'},request={jobId:'future-guide-job',checkout:'a'.repeat(40),payload:{reviewCode:old}},job={id:'future-guide-job',productionSlotId:'future-slot',topic:{id:'future-topic'}};
+ assert.throws(()=>historicalBinding({request,job,checkout:'b'.repeat(40),reviewCode:{a:'current'},legacyBinding:runtime.legacyBinding(job.id)}),/binding/);
+});
