@@ -52,7 +52,8 @@ function identity(){
 }
 function rules(){return ['AGENTS.md','team/CLOUD-SETUP.md','.agents/skills/write-software-guide/SKILL.md','team/GUIDE-WRITER.md','team/GUIDE-ROUTINE.md','team/data/guide-writing-rules.md'].map(f=>'--- '+f+' ---\n'+fs.readFileSync(path.join(config.SITE_ROOT,f),'utf8')).join('\n');}
 function code(){return Object.fromEntries(CODE_FILES.map(f=>[f,fs.readFileSync(path.join(config.SITE_ROOT,'team',f),'utf8')]));}
-function legacyBinding(){
+function legacyBinding(id){
+  if(id!=='20261221184208-first-use-forklift-capacity-evidence-c248e0')return null;
   // ready() has verified clean protected main and the live digest lease.
   const old='aca7c45834e72f2ae90b39c86bfbfe108bff292d';
   try { execFileSync('git',['merge-base','--is-ancestor',old,'HEAD'],{cwd:config.SITE_ROOT,stdio:'ignore'}); }
@@ -66,11 +67,11 @@ function legacyBinding(){
   if(files.some(f=>!bridgeFiles.has(f) && current[f]!==reviewCode[f]))throw new Error('Native Guide historical review contract changed');
   return {jobId:'20261221184208-first-use-forklift-capacity-evidence-c248e0',slot:'2026-W52-slot-1',topicId:'first-use-forklift-capacity-evidence',checkout:old,reviewCode,codeHash};
 }
-function services(){
+function services(id){
   ready();
   const manager=require('./guideManager');
-  const deps={store,manager,trust:trusted(),loadRules:rules,loadReviewCode:code,liveIdentity:identity,assertLease,legacyBinding:legacyBinding()};
-  return {chapter:createNativeGuideChapterService(deps),audit:createNativeGuideAuditService(deps),manager};
+  const deps={store,manager,trust:trusted(),loadRules:rules,loadReviewCode:code,liveIdentity:identity,assertLease,legacyBinding:legacyBinding(id)};
+  return {chapter:createNativeGuideChapterService(deps),audit:createNativeGuideAuditService(deps),manager,legacyBinding:deps.legacyBinding};
 }
 function output(file,data){
   const dest=path.resolve(file),root=fs.realpathSync('/tmp'),parent=fs.realpathSync(path.dirname(dest));
@@ -79,12 +80,12 @@ function output(file,data){
   return {request:dest};
 }
 function receipt(file){const p=path.resolve(file),st=fs.lstatSync(p);if(!st.isFile()||st.size>4*1024*1024)throw new Error('Native Guide receipt must be a small regular file');return JSON.parse(fs.readFileSync(p,'utf8'));}
-function chapterRequest(id,page,file){return output(file,services().chapter.request(id,page));}
-function chapterAccept(id,page,file){return services().chapter.accept(id,page,receipt(file));}
-async function auditRequest(id,file){return output(file,await services().audit.request(id));}
-function auditAccept(id,file){return services().audit.accept(id,receipt(file));}
+function chapterRequest(id,page,file){return output(file,services(id).chapter.request(id,page));}
+function chapterAccept(id,page,file){return services(id).chapter.accept(id,page,receipt(file));}
+async function auditRequest(id,file){return output(file,await services(id).audit.request(id));}
+function auditAccept(id,file){return services(id).audit.accept(id,receipt(file));}
 async function verifyAudit(id){
-  const s=services(),i=identity();
-  return verifyNativeAuditProof({store,manager:s.manager,id,trust:trusted(),checkout:i.checkout,authorEnvironment:i.authorEnvironment,rules:rules(),reviewCode:code(),legacyBinding:legacyBinding()});
+  const s=services(id),i=identity();
+  return verifyNativeAuditProof({store,manager:s.manager,id,trust:trusted(),checkout:i.checkout,authorEnvironment:i.authorEnvironment,rules:rules(),reviewCode:code(),legacyBinding:s.legacyBinding});
 }
-module.exports={ready,authorize,chapterRequest,chapterAccept,auditRequest,auditAccept,verifyAudit,rules,code};
+module.exports={ready,authorize,chapterRequest,chapterAccept,auditRequest,auditAccept,verifyAudit,rules,code,legacyBinding};
