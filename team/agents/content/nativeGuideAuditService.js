@@ -8,15 +8,15 @@ const {auditRequest}=require('./nativeGuidePayload');
 const {inspectNativeAuditReceipt}=require('./nativeGuideAuditCore');
 const {verifyNativePredecessors}=require('./nativeGuidePredecessors');
 const {auditFailureHistory,passed}=require('./nativeGuideAuditHistory');
-function createNativeGuideAuditService({store,manager,trust,loadRules,loadReviewCode,liveIdentity,assertLease}) {
+function createNativeGuideAuditService({store,manager,trust,loadRules,loadReviewCode,liveIdentity,assertLease,legacyBinding}) {
   if(!store||!manager||!Array.isArray(trust)||![loadRules,loadReviewCode,liveIdentity,assertLease].every(f=>typeof f==='function'))throw new Error('Native Guide audit dependencies are incomplete');
   async function input(id){
     assertLease();const context=manager.getGuideContext(id,null,{complete:true});
     const {job,bundle,research}=manager.readCurrentBundle(id),identity=liveIdentity(),rules=loadRules(),reviewCode=loadReviewCode();
-    const verified=verifyNativePredecessors({store,job,slug:null,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode});
+    const verified=verifyNativePredecessors({store,job,slug:null,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode,legacyBinding});
     if(hashValue(verified)!==hashValue(context))throw new Error('Native Guide full context mismatch');
     const outline=JSON.parse(readInside(job.directory,'outline.json'));
-    const {failures,previousAudit}=await auditFailureHistory({job,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode,research,outline});
+    const {failures,previousAudit}=await auditFailureHistory({job,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode,research,outline,legacyBinding});
     if(failures.length>=3)throw new Error('Native Guide audit correction limit exhausted');
     if(previousAudit&&hashGuideInputs(bundle)===previousAudit.inputHash)throw new Error('Native Guide audit inputs must change before re-review');
     if(previousAudit){let disk;try{disk=JSON.parse(readInside(job.directory,'audit.json'));}catch{throw new Error('Native previous audit is missing');}if(hashValue(disk)!==hashValue(previousAudit)||(job.audit&&hashValue(job.audit)!==hashValue(previousAudit)))throw new Error('Native previous audit record changed');}

@@ -12,18 +12,19 @@ const {verifyReceipt}=require('./nativeGuideEnvelope');
 const {canonical,digest}=require('./nativeReviewEnvelope');
 const {inspectNativeChapter}=require('./nativeGuideVerdicts');
 const {failedReport,chapterFailureHistory}=require('./nativeGuideFailureHistory');
+const {historicalBinding}=require('./nativeGuideHistoricalBinding');
 const {countGuideWords}=require('../../../lib/guide-contract.cjs');
 const editorial=require('./guideEditorial');
-function createNativeGuideChapterService({store,manager,trust,loadRules,loadReviewCode,liveIdentity,assertLease}) {
+function createNativeGuideChapterService({store,manager,trust,loadRules,loadReviewCode,liveIdentity,assertLease,legacyBinding}) {
   if(!store||!manager||!Array.isArray(trust)||!['function'].every(t=>typeof loadRules===t&&typeof loadReviewCode===t&&typeof liveIdentity===t&&typeof assertLease===t))throw new Error('Native Guide dependencies are incomplete');
   function input(id,slug) {
     assertLease();
     const job=store.loadJob(id),context=manager.getGuideContext(id,slug),identity=liveIdentity(),rules=loadRules(),reviewCode=loadReviewCode();
-    const verified=verifyNativePredecessors({store,job,slug,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode});
+    const verified=verifyNativePredecessors({store,job,slug,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode,legacyBinding});
     if(hashValue(verified)!==hashValue(context))throw new Error('Native predecessor context mismatch');
     const page=parseGuidePage(readInside(job.directory,store.pageFile(job,slug)));
     const research=JSON.parse(readInside(job.directory,'research.json')),outline=JSON.parse(readInside(job.directory,'outline.json'));
-    const {failures,lastFailureReport}=chapterFailureHistory({job,slug,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode,research,outline,context});
+    const {failures,lastFailureReport}=chapterFailureHistory({job,slug,trust,checkout:identity.checkout,authorEnvironment:identity.authorEnvironment,rules,reviewCode,research,outline,context,legacyBinding});
     if(failures.length>=3)throw new Error('Native chapter correction limit exhausted');
     if(failures.length && failures.at(-1).bodySha256===crypto.createHash('sha256').update(page.body).digest('hex'))throw new Error('Native chapter failed body must change before re-review');
     const budget=editorial.pageWordBudget(job,slug),words=countGuideWords(page.body);
@@ -41,7 +42,8 @@ function createNativeGuideChapterService({store,manager,trust,loadRules,loadRevi
       const passed=JSON.parse(readInside(job.directory,`chapter-reviews/${slug}.passed.json`));
       const prior=proof?.request?.payload;
       if(!prior || hashValue(prior.previousReview)!==hashValue(lastFailureReport))throw new Error('Native chapter historical pass failure history changed');
-      const historical={job,page,context:prior.context,research,outline,brief,rules,reviewCode,previousReview:lastFailureReport,checkout:identity.checkout,leaseFingerprint:proof.request.leaseFingerprint,authorEnvironment:identity.authorEnvironment};
+      const binding=historicalBinding({request:proof.request,job,checkout:identity.checkout,reviewCode,legacyBinding});
+      const historical={job,page,context:prior.context,research,outline,brief,rules,reviewCode:binding.reviewCode,previousReview:lastFailureReport,checkout:binding.checkout,leaseFingerprint:proof.request.leaseFingerprint,authorEnvironment:identity.authorEnvironment};
       const expected=chapterRequest(historical);
       if(canonical(expected)!==canonical(proof.request))throw new Error('Native chapter historical pass input changed');
       const {nextContext,...report}=evaluateNativeChapter({...historical,receipt:proof.receipt,trust});
