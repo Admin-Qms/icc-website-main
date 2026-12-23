@@ -8,7 +8,7 @@ const {validateTrustedReviewers}=require('./nativeGuideTrust');
 const {createNativeGuideChapterService}=require('./nativeGuideChapterService');
 const {createNativeGuideAuditService}=require('./nativeGuideAuditService');
 const {verifyNativeAuditProof}=require('./nativeGuideAuditProof');
-const CODE_FILES=['agents/content/guideChapterReview.js','agents/content/guideChapterResolution.js','agents/content/guideEditorial.js','agents/content/guideAudit.js','agents/content/guideAuditComparisons.js','agents/content/guideQA.js','agents/content/guideResearch.js','agents/content/nativeGuideEnvelope.js','agents/content/nativeGuidePayload.js','agents/content/nativeGuideVerdicts.js','agents/content/nativeGuideChapterCore.js','agents/content/nativeGuideChapterService.js','agents/content/nativeGuidePredecessors.js','agents/content/nativeGuideFailureHistory.js','agents/content/nativeGuideAuditHistory.js','agents/content/nativeGuideAuditCore.js','agents/content/nativeGuideAuditService.js','agents/content/nativeGuideAuditProof.js','agents/content/nativeGuideRuntime.js','agents/content/nativeGuideConfiguration.js','agents/content/nativeGuideReviewKeys.js','agents/content/nativeGuideTrust.js'];
+const CODE_FILES=['agents/content/guideChapterReview.js','agents/content/guideChapterResolution.js','agents/content/guideEditorial.js','agents/content/guideAudit.js','agents/content/guideAuditComparisons.js','agents/content/guideQA.js','agents/content/guideResearch.js','agents/content/nativeGuideEnvelope.js','agents/content/nativeGuidePayload.js','agents/content/nativeGuideVerdicts.js','agents/content/nativeGuideChapterCore.js','agents/content/nativeGuideChapterService.js','agents/content/nativeGuidePredecessors.js','agents/content/nativeGuideFailureHistory.js','agents/content/nativeGuideAuditHistory.js','agents/content/nativeGuideAuditCore.js','agents/content/nativeGuideAuditService.js','agents/content/nativeGuideAuditProof.js','agents/content/nativeGuideRuntime.js','agents/content/nativeGuideConfiguration.js','agents/content/nativeGuideReviewKeys.js','agents/content/nativeGuideTrust.js','agents/content/nativeGuideHistoricalBinding.js'];
 function trusted() { return validateTrustedReviewers(keys,process.env.CODEX_ENVIRONMENT_ID); }
 function ready() {
   if(process.env.ICC_CLOUD_ROUTINE!=='1'||process.env.ICC_GUIDE_NATIVE_REVIEW!=='1')throw new Error('Native Guide requires its explicit Cloud mode');
@@ -52,10 +52,24 @@ function identity(){
 }
 function rules(){return ['AGENTS.md','team/CLOUD-SETUP.md','.agents/skills/write-software-guide/SKILL.md','team/GUIDE-WRITER.md','team/GUIDE-ROUTINE.md','team/data/guide-writing-rules.md'].map(f=>'--- '+f+' ---\n'+fs.readFileSync(path.join(config.SITE_ROOT,f),'utf8')).join('\n');}
 function code(){return Object.fromEntries(CODE_FILES.map(f=>[f,fs.readFileSync(path.join(config.SITE_ROOT,'team',f),'utf8')]));}
+function legacyBinding(){
+  // ready() has verified clean protected main and the live digest lease.
+  const old='aca7c45834e72f2ae90b39c86bfbfe108bff292d';
+  try { execFileSync('git',['merge-base','--is-ancestor',old,'HEAD'],{cwd:config.SITE_ROOT,stdio:'ignore'}); }
+  catch { throw new Error('Native Guide historical source is not an ancestor'); }
+  const files=CODE_FILES.filter(f=>f!=='agents/content/nativeGuideHistoricalBinding.js');
+  const reviewCode=Object.fromEntries(files.map(f=>[f,execFileSync('git',['show',`${old}:team/${f}`],{cwd:config.SITE_ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']})]));
+  const codeHash='c05ff8dd7e2e2890244cf6626a953152415dac52eca2bee1095cd72f7ddd67d8';
+  if(require('../../../lib/guide-contract.cjs').hashValue(reviewCode)!==codeHash)throw new Error('Native Guide historical source package changed');
+  const bridgeFiles=new Set(['nativeGuideAuditHistory.js','nativeGuideAuditProof.js','nativeGuideAuditService.js','nativeGuideChapterService.js','nativeGuideFailureHistory.js','nativeGuidePredecessors.js','nativeGuideRuntime.js'].map(f=>'agents/content/'+f));
+  const current=code();
+  if(files.some(f=>!bridgeFiles.has(f) && current[f]!==reviewCode[f]))throw new Error('Native Guide historical review contract changed');
+  return {jobId:'20261221184208-first-use-forklift-capacity-evidence-c248e0',slot:'2026-W52-slot-1',topicId:'first-use-forklift-capacity-evidence',checkout:old,reviewCode,codeHash};
+}
 function services(){
   ready();
   const manager=require('./guideManager');
-  const deps={store,manager,trust:trusted(),loadRules:rules,loadReviewCode:code,liveIdentity:identity,assertLease};
+  const deps={store,manager,trust:trusted(),loadRules:rules,loadReviewCode:code,liveIdentity:identity,assertLease,legacyBinding:legacyBinding()};
   return {chapter:createNativeGuideChapterService(deps),audit:createNativeGuideAuditService(deps),manager};
 }
 function output(file,data){
@@ -71,6 +85,6 @@ async function auditRequest(id,file){return output(file,await services().audit.r
 function auditAccept(id,file){return services().audit.accept(id,receipt(file));}
 async function verifyAudit(id){
   const s=services(),i=identity();
-  return verifyNativeAuditProof({store,manager:s.manager,id,trust:trusted(),checkout:i.checkout,authorEnvironment:i.authorEnvironment,rules:rules(),reviewCode:code()});
+  return verifyNativeAuditProof({store,manager:s.manager,id,trust:trusted(),checkout:i.checkout,authorEnvironment:i.authorEnvironment,rules:rules(),reviewCode:code(),legacyBinding:legacyBinding()});
 }
 module.exports={ready,authorize,chapterRequest,chapterAccept,auditRequest,auditAccept,verifyAudit,rules,code};
