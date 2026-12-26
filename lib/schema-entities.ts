@@ -1,6 +1,6 @@
 import { SITE } from "./site";
 
-// Reuse the same entity IDs when a page describes the publisher or its software.
+// ICC publishes the site and markets the software. Keep the application separate.
 export const organization = {
   "@type": "Organization",
   "@id": `${SITE.url}/#organization`,
@@ -15,7 +15,6 @@ export const softwareApplication = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: `${SITE.url}/platform/`,
-  publisher: organization,
 };
 
 // An editorial byline is distinct from either the publisher or a named expert.

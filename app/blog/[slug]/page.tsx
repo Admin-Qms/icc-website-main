@@ -6,6 +6,7 @@ import { PageHeader, CTASection } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { ArrowRight } from "@/components/Icons";
 import { Markdown } from "@/components/Markdown";
+import { articleLinks } from "@/lib/article-links";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PostCard } from "@/components/PostCard";
 import { SoftwareDemoBox } from "@/components/SoftwareDemoBox";
@@ -30,7 +31,8 @@ export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await pendingParams;
   const post = getPost(params.slug);
   if (!post) return {};
   const url = `/blog/${post.slug}`;
@@ -64,12 +66,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
+export default async function BlogPostPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
+  const params = await pendingParams;
   const post = getPost(params.slug);
   if (!post) notFound();
 
   const toc = getHeadings(post.body).filter((h) => h.depth === 2);
   const faq = splitFaq(post.body);
+  const link = articleLinks[post.slug];
   const related = getRelatedPosts(post);
   const checklist = getChecklist(post.slug);
   const url = `${SITE.url}/blog/${post.slug}/`;
@@ -148,11 +152,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             {checklist && <ChecklistOffer slug={checklist.slug} title={checklist.title} itemCount={checklist.items.length} />}
 
             <div className="mt-10">
-              <Markdown>{faq.main}</Markdown>
+              <Markdown contextLink={link?.section === "main" ? link : undefined}>{faq.main}</Markdown>
               {faq.heading && <FaqAccordion heading={faq.heading} intro={faq.intro} items={faq.items} />}
               {faq.outro && (
                 <div className="mt-8">
-                  <Markdown>{faq.outro}</Markdown>
+                  <Markdown contextLink={link?.section === "outro" ? link : undefined}>{faq.outro}</Markdown>
                 </div>
               )}
               {faq.after && (

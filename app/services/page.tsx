@@ -14,9 +14,9 @@ import { STANDARDS } from "@/lib/site";
 import { pageTitle } from "@/lib/seo";
 
 export const metadata: Metadata = withPagePreviews({
-  title: pageTitle("ISO Certification Software and Consultants"),
+  title: pageTitle("ISO Certification Consultants in Canada | Implementation"),
   description:
-    "Compliance management software for ISO 9001, 14001, 45001, IATF 16949, AS9100 and ISO 13485, with consultants who manage your standard and run onboarding.",
+    "Compare ISO certification consulting services in Canada. Get help with gap analysis, documentation, internal audits and compliance software setup.",
   alternates: { canonical: "/services" },
 });
 

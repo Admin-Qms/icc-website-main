@@ -2,8 +2,10 @@ import type { SoftwarePage } from "./types.ts";
 
 const page: SoftwarePage = {
   slug: "iso-9001-software",
-  seoTitle: "ISO 9001 Software: Records an Auditor Can Trust",
+  seoTitle: "ISO 9001 Software for Document Control and Internal Audits",
   metaDescription:
+    "See how ISO 9001 software links each clause to approved documents, audit findings and corrective actions. Follow a record from approval to audit.",
+  cardDescription:
     "ISO 9001 software that keeps documents, audits, corrective actions, training and suppliers in one system, mapped clause by clause to the standard.",
   primaryKeyword: "ISO 9001 software",
   eyebrow: "ISO 9001 software",

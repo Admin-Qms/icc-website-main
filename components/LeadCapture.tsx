@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { ArrowRight } from "./Icons";
 import { SITE } from "@/lib/site";
-import { trackLead } from "@/lib/analytics";
+import { trackLead, type LeadSource } from "@/lib/analytics";
 
 export type LeadRequest = "download" | "assessment" | "chat";
 
@@ -27,7 +27,7 @@ export function LeadCapture({
 }: {
   request: LeadRequest;
   /** GA4 lead_source, e.g. "checklist_download". */
-  source: string;
+  source: LeadSource;
   /** The context sent to the team with the lead. Read at submit time. */
   message: string | (() => string);
   submitLabel: string;
@@ -60,7 +60,7 @@ export function LeadCapture({
       });
       const result = (await res.json()) as { success?: boolean };
       if (!res.ok || !result.success) throw new Error("not sent");
-      trackLead(source);
+      if (!data.botcheck) trackLead(source);
       onDone();
     } catch {
       setStatus("error");

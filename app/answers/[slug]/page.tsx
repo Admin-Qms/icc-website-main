@@ -18,7 +18,8 @@ export function generateStaticParams() {
   return ANSWER_PAGES.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await pendingParams;
   const p = getAnswerPage(params.slug);
   if (!p) return {};
   const url = `/answers/${p.slug}`;
@@ -34,7 +35,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function AnswerLandingPage({ params }: { params: { slug: string } }) {
+export default async function AnswerLandingPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
+  const params = await pendingParams;
   const p = getAnswerPage(params.slug);
   if (!p) notFound();
 

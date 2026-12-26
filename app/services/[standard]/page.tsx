@@ -19,7 +19,7 @@ import { CopyOverview, CopyArticle } from "@/components/PageCopy";
 import { pageTitle } from "@/lib/seo";
 import { FurtherReading } from "@/components/FurtherReading";
 import { nextInList } from "@/lib/nextInList";
-import { standardMetaDescription } from "@/lib/seo-copy";
+import { standardMetaDescription, standardSearchTitle } from "@/lib/seo-copy";
 import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
@@ -33,11 +33,12 @@ export function generateStaticParams() {
   return STANDARDS.map((s) => ({ standard: s.slug }));
 }
 
-export function generateMetadata({
-  params,
+export async function generateMetadata({
+  params: pendingParams,
 }: {
-  params: { standard: string };
-}): Metadata {
+  params: Promise<{ standard: string }>;
+}): Promise<Metadata> {
+  const params = await pendingParams;
   const s = STANDARDS.find((x) => x.slug === params.standard);
   if (!s) return {};
   // Use the lab's existing accreditation wording in previews only.
@@ -46,7 +47,7 @@ export function generateMetadata({
     : undefined;
   return withPagePreviews(
     {
-      title: pageTitle(`${s.code} Certification Software & Consultants`),
+      title: pageTitle(standardSearchTitle(s)),
       description: standardMetaDescription(s),
       alternates: { canonical: `/services/${s.slug}` },
     },
@@ -54,11 +55,12 @@ export function generateMetadata({
   );
 }
 
-export default function StandardPage({
-  params,
+export default async function StandardPage({
+  params: pendingParams,
 }: {
-  params: { standard: string };
+  params: Promise<{ standard: string }>;
 }) {
+  const params = await pendingParams;
   const s = STANDARDS.find((x) => x.slug === params.standard);
   if (!s) notFound();
 

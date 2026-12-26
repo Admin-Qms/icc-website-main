@@ -9,6 +9,8 @@ import { getServiceCopy, getIndustryCopy } from "@/lib/page-copy";
 import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { ANSWER_PAGES } from "@/lib/answer-pages";
 
+export const dynamic = "force-static";
+
 // Fixed pages are found by scanning app/ for page.tsx at build time, so a new page
 // is listed without editing this file. Dynamic segments ([slug]) are listed below
 // from their data; "moved" pages that render a RedirectStub are left out; /blog and

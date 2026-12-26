@@ -118,6 +118,18 @@ test("all sitemap pages have matching metadata and valid structured data", () =>
     assert.ok(nodes.length && nodes.every((n) => n["@type"]), path);
     const find = (type) => nodes.find((n) => n["@type"] === type);
     if (path === "/") assert.equal(find("WebSite")?.url, url);
+    if (path === "/platform/" || /^\/software\/.+/.test(path)) {
+      const app = path === "/platform/" ? find("SoftwareApplication") : find("WebPage")?.about;
+      assert.equal(app?.["@id"], SITE.url + "/platform/#software", path);
+      assert.equal(app?.name, "Compliance management software", path);
+      assert.equal(app.publisher, undefined, path);
+      assert.equal(app.provider, undefined, path);
+    }
+    if (/^\/solutions\/.+/.test(path)) {
+      const module = find("Service");
+      assert.ok(module, path);
+      assert.equal(module.provider, undefined, path);
+    }
     if (/^\/(services|solutions|industries|guides|answers|software|blog)\/.+/.test(path)) {
       assert.equal(find("BreadcrumbList")?.itemListElement.at(-1)?.item, url, path);
     }

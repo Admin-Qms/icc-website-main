@@ -2,8 +2,10 @@ import type { SoftwarePage } from "./types.ts";
 
 const page: SoftwarePage = {
   slug: "qms-software-vs-spreadsheets",
-  seoTitle: "QMS Software vs Spreadsheets: When to Switch",
+  seoTitle: "QMS Software vs Spreadsheets | When to Move Beyond Excel",
   metaDescription:
+    "Compare QMS software vs spreadsheets for approvals, version history and audit evidence. See where Excel still works and when a switch makes sense.",
+  cardDescription:
     "QMS software vs spreadsheets: signs a quality system has outgrown Excel and shared drives, what an auditor sees in each, and when spreadsheets are still enough.",
   primaryKeyword: "QMS software vs spreadsheets",
   eyebrow: "Spreadsheets, shared drives and binders",

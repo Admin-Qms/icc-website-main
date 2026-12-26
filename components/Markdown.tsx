@@ -3,6 +3,7 @@ import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { isValidElement, type ReactNode } from "react";
+import type { ArticleLink } from "@/lib/article-links";
 import { createHeadingIds } from "@/lib/blog";
 
 function textOf(node: ReactNode): string {
@@ -42,7 +43,10 @@ function buildComponents(): Components {
       if (only && only.type === "element" && only.tagName === "img") return <>{children}</>;
       return <p className="mt-5 leading-8">{children}</p>;
     },
-    a: ({ href = "", children }) => {
+    a: ({ href = "", node, children }) => {
+      if (node?.properties?.contextLink) {
+        return <Link href={href} className="hover:underline focus-visible:underline">{children}</Link>;
+      }
       const className =
         "font-medium text-teal-700 underline decoration-teal-300 underline-offset-4 transition-colors hover:text-teal-800 hover:decoration-teal-600";
       if (href.startsWith("/") || href.startsWith("#")) {
@@ -150,11 +154,33 @@ function rehypeRowHeaders() {
   };
 }
 
+// Insert one link before React renders. Only match direct text in a paragraph,
+// so existing links, emphasis, code, headings and image captions stay intact.
+function rehypeArticleLink(link: ArticleLink) {
+  return () => (tree: HastNode) => {
+    for (const paragraph of elements(tree, "p")) {
+      const children = paragraph.children ?? [];
+      const index = children.findIndex((node) => node.type === "text" && node.value?.includes(link.text));
+      if (index < 0) continue;
+      const value = children[index].value!;
+      const start = value.indexOf(link.text);
+      children.splice(index, 1,
+        { type: "text", value: value.slice(0, start) },
+        { type: "element", tagName: "a", properties: { href: link.href, contextLink: true },
+          children: [{ type: "text", value: link.text }] },
+        { type: "text", value: value.slice(start + link.text.length) },
+      );
+      return;
+    }
+  };
+}
+
 /** Renders a post body. Raw HTML in the source is escaped, not executed. */
-export function Markdown({ children }: { children: string }) {
+export function Markdown({ children, contextLink }: { children: string; contextLink?: ArticleLink }) {
+  const plugins = contextLink ? [rehypeRowHeaders, rehypeArticleLink(contextLink)] : [rehypeRowHeaders];
   return (
     <div className="text-[17px] text-slate-700 [&>*:first-child]:mt-0">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRowHeaders]} components={buildComponents()}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={plugins} components={buildComponents()}>
         {children}
       </ReactMarkdown>
     </div>

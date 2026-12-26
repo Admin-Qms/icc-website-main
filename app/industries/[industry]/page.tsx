@@ -21,15 +21,18 @@ export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ industry: i.slug }));
 }
 
-export function generateMetadata({
-  params,
+export async function generateMetadata({
+  params: pendingParams,
 }: {
-  params: { industry: string };
-}): Metadata {
+  params: Promise<{ industry: string }>;
+}): Promise<Metadata> {
+  const params = await pendingParams;
   const i = INDUSTRIES.find((x) => x.slug === params.industry);
   if (!i) return {};
   return withPagePreviews({
-    title: pageTitle(`${i.name} ISO Certification & Compliance Software`),
+    title: pageTitle(i.slug === "manufacturing"
+      ? "Manufacturing Compliance Software and ISO Consulting in Canada"
+      : `${i.name} ISO Certification & Compliance Software`),
     description: industryMetaDescription(i),
     alternates: { canonical: `/industries/${i.slug}` },
   });
@@ -229,11 +232,12 @@ const CHALLENGES: Record<string, Challenge[]> = {
   ],
 };
 
-export default function IndustryPage({
-  params,
+export default async function IndustryPage({
+  params: pendingParams,
 }: {
-  params: { industry: string };
+  params: Promise<{ industry: string }>;
 }) {
+  const params = await pendingParams;
   const ind = INDUSTRIES.find((x) => x.slug === params.industry);
   if (!ind) notFound();
 

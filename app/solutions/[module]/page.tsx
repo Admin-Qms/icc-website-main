@@ -6,7 +6,6 @@ import { PageHeader, CTASection } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ArrowRight, Check, Icon } from "@/components/Icons";
 import { MODULES, CUSTOMIZATION, type Module } from "@/lib/site";
-import { organization } from "@/lib/schema-entities";
 import { pageTitle } from "@/lib/seo";
 import { FurtherReading } from "@/components/FurtherReading";
 import { MODULE_LOOPS } from "@/components/loops";
@@ -19,11 +18,12 @@ export function generateStaticParams() {
   return MODULES.map((m) => ({ module: m.slug }));
 }
 
-export function generateMetadata({
-  params,
+export async function generateMetadata({
+  params: pendingParams,
 }: {
-  params: { module: string };
-}): Metadata {
+  params: Promise<{ module: string }>;
+}): Promise<Metadata> {
+  const params = await pendingParams;
   const m = MODULES.find((x) => x.slug === params.module);
   if (!m) return {};
   return withPagePreviews({
@@ -33,7 +33,8 @@ export function generateMetadata({
   });
 }
 
-export default function ModulePage({ params }: { params: { module: string } }) {
+export default async function ModulePage({ params: pendingParams }: { params: Promise<{ module: string }> }) {
+  const params = await pendingParams;
   const m = MODULES.find((x) => x.slug === params.module);
   if (!m) notFound();
 
@@ -51,7 +52,6 @@ export default function ModulePage({ params }: { params: { module: string } }) {
     serviceType: `${m.name} — compliance management software module`,
     name: m.name,
     description: m.summary,
-    provider: organization,
     areaServed: { "@type": "Country", name: "Canada" },
   };
   const jsonLd = { "@context": "https://schema.org", "@graph": [service, breadcrumbs] };

@@ -5,7 +5,7 @@ import { PageHeader, SectionHeading, CTASection } from "@/components/ui";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion";
 import { Icon, ArrowRight, Check } from "@/components/Icons";
 import { PLATFORM, DIFFERENTIATORS, AI_PRINCIPLES } from "@/lib/site";
-import { organization, softwareApplication } from "@/lib/schema-entities";
+import { softwareApplication } from "@/lib/schema-entities";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { pageTitle } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/blog";
@@ -24,7 +24,6 @@ const jsonLd = {
   "@context": "https://schema.org",
   ...softwareApplication,
   description: DESCRIPTION,
-  provider: organization,
 };
 
 const STEPS = [

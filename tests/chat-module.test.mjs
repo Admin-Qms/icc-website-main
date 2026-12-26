@@ -25,6 +25,9 @@ test("compiled chat and contact APIs load their dependencies and handle requests
         writeFileSync(join(directory, folder, file.replace(/\.ts$/, ".js")), outputText);
       }
     }
+    // chatScope imports this server-only module directly, outside the TS emit.
+    mkdirSync(join(directory, "scripts"));
+    copyFileSync("scripts/partner-terms.mjs", join(directory, "scripts/partner-terms.mjs"));
     mkdirSync(join(directory, "content"));
     copyFileSync("content/chatbot-context.md", join(directory, "content/chatbot-context.md"));
     symlinkSync(resolve("node_modules"), join(directory, "node_modules"), "junction");

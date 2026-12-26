@@ -11,7 +11,8 @@ export function generateStaticParams() {
   return CHECKLIST_SLUGS.map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await pendingParams;
   const list = getChecklist(params.slug);
   if (!list) return {};
   return {
@@ -21,7 +22,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ChecklistPage({ params }: { params: { slug: string } }) {
+export default async function ChecklistPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
+  const params = await pendingParams;
   const list = getChecklist(params.slug);
   if (!list) notFound();
 

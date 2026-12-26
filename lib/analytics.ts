@@ -1,3 +1,5 @@
+import { SITE } from "./site.ts";
+
 // Google Analytics 4.
 //
 // The measurement ID is public (it appears in every page's HTML), so the site's own ID
@@ -32,12 +34,21 @@ type Gtag = (
   params?: Record<string, unknown>,
 ) => void;
 
-/**
- * Records a successful enquiry as GA4's recommended `generate_lead` event, which can be
- * marked as a key event in GA4. Does nothing when analytics is off.
- */
-export function trackLead(source: string) {
-  trackEvent("generate_lead", { lead_source: source });
+const leadTypes = {
+  contact_form: "demo_request",
+  contact_form_compact: "demo_request",
+  checklist_download: "download",
+  assessment_breakdown: "assessment",
+  chat_follow_up: "chat",
+} as const;
+
+export type LeadSource = keyof typeof leadTypes;
+
+// One accepted request produces one event. Qualification and attendance are
+// downstream outcomes. Never send form fields or free text to Analytics.
+export function trackLead(source: LeadSource) {
+  if (!Object.hasOwn(leadTypes, source)) return;
+  trackEvent("generate_lead", { lead_source: source, lead_type: leadTypes[source] });
 }
 
 /**
@@ -47,7 +58,12 @@ export function trackLead(source: string) {
  * analytics is off.
  */
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
-  if (!analyticsEnabled || typeof window === "undefined") return;
-  const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-  gtag?.("event", name, params);
+  if (!loadAnalytics || typeof window === "undefined") return;
+  if (window.location.hostname.replace(/^www\./, "") !== SITE.domain) return;
+  try {
+    const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+    gtag?.("event", name, params);
+  } catch {
+    // A blocked or unavailable analytics tag must never turn a sent form into an error.
+  }
 }

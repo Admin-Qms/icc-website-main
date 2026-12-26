@@ -16,7 +16,7 @@ export { PlatformLoop } from "./PlatformLoop";
  * Module page loops, keyed by `MODULES[].slug` in lib/site.ts. A module with no
  * entry renders its header without a visual.
  */
-export const MODULE_LOOPS: Record<string, () => JSX.Element> = {
+export const MODULE_LOOPS: Record<string, () => React.JSX.Element> = {
   standards: StandardsLoop,
   "document-control": DocumentsLoop,
   processes: ProcessesLoop,

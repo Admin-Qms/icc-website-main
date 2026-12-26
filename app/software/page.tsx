@@ -7,9 +7,9 @@ import { pageTitle } from "@/lib/seo";
 import { SoftwareLinks } from "@/components/SoftwareLinks";
 
 export const metadata: Metadata = withPagePreviews({
-  title: pageTitle("Quality Management Software by Standard and Situation"),
+  title: pageTitle("Quality Management Software for Canadian Manufacturers"),
   description:
-    "Quality and compliance management software for ISO 9001, IATF 16949 and ISO 13485, for small manufacturers, and for teams moving off spreadsheets and binders.",
+    "Compare quality management software for ISO 9001, IATF 16949 and ISO 13485. Explore options for small manufacturers and teams moving from Excel.",
   alternates: { canonical: "/software" },
 });
 

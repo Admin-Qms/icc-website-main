@@ -2,8 +2,10 @@ import type { SoftwarePage } from "./types.ts";
 
 const page: SoftwarePage = {
   slug: "iso-13485-software",
-  seoTitle: "ISO 13485 Software for Medical Device Quality Records",
+  seoTitle: "ISO 13485 Software for Medical Device Quality Management",
   metaDescription:
+    "Evaluate ISO 13485 software for medical device manufacturers. Check how document approvals, supplier controls and corrective actions link to audit evidence.",
+  cardDescription:
     "ISO 13485 software for medical device makers: controlled documents and records, corrective action, supplier and purchasing controls, training and calibration.",
   primaryKeyword: "ISO 13485 software",
   eyebrow: "ISO 13485 software",

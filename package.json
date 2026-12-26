@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/dev-with-chat.mjs",
-    "build": "next build",
+    "build": "next build && node scripts/check-partner-export.mjs",
     "test:chat": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/chat-*.test.mjs",
     "test:contact": "node --experimental-strip-types --test tests/contact-api.test.mjs",
     "test:site": "node --experimental-strip-types --test tests/demo-box.test.mjs tests/positioning-copy.test.mjs tests/product-loops.test.mjs tests/platform-images.test.mjs tests/imagekit-loader.test.mjs tests/seo-overrides.test.mjs tests/checklists.test.mjs tests/software-pages.test.mjs tests/answer-pages.test.mjs",
@@ -18,21 +18,26 @@
     "framer-motion": "^11.18.2",
     "gray-matter": "^4.0.3",
     "groq-sdk": "^1.6.0",
-    "next": "^14.2.35",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "next": "15.5.31",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@types/node": "20.14.10",
-    "@types/react": "18.3.3",
-    "@types/react-dom": "18.3.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "autoprefixer": "10.4.20",
-    "eslint": "8.57.0",
-    "eslint-config-next": "^14.2.35",
-    "postcss": "8.4.47",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.31",
+    "postcss": "8.5.35",
     "tailwindcss": "3.4.13",
     "typescript": "5.7.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

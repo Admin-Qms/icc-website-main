@@ -13,14 +13,16 @@ export function generateStaticParams() {
     ...guide.chapters.map(chapter => ({ path: [guide.manifest.slug, chapter.slug] })),
   ])];
 }
-export function generateMetadata({ params }: { params: { path?: string[] } }): Metadata {
+export async function generateMetadata({ params: pendingParams }: { params: Promise<{ path?: string[] }> }): Promise<Metadata> {
+  const params = await pendingParams;
   const parts = params.path || [];
   if (!parts.length) return libraryMetadata;
   if (parts.length === 1) return introductionMetadata({ params: { guide: parts[0] } });
   if (parts.length === 2) return chapterMetadata({ params: { guide: parts[0], chapter: parts[1] } });
   return {};
 }
-export default function GuideRoute({ params }: { params: { path?: string[] } }) {
+export default async function GuideRoute({ params: pendingParams }: { params: Promise<{ path?: string[] }> }) {
+  const params = await pendingParams;
   const parts = params.path || [];
   if (!parts.length) return <GuideLibraryPage />;
   if (parts.length === 1) return <GuideIntroductionPage params={{ guide: parts[0] }} />;

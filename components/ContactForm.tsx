@@ -51,7 +51,7 @@ export function ContactForm({
       });
       const result = (await res.json()) as { success?: boolean };
       const sent = res.ok && Boolean(result.success);
-      if (sent) trackLead(compact ? "contact_form_compact" : "contact_form");
+      if (sent && !data.botcheck) trackLead(compact ? "contact_form_compact" : "contact_form");
       setStatus(sent ? "done" : "error");
     } catch {
       setStatus("error");

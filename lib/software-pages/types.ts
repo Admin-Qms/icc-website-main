@@ -15,6 +15,8 @@ export type SoftwarePage = {
   seoTitle: string;
   /** 120-160 characters. */
   metaDescription: string;
+  /** Published card copy stays independent of search snippets. */
+  cardDescription: string;
   /** The main search phrase this page is written for. */
   primaryKeyword: string;
   eyebrow: string;

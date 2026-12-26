@@ -25,7 +25,7 @@ class ChatWidgetTests(unittest.TestCase):
         self.context = self.browser.new_context(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True)
         self.page = self.context.new_page()
         self.page.goto(URL, wait_until='networkidle')
-        self.page.get_by_role('button', name='Chat with ISO Consultant').click()
+        self.page.get_by_role('button', name='Chat with the AI Assistant').click()
         self.dialog = self.page.get_by_role('dialog')
         self.input = self.page.get_by_role('textbox', name='Your message')
 
@@ -93,7 +93,7 @@ class ChatWidgetTests(unittest.TestCase):
                 self.assertTrue(self.dialog.evaluate('e=>e.scrollWidth<=e.clientWidth'))
         self.input.focus()
         self.page.keyboard.press('Escape')
-        expect(self.page.get_by_role('button',name='Chat with ISO Consultant')).to_be_focused()
+        expect(self.page.get_by_role('button',name='Chat with the AI Assistant')).to_be_focused()
 
     def test_rate_limit_waits_before_enabling_retry(self):
         self.page.clock.install()
@@ -112,7 +112,7 @@ class ChatWidgetTests(unittest.TestCase):
             self.page.keyboard.press('Tab')
             self.assertTrue(self.page.evaluate('!!document.activeElement.closest("#website-chat-panel")'))
         self.page.keyboard.press('Escape')
-        expect(self.page.get_by_role('button',name='Chat with ISO Consultant')).to_be_focused()
+        expect(self.page.get_by_role('button',name='Chat with the AI Assistant')).to_be_focused()
 
     def test_new_long_answer_starts_at_the_top(self):
         self.page.route('**/api/chat{,/**}', lambda route:route.fulfill(json={'reply':LONG_REPLY}))

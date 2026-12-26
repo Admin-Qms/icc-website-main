@@ -6,7 +6,7 @@
 
 import type { SoftwarePage } from "../software-pages/types.ts";
 
-export type AnswerPage = Omit<SoftwarePage, "quickAnswer"> & {
+export type AnswerPage = Omit<SoftwarePage, "quickAnswer" | "cardDescription"> & {
   /** The question in the buyer's words and a 40-60 word stand-alone answer. */
   quickAnswer: { question: string; answer: string };
   /** Short label/value facts shown beside the answer, e.g. ["Typical timeline", "4-12 months"]. */

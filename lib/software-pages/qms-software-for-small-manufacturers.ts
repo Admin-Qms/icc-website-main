@@ -2,8 +2,10 @@ import type { SoftwarePage } from "./types.ts";
 
 const page: SoftwarePage = {
   slug: "qms-software-for-small-manufacturers",
-  seoTitle: "QMS Software for Small Manufacturers in Canada",
+  seoTitle: "QMS Software for Small Manufacturers in Canada | Setup Guide",
   metaDescription:
+    "Choosing QMS software for small manufacturers? See what one quality manager can set up first, how to import records and what to check at a demo.",
+  cardDescription:
     "QMS software for small manufacturers with one quality person: what to look for, what to set up first and how a typical rollout runs before a customer audit.",
   primaryKeyword: "QMS software for small manufacturers",
   eyebrow: "For shops with one quality person",

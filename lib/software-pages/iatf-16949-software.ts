@@ -2,8 +2,10 @@ import type { SoftwarePage } from "./types.ts";
 
 const page: SoftwarePage = {
   slug: "iatf-16949-software",
-  seoTitle: "IATF 16949 Software for Automotive Quality Records",
+  seoTitle: "IATF 16949 Software for Automotive Suppliers | APQP and PPAP",
   metaDescription:
+    "See how IATF 16949 software links process flows, PFMEAs and control plans. Review APQP milestones, PPAP submissions and supplier corrective actions.",
+  cardDescription:
     "IATF 16949 software that links PFMEA, Process Flow and Control Plan, runs audits and problem solving, and gives suppliers a portal for SCARs and PPAP.",
   primaryKeyword: "IATF 16949 software",
   eyebrow: "IATF 16949 software",

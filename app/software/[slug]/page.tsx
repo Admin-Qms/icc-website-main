@@ -19,7 +19,8 @@ export function generateStaticParams() {
   return SOFTWARE_PAGES.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: pendingParams }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await pendingParams;
   const p = getSoftwarePage(params.slug);
   if (!p) return {};
   const url = `/software/${p.slug}`;
@@ -28,6 +29,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: p.metaDescription,
     keywords: [p.primaryKeyword],
     alternates: { canonical: url },
+    twitter: {
+      card: "summary_large_image", title: p.seoTitle, description: p.metaDescription, images: [OG_IMAGE.url],
+    },
     openGraph: {
       type: "website", locale: "en_CA", siteName: SITE.name,
       url, title: p.seoTitle, description: p.metaDescription, images: [OG_IMAGE],
@@ -35,7 +39,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function SoftwareLandingPage({ params }: { params: { slug: string } }) {
+export default async function SoftwareLandingPage({ params: pendingParams }: { params: Promise<{ slug: string }> }) {
+  const params = await pendingParams;
   const p = getSoftwarePage(params.slug);
   if (!p) notFound();
 
