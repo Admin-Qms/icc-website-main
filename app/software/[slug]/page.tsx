@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "@/components/Icons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
+import { ContactStandard } from "@/components/ContactStandard";
 import { MODULES, OG_IMAGE, STANDARDS, SITE, type Module } from "@/lib/site";
 import { SOFTWARE_PAGES, getSoftwarePage } from "@/lib/software-pages";
 import { faqPlainText, getPost, serializeJsonLd } from "@/lib/blog";
@@ -86,8 +87,9 @@ export default async function SoftwareLandingPage({ params: pendingParams }: { p
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+      {standard && <ContactStandard code={standard.code} />}
       <PageHeader eyebrow={p.eyebrow} title={p.h1} intro={p.intro}>
-        <Link href="/contact/" className="btn-primary">
+        <Link href="/contact/" className="btn-primary" data-icc-cta="hero">
           {p.ctaLabel} <ArrowRight className="h-4 w-4" />
         </Link>
         <Link href="/assessment/" className="btn-ghost">
@@ -99,6 +101,11 @@ export default async function SoftwareLandingPage({ params: pendingParams }: { p
       <section className="bg-white py-14 lg:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
           <article className="min-w-0 max-w-3xl">
+            <p className="mb-6 text-sm text-slate-500">
+              Led by{" "}
+              <Link href={personPath(ANTHONY_MANNELLA)} className="font-semibold text-teal-700 hover:underline">{ANTHONY_MANNELLA.name}</Link>,
+              Exemplar Global certified lead auditor.
+            </p>
             {p.sections.map((section, index) => (
               <Reveal key={section.heading} className={index ? "mt-12" : undefined}>
                 <h2 className="font-heading text-2xl font-bold leading-snug text-navy-900 sm:text-[1.7rem]">{section.heading}</h2>
@@ -174,15 +181,10 @@ export default async function SoftwareLandingPage({ params: pendingParams }: { p
               <p className="mt-2 text-slate-600">
                 A short walkthrough shows the modules above set up for {p.standardCode ?? "your standard"}. Bring a recent audit finding or a document you are tired of chasing, and see how it would run in the platform.
               </p>
-              <Link href="/contact/" className="btn-primary mt-5">
+              <Link href="/contact/" className="btn-primary mt-5" data-icc-cta="walkthrough">
                 {p.ctaLabel} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <p className="mt-6 text-sm text-slate-500">
-              ISO Certification Consultants is led by{" "}
-              <Link href={personPath(ANTHONY_MANNELLA)} className="font-semibold text-teal-700 hover:underline">{ANTHONY_MANNELLA.name}</Link>
-              {ANTHONY_MANNELLA.credentials?.length ? `, ${ANTHONY_MANNELLA.credentials[0]}.` : "."}
-            </p>
           </article>
 
           <aside className="space-y-6">

@@ -6,6 +6,13 @@
   },
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
       "source": "/videos/modules/:path*",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
@@ -13,6 +20,21 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/solutions/inspection/",
+      "destination": "/solutions/calibration-maintenance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solutions/inventory/",
+      "destination": "/solutions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solutions/production/",
+      "destination": "/solutions/processes/",
+      "statusCode": 301
+    },
     {
       "source": "/environment-energy/",
       "destination": "/services/iso-14001/",

@@ -5,6 +5,7 @@ import { PageHeader, CTASection } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { ArrowRight, Check } from "@/components/Icons";
 import { SITE } from "@/lib/site";
+import { organization } from "@/lib/schema-entities";
 import { serializeJsonLd } from "@/lib/blog";
 import {
   ANTHONY_MANNELLA as person,
@@ -20,6 +21,12 @@ export const metadata: Metadata = {
   title: `${person.name}, CEO and Consultant`,
   description,
   alternates: { canonical: personPath(person) },
+  twitter: {
+    card: "summary",
+    title: `${person.name}, CEO and Consultant`,
+    description,
+    images: [{ url: person.photo, alt: person.photoAlt }],
+  },
   openGraph: {
     type: "profile",
     title: `${person.name}, CEO and Consultant`,
@@ -38,7 +45,7 @@ const jsonLd = {
       "@type": "ProfilePage",
       url: `${SITE.url}${personPath(person)}`,
       name: `${person.name}, ${person.jobTitle}`,
-      mainEntity: personJsonLd(person),
+      mainEntity: { ...personJsonLd(person), worksFor: organization },
     },
     ...person.publications.map((p) => ({
       "@type": "Article",

@@ -16,6 +16,7 @@ import { nextInList } from "@/lib/nextInList";
 import { industryMetaDescription } from "@/lib/seo-copy";
 import { serializeJsonLd } from "@/lib/blog";
 import { sectionSchema } from "@/lib/section-schema";
+import { organization } from "@/lib/schema-entities";
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ industry: i.slug }));
@@ -255,8 +256,23 @@ export default async function IndustryPage({
   ]);
   // The next four industries in order, wrapping round, so each industry page is linked.
   const otherIndustries = nextInList(INDUSTRIES, ind, 4);
-  const { breadcrumbs } = sectionSchema("industries", ind.slug, ind.name);
-  const jsonLd = { "@context": "https://schema.org", ...breadcrumbs };
+  const { url, breadcrumbs } = sectionSchema("industries", ind.slug, ind.name);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: `Compliance management software for ${ind.name} teams`,
+        description: industryMetaDescription(ind),
+        inLanguage: "en-CA",
+        publisher: organization,
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      { ...breadcrumbs, "@id": `${url}#breadcrumb` },
+    ],
+  };
 
   return (
     <>

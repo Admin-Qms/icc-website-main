@@ -108,27 +108,29 @@ export function Navbar() {
             else setMenu(id);
           }}
           aria-expanded={isOpen}
+          aria-controls={`nav-${id}`}
           className={`${LINK_CLASS} flex items-center gap-1.5 ${isOpen ? "text-teal-700" : LINK_COLOR}`}
         >
           {label}
           <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
         </button>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, pointerEvents: "none" }}
-              transition={{ duration: reduceMotion ? 0 : 0.12 }}
-              className={`absolute left-1/2 top-full max-w-[calc(100vw-2rem)] pt-3 [translate:-50%_0] ${width}`}
-            >
-              <div className="nav-menu-panel max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-xl border p-2 shadow-[0_24px_60px_-24px_rgba(22,43,77,0.45)]">
-                {children}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Keep real navigation links in the initial HTML. Closed links cannot
+            receive focus, even during the existing fade-out. */}
+        <motion.div
+          id={`nav-${id}`}
+          initial={{ opacity: 0, display: "none" }}
+          animate={isOpen
+            ? { display: "block", opacity: 1 }
+            : { opacity: 0, transitionEnd: { display: "none" } }}
+          style={{ pointerEvents: isOpen ? "auto" : "none" }}
+          transition={{ duration: reduceMotion ? 0 : 0.12 }}
+          className={`absolute left-1/2 top-full max-w-[calc(100vw-2rem)] pt-3 [translate:-50%_0] ${width}`}
+        >
+          <div inert={!isOpen} className="nav-menu-panel max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-xl border p-2 shadow-[0_24px_60px_-24px_rgba(22,43,77,0.45)]">
+            {children}
+          </div>
+        </motion.div>
       </div>
     );
   }

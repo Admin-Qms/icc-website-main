@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check } from "./Icons";
 import { STANDARDS, SITE } from "@/lib/site";
 import { trackLead } from "@/lib/analytics";
+import { takeContactStandard } from "./ContactStandard";
 
 type Status = "idle" | "submitting" | "done" | "error";
 
@@ -19,6 +20,16 @@ export function ContactForm({
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const id = useId();
+  const standardSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (compact) return;
+    const select = standardSelect.current;
+    const code = takeContactStandard();
+    if (select && !select.value && code && STANDARDS.some((s) => s.code === code)) {
+      select.value = code;
+    }
+  }, [compact]);
+
   // The Vercel function keeps email credentials and the recipient on the server.
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -152,6 +163,7 @@ export function ContactForm({
             <div>
               <Label htmlFor={`${id}-standard`}>Standard of interest</Label>
               <select
+                ref={standardSelect}
                 id={`${id}-standard`}
                 name="standard"
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"

@@ -55,14 +55,15 @@ export default async function AnswerLandingPage({ params: pendingParams }: { par
     "@graph": [
       {
         "@type": "Article",
+        "@id": `${url}#article`,
         headline: p.h1,
+        articleSection: p.sections.map((section) => section.heading),
         description: p.metaDescription,
         abstract: p.quickAnswer.answer,
         url,
         inLanguage: "en-CA",
-        dateModified: p.updated,
-        mainEntityOfPage: url,
-        about: p.standardCode,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url, url, lastReviewed: p.updated },
+        ...(p.standardCode ? { about: { "@type": "Thing", name: p.standardCode } } : {}),
         publisher: organization,
         mentions: { "@id": personId(expert) },
       },

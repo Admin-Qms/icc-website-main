@@ -21,7 +21,7 @@ export default function SoftwareHub() {
         title="Quality management software for the standard you are audited against"
         intro="Start from your standard or your situation. Each page shows which requirements generate the most records, how the platform handles them, and what to look for in any system you evaluate."
       >
-        <Link href="/contact/" className="btn-primary">
+        <Link href="/contact/" className="btn-primary" data-icc-cta="hero">
           Get a walkthrough <ArrowRight className="h-4 w-4" />
         </Link>
       </PageHeader>

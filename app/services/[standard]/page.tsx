@@ -24,10 +24,22 @@ import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
 import { StandardExperts } from "@/components/StandardExperts";
+import { ContactStandard } from "@/components/ContactStandard";
 import { expertsFor, personId } from "@/lib/people";
 import { faqPlainText, serializeJsonLd } from "@/lib/blog";
 import { sectionSchema } from "@/lib/section-schema";
 import { organization } from "@/lib/schema-entities";
+
+const relatedAnswers: Partial<Record<string, { href: string; label: string }>> = {
+  "iso-9001": {
+    href: "/answers/iso-9001-certification-timeline-canada/",
+    label: "How long does ISO 9001 certification take in Canada?",
+  },
+  "iatf-16949": {
+    href: "/answers/iso-9001-vs-iatf-16949/",
+    label: "Compare ISO 9001 and IATF 16949",
+  },
+};
 
 export function generateStaticParams() {
   return STANDARDS.map((s) => ({ standard: s.slug }));
@@ -73,6 +85,7 @@ export default async function StandardPage({
   const others = nextInList(STANDARDS, s, 3);
   const copy = getServiceCopy(s.slug);
   const softwarePage = SOFTWARE_PAGES.find((p) => p.standardCode === s.code);
+  const answer = relatedAnswers[s.slug];
   const posts = getPostsAbout([s.code]);
   const modules = s.platformSupport.moduleSlugs
     .map((slug) => MODULES.find((m) => m.slug === slug))
@@ -107,6 +120,7 @@ export default async function StandardPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
+      <ContactStandard code={s.code} />
       <PageHeader
         eyebrow={`${s.name} · ${s.clauses}`}
         title={
@@ -121,7 +135,7 @@ export default async function StandardPage({
           ) : undefined
         }
       >
-        <Link href="/contact" className="btn-primary">
+        <Link href="/contact" className="btn-primary" data-icc-cta="hero">
           See it set up for {s.code} <ArrowRight className="h-4 w-4" />
         </Link>
         <Link href="/assessment" className="btn-ghost">
@@ -153,6 +167,13 @@ export default async function StandardPage({
                 <p className="mt-3">
                   <Link href={`/software/${softwarePage.slug}/`} className="link-arrow">
                     {softwarePage.h1} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </p>
+              )}
+              {answer && (
+                <p className="mt-3">
+                  <Link href={answer.href} className="link-arrow">
+                    {answer.label} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </p>
               )}
@@ -275,7 +296,7 @@ export default async function StandardPage({
                     </dd>
                   </div>
                 </dl>
-                <Link href="/contact" className="btn-primary mt-6 w-full">
+                <Link href="/contact" className="btn-primary mt-6 w-full" data-icc-cta="standard_sidebar">
                   See it set up for {s.code}
                 </Link>
               </div>

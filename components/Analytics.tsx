@@ -29,7 +29,16 @@ if (host === '${SITE.domain}') {
     var path = href.split(/[?#]/, 1)[0];
     var name = /^tel:/.test(href) ? 'phone_click' : /^mailto:/.test(href) ? 'email_click'
       : (path === '/contact' || path === '/contact/') ? 'contact_cta_click' : '';
-    if (name) gtag('event', name, { page_path: location.pathname });
+    if (!name) return;
+    var params = { page_path: location.pathname };
+    // Record a fixed placement only. Never send link text, form values or destinations.
+    if (name === 'contact_cta_click') {
+      var placement = link.getAttribute('data-icc-cta');
+      if (['hero', 'walkthrough', 'standard_sidebar', 'team'].includes(placement)) {
+        params.cta_placement = placement;
+      }
+    }
+    gtag('event', name, params);
   }, true);
 }`}
       </Script>

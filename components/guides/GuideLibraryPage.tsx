@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PageHeader } from '@/components/ui';
 import { GuideCard } from '@/components/guides/GuideCard';
 import { getAllGuides } from '@/lib/guides';
-import { SITE } from '@/lib/site';
+import { OG_IMAGE, SITE } from '@/lib/site';
 import { pageTitle } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/blog';
 import { GuideDraftBanner } from './GuideDraftBanner';
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   ...(process.env.GUIDE_PREVIEW_JOB ? { robots: { index: false, follow: false } } : {}),
   title: pageTitle('Software Guides for Quality and Operations Teams'), description,
   alternates: { canonical: '/guides/' },
-  openGraph: { type: 'website', locale: 'en_CA', siteName: SITE.name, url: '/guides/', title: 'Software Guides for Quality and Operations Teams', description, images: [{ url: SITE.logo, alt: SITE.name }] },
-  twitter: { card: 'summary', title: 'Software Guides for Quality and Operations Teams', description, images: [SITE.logo] },
+  openGraph: { type: 'website', locale: 'en_CA', siteName: SITE.name, url: '/guides/', title: 'Software Guides for Quality and Operations Teams', description, images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title: 'Software Guides for Quality and Operations Teams', description, images: [OG_IMAGE] },
 };
 export default function GuideLibraryPage() {
   const guides = getAllGuides();

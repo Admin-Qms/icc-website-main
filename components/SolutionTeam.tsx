@@ -34,7 +34,7 @@ export function SolutionTeam({ standard, tone = "white" }: { standard?: string; 
           ))}
         </Stagger>
         <div className="mt-10 text-center">
-          <Link href="/contact/" className="btn-primary">
+          <Link href="/contact/" className="btn-primary" data-icc-cta="team">
             Meet the team behind the platform <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

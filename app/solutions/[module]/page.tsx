@@ -14,6 +14,21 @@ import { MODULE_VIDEOS } from "@/lib/module-videos";
 import { serializeJsonLd } from "@/lib/blog";
 import { sectionSchema } from "@/lib/section-schema";
 
+// Keep these page headings independent of short menu labels and search titles.
+const moduleHeadings: Record<string, string> = {
+  standards: "Standards and Clause Compliance",
+  "document-control": "Document Management",
+  processes: "Process Management",
+  "audits-management-review": "Audits and Management Review",
+  "nonconformance-capa": "Nonconformance and Corrective Action",
+  safety: "Safety Management",
+  "training-competence": "Training and Competence",
+  "supplier-quality": "Supplier Quality Management",
+  "calibration-maintenance": "Equipment Calibration and Maintenance",
+  vendors: "Vendor Management",
+  "ai-assistant": "AI Assistant for Compliance Management",
+};
+
 export function generateStaticParams() {
   return MODULES.map((m) => ({ module: m.slug }));
 }
@@ -64,14 +79,7 @@ export default async function ModulePage({ params: pendingParams }: { params: Pr
       />
       <PageHeader
         eyebrow={`Software module · ${m.standardsHint}`}
-        title={
-          <>
-            {m.name.split("&")[0].trim()}{" "}
-            <span className="text-teal-700">
-              {m.name.includes("&") ? `& ${m.name.split("&")[1].trim()}` : ""}
-            </span>
-          </>
-        }
+        title={moduleHeadings[m.slug] ?? m.name}
         intro={m.summary}
         visual={
           video ? (
@@ -91,7 +99,7 @@ export default async function ModulePage({ params: pendingParams }: { params: Pr
 
       <section className="py-16 lg:py-24">
         <div className="container-page grid gap-14 lg:grid-cols-[1.4fr_0.9fr]">
-          <div>
+          <div className="min-w-0">
             {/* the problem */}
             <Reveal>
               <span className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700">
@@ -142,8 +150,8 @@ export default async function ModulePage({ params: pendingParams }: { params: Pr
                 <h2 className="font-heading text-2xl font-bold text-navy-900">
                   Related standard clauses
                 </h2>
-                <div className="mt-6 overflow-hidden rounded-xl border border-slate-200">
-                  <table className="w-full text-left text-sm">
+                <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-sm max-[360px]:[&_th]:px-2 max-[360px]:[&_td]:px-2">
                     <thead className="bg-soft text-xs font-bold uppercase tracking-wide text-slate-600">
                       <tr>
                         <th className="px-4 py-3">Standard</th>

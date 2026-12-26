@@ -5,6 +5,7 @@ import { FeaturedPostCard, PostCard } from "@/components/PostCard";
 import { getAllPosts, serializeJsonLd } from "@/lib/blog";
 import { SITE, OG_IMAGE } from "@/lib/site";
 import { pageTitle } from "@/lib/seo";
+import { organization } from "@/lib/schema-entities";
 
 const description =
   "Practical ISO 9001, IATF 16949 and AS9100 how-tos for quality teams, plus how compliance software automates the work. Get a walkthrough to see it.";
@@ -34,7 +35,7 @@ export default function BlogIndexPage() {
     name: `${SITE.name} Blog`,
     url: `${SITE.url}/blog/`,
     description,
-    publisher: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
+    publisher: organization,
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,

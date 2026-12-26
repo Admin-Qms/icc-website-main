@@ -7,6 +7,7 @@ import { SoftwareDemoBox } from '@/components/SoftwareDemoBox';
 import { GuideContents } from '@/components/guides/GuideContents';
 import { GuideChapterNavigation } from '@/components/guides/GuideChapterNavigation';
 import { getGuide } from '@/lib/guides';
+import { guideLinks } from '@/lib/article-links';
 import { guidePageMetadata, guidePageSchema } from '@/lib/guide-metadata';
 import { serializeJsonLd } from '@/lib/blog';
 import { GuideDraftBanner } from './GuideDraftBanner';
@@ -27,7 +28,7 @@ export default function GuideChapter({ params }: { params: { guide: string; chap
       <article className="min-w-0">
         <p className="mb-7 text-sm text-slate-500">{page.author} · {page.readTime} min read</p>
         {page.image && <Image src={page.image.src} alt={page.image.alt} width={1200} height={675} priority className="h-auto w-full rounded-xl" />}
-        <GuideBody body={page.body} />
+        <GuideBody body={page.body} contextLink={guideLinks[`${guide.manifest.slug}/${page.slug}`]} />
         <SoftwareDemoBox />
         <GuideChapterNavigation manifest={guide.manifest} current={page.slug} />
       </article>

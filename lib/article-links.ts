@@ -8,6 +8,10 @@ const software = (slug: string, section: ArticleLink["section"] = "outro"): Arti
 });
 
 export const articleLinks: Partial<Record<string, ArticleLink>> = {
+  "iso-9001-requirements-for-machine-shops-precision-quality-in-contract-machining": {
+    section: "main", text: "quality management system", href: "/software/iso-9001-software/",
+  },
+  "5-myths-about-major-and-minor-iso-nonconformances-in-manufacturing": software("qms-software-for-small-manufacturers"),
   "audit-evidence-management-software-for-manufacturers-7-checks-before-a-demo": software(""),
   "building-an-integrated-management-system-iso-9001-14001-and-45001-under-one": software(""),
   "iso-9001-gap-analysis-checklist-11-critical-items-for-ontario-manufacturers": software("iso-9001-software", "main"),
@@ -30,4 +34,13 @@ export const articleLinks: Partial<Record<string, ArticleLink>> = {
   "iso-9001-certification-cost-in-ontario-budgeting-breakdown-for-manufacturers": {
     section: "outro", text: "ISO Certification Consultants", href: "/services/iso-9001/",
   },
+};
+
+// Both chapters discuss the role of controlled documents in their workflow.
+const documentControl: ArticleLink = {
+  section: "main", text: "document control", href: "/solutions/document-control/",
+};
+export const guideLinks: Partial<Record<string, ArticleLink>> = {
+  "capa-software/evaluating-software": documentControl,
+  "incident-and-near-miss-reporting-software/severity-triage": documentControl,
 };
