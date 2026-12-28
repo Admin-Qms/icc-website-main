@@ -1,6 +1,7 @@
 import { SITE } from "../site.ts";
 import { BOOKING, formatFull, type BusyMeeting } from "./rules.ts";
 import { teamEmail } from "./team.ts";
+import { codeEmail, noticeEmail, type NoticeKind } from "./emails.ts";
 
 export type Lead = {
   name: string;
@@ -151,8 +152,7 @@ async function send(key: string, payload: object) {
 export async function sendCode(email: string, code: string, challenge: string) {
   await send(`demo/code/${challenge}`, {
     to: [email],
-    subject: "Your code to book a demo call",
-    text: `Enter ${code} on the booking page to confirm your demo call with ${SITE.name}. This code expires in 10 minutes. If you didn't ask for a call, ignore this email.`,
+    ...codeEmail(code),
   });
 }
 
@@ -174,43 +174,13 @@ function calendar(booking: Booking, cancelled: boolean) {
   return { filename: "icc-demo.ics", content: Buffer.from(content).toString("base64") };
 }
 
-function html(value: string) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-}
-
-const subjects = {
-  confirmed: "Demo call booked",
-  moved: "Demo call moved",
-  cancelled: "Demo call cancelled",
-  reminder: "Reminder of your demo call",
-};
-
-export async function sendNotice(kind: keyof typeof subjects, audience: "guest" | "host", booking: Booking) {
+export async function sendNotice(kind: NoticeKind, audience: "guest" | "host", booking: Booking) {
   const guest = audience === "guest";
-  const cancelled = kind === "cancelled";
-  const teamTime = formatFull(booking.slot, BOOKING.timeZone);
-  const guestTime = formatFull(booking.slot, booking.timeZone || BOOKING.timeZone);
-  const subject = `${subjects[kind]}: ${guest ? guestTime : teamTime}`;
-  // The guest's copy repeats nothing they typed.
-  const details = (guest ? [SITE.name, cancelled ? "" : `${BOOKING.minutes} minutes on Zoom`] : [
-    guestTime === teamTime ? "" : `Visitor's time: ${guestTime}`,
-    `Name: ${booking.name}`, `Company: ${booking.company}`, `Email: ${booking.email}`,
-    `Phone: ${booking.phone || "Not provided"}`, `Standard: ${booking.standard || "Not selected"}`,
-    booking.message ? `\n${booking.message}` : "",
-  ]).filter(Boolean).join("\n");
-  const manage = `${SITE.url}/book-demo/#manage=${encodeURIComponent(booking.token)}`;
-  const links = cancelled ? [] : [
-    ["Join Zoom meeting", booking.joinUrl],
-    ...(guest ? [["Reschedule or cancel", manage]] : []),
-  ];
   await send(`demo/${booking.id}/${booking.version}/${kind}/${audience}`, {
     to: [guest ? booking.email : teamEmail()],
     reply_to: guest ? teamEmail() : booking.email,
-    subject,
-    text: [subject, details, ...links.map(([label, href]) => `${label}: ${href}`)].join("\n\n"),
-    html: `<h2>${html(subject)}</h2><p>${html(details).replaceAll("\n", "<br>")}</p>` +
-      links.map(([label, href]) => `<p><a href="${html(href)}">${label}</a></p>`).join(""),
-    attachments: kind === "reminder" ? [] : [calendar(booking, cancelled)],
+    ...noticeEmail(kind, audience, booking),
+    attachments: kind === "reminder" ? [] : [calendar(booking, kind === "cancelled")],
   });
 }
 
