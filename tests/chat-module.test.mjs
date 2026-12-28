@@ -14,7 +14,7 @@ test("compiled chat and contact APIs load their dependencies and handle requests
     const { options, errors } = ts.convertCompilerOptionsFromJson(config.config.compilerOptions, ".");
     assert.deepEqual(errors, []);
     copyFileSync("package.json", join(directory, "package.json"));
-    for (const folder of ["api", "lib"]) {
+    for (const folder of ["api", "lib", "lib/booking"]) {
       mkdirSync(join(directory, folder));
       for (const file of readdirSync(folder).filter((file) => file.endsWith(".ts"))) {
         const fileName = join(folder, file);
@@ -48,6 +48,9 @@ test("compiled chat and contact APIs load their dependencies and handle requests
         }));
         assert.equal(post.status, 503);
         assert.match((await post.json()).error, /contact the team/i);
+        const { default: booking } = await import("./api/demo-booking.js");
+        const unsupported = await booking.fetch(new Request("https://isocertificationconsultants.ca/api/demo-booking/"));
+        assert.equal(unsupported.status, 405);
         const { default: contact } = await import("./api/contact.js");
         const contactResponse = await contact.fetch(new Request("https://isocertificationconsultants.ca/api/contact", {
           method: "POST",

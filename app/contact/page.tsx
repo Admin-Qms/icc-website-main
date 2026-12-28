@@ -18,7 +18,7 @@ export default function ContactPage() {
   return (
     <section className="relative overflow-hidden bg-blueprint pb-20 pt-32 lg:pt-40">
       <div className="container-page grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <div className="lg:pt-6">
+        <div className="min-w-0 lg:pt-6">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-teal-700">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -57,7 +57,7 @@ export default function ContactPage() {
             <p className="text-sm text-slate-600">Prefer email?</p>
             <a
               href={`mailto:${SITE.email}`}
-              className="font-heading text-lg font-bold text-navy-900 hover:text-teal-700"
+              className="break-words font-heading text-lg font-bold text-navy-900 hover:text-teal-700"
             >
               {SITE.email}
             </a>
@@ -75,8 +75,8 @@ export default function ContactPage() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
-          <ContactForm title="Book a call" submitLabel="Book my call" />
+        <Reveal delay={0.1} className="min-w-0">
+          <ContactForm />
         </Reveal>
       </div>
     </section>

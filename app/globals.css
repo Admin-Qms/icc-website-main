@@ -233,6 +233,18 @@
   }
 }
 
+/* Booking card: each view, month and list of times eases in as it is opened. */
+.booking-step {
+  animation: booking-step 0.25s ease-out;
+}
+
+@keyframes booking-step {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -56,6 +56,16 @@ and use `npm run dev`; the local server handles both contact and chat endpoints.
 Run `npm run test:contact` for the contact API checks. Serving `out/` alone, such
 as on the cPanel backup, does not provide these Vercel endpoints.
 
+## Booking calls
+
+"Book a call" on `/contact` takes the visitor's details, offers free times, emails a code
+to confirm and creates the Zoom meeting. `/book-demo` opens a booked call from the private
+link in the email, to reschedule or cancel it. `/book-demo/availability` lets the host
+block times. The days, hours and notice are in `lib/booking/rules.ts`.
+
+See [demo booking setup](docs/demo-booking.md) for the database, keys, Zoom permissions,
+ClickUp list and daily reminders. Run `npm run test:booking` for the booking checks.
+
 ## Notes
 
 - The site was rebuilt from scratch; `team/` holds the agents from the previous

@@ -1,44 +1,137 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check } from "./Icons";
+import { ArrowRight, Check, ChevronDown } from "./Icons";
 import { STANDARDS, SITE } from "@/lib/site";
 import { trackLead } from "@/lib/analytics";
 import { takeContactStandard } from "./ContactStandard";
+import { SlotPicker } from "./SlotPicker";
+import { ManageBooking, BookingRefusal, showTop, CalendarLoading, askBooking, freeSlots, type Booking } from "./ManageBooking";
+import { BOOKING, dateKey, formatFull, offsetMinutes } from "@/lib/booking/rules";
 
 type Status = "idle" | "submitting" | "done" | "error";
 
-export function ContactForm({
-  compact = false,
-  title,
-  submitLabel = "Send message",
-}: {
-  compact?: boolean;
-  title?: string;
-  submitLabel?: string;
-}) {
+/**
+ * The booking card: the visitor's details, a calendar, then the code we email them, all
+ * in the same card.
+ * Without call times it is a plain request form.
+ */
+export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  // Free call times. Null while loading; empty when none can be offered, and the form
+  // then sends a plain request for the team to answer.
+  const [slots, setSlots] = useState<string[] | null>(null);
+  const [slot, setSlot] = useState("");
+  const [date, setDate] = useState("");
+  // Until the page is interactive the browser itself would send the form, putting what was
+  // typed into the address bar.
+  const [ready, setReady] = useState(false);
+  const [step, setStep] = useState<"details" | "time" | "code">("details");
+  const [missingTime, setMissingTime] = useState(false);
+  const [otherTime, setOtherTime] = useState(false);
+  const [timeZone, setTimeZone] = useState<string>(BOOKING.timeZone);
+  const [taken, setTaken] = useState("");
+  const [challenge, setChallenge] = useState("");
+  const [sentTo, setSentTo] = useState("");
+  const [failure, setFailure] = useState("");
+  const [booking, setBooking] = useState<Booking | null>(null);
+  const canPick = Boolean(slots?.length);
+  const picking = canPick && !otherTime;
+  const card = useRef<HTMLDivElement>(null);
+  // The calendar step, which also covers waiting for the times to load.
+  const choosing = step === "time" && (slots === null || canPick);
+  const confirming = step === "code" && picking;
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const doneHeading = useRef<HTMLHeadingElement>(null);
   const id = useId();
   const standardSelect = useRef<HTMLSelectElement>(null);
   useEffect(() => {
-    if (compact) return;
     const select = standardSelect.current;
     const code = takeContactStandard();
     if (select && !select.value && code && STANDARDS.some((s) => s.code === code)) {
       select.value = code;
     }
-  }, [compact]);
+  }, []);
+
+  useEffect(() => {
+    setReady(true);
+    setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || BOOKING.timeZone);
+    const stop = new AbortController();
+    freeSlots(stop.signal).then(setSlots, () => {
+      if (!stop.signal.aborted) setSlots([]);
+    });
+    return () => stop.abort();
+  }, []);
+
+  // Each step replaces the last in the card, so show its top and move focus to its heading.
+  function open(next: typeof step) {
+    setStep(next);
+    requestAnimationFrame(() => {
+      showTop(card.current);
+      stepHeading.current?.focus({ preventScroll: true });
+    });
+  }
+
+  /** Emails the visitor a code for the chosen time or, with that code, books it. */
+  async function bookSlot(data: Record<string, string>, sendCode: boolean) {
+    try {
+      if (sendCode) {
+        const { name, email, phone, company, standard = "", message, botcheck } = data;
+        const result = await askBooking<{ challenge: string }>("code", { name, email, phone, company, standard, message, botcheck, slot, timeZone, offset: offsetMinutes(slot, timeZone) });
+        setChallenge(result.challenge);
+        setSentTo(email);
+        setStatus("idle");
+        open("code");
+        return;
+      }
+      const booked = await askBooking<Booking>("book", { challenge, code: data.code });
+      trackLead("contact_form");
+      setBooking(booked);
+      setStatus("done");
+      requestAnimationFrame(() => {
+        showTop(card.current);
+      });
+    } catch (reason) {
+      setStatus("idle");
+      if (reason instanceof BookingRefusal && reason.taken) {
+        const left = (slots ?? []).filter((item) => item !== slot);
+        setSlots(left);
+        setSlot("");
+        if (!left.some((item) => dateKey(item, timeZone) === date)) setDate("");
+        setTaken(reason.message);
+        open("time");
+        return;
+      }
+      setFailure(reason instanceof BookingRefusal
+        ? reason.message
+        : sendCode ? "We could not send your code. Check your connection and try again." : "We could not confirm your booking. Check your email before trying again.");
+    }
+  }
 
   // The Vercel function keeps email credentials and the recipient on the server.
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const again = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "again";
     if (status === "submitting") return;
+    if (step === "details" && (slots === null || canPick)) {
+      open("time");
+      return;
+    }
+    if (picking && !slot) {
+      setMissingTime(true);
+      return;
+    }
     setStatus("submitting");
+    setTaken("");
+    setFailure("");
 
     const data = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     ) as Record<string, string>;
+    if (picking) {
+      await bookSlot(data, step !== "code" || again);
+      return;
+    }
     const payload = {
       name: data.name,
       email: data.email,
@@ -62,8 +155,14 @@ export function ContactForm({
       });
       const result = (await res.json()) as { success?: boolean };
       const sent = res.ok && Boolean(result.success);
-      if (sent && !data.botcheck) trackLead(compact ? "contact_form_compact" : "contact_form");
+      if (sent && !data.botcheck) trackLead("contact_form");
       setStatus(sent ? "done" : "error");
+      if (sent) {
+        requestAnimationFrame(() => {
+          showTop(card.current);
+          doneHeading.current?.focus({ preventScroll: true });
+        });
+      }
     } catch {
       setStatus("error");
     }
@@ -71,52 +170,37 @@ export function ContactForm({
 
   return (
     <div
-      className={`relative rounded-2xl border border-slate-200 bg-white shadow-[0_20px_60px_-40px_rgba(22,43,77,0.5)] ${compact ? "p-5 sm:p-6" : "p-7 lg:p-9"}`}
+      ref={card}
+      className="relative scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_60px_-40px_rgba(22,43,77,0.5)] sm:p-7 lg:p-9"
     >
-      {title && status !== "done" && (
-        <div className="mb-5">
-          <h2 className="font-heading text-2xl font-bold text-navy-900">
-            {title}
+      {booking ? (
+        <ManageBooking initial={booking} zone={timeZone} />
+      ) : status === "done" ? (
+        <div role="status" className="booking-step flex min-h-[420px] flex-col items-center justify-center text-center">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-teal-700 text-white">
+            <Check className="h-6 w-6" strokeWidth={2.4} />
+          </span>
+          <h2 ref={doneHeading} tabIndex={-1} className="mt-5 font-heading text-2xl font-bold text-navy-900 outline-none">
+            Message received
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            Tell us your standard and we will set up a short call to show you the platform.
+          <p className="mt-2 text-slate-600">
+            Thanks, your request is in. We will reply within one business day to set up your call.
           </p>
         </div>
-      )}
-      <AnimatePresence mode="wait">
-        {status === "done" ? (
-          <motion.div
-            key="done"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex min-h-[420px] flex-col items-center justify-center text-center"
-          >
-            <motion.span
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
-              className="grid h-16 w-16 place-items-center rounded-full bg-teal-50 text-teal-700 ring-1 ring-teal-100"
-            >
-              <Check className="h-8 w-8" />
-            </motion.span>
-            <h3 className="mt-5 font-heading text-2xl font-bold text-navy-900">
-              Message received
-            </h3>
-            <p className="mt-3 max-w-sm text-slate-600">
-              Thanks, your request is in. We will reply within one
-              business day to set up your call.
-            </p>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="form"
-            aria-label={title || "Contact form"}
-            onSubmit={onSubmit}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className={compact ? "space-y-4" : "space-y-5"}
-          >
+      ) : (
+        <form aria-label="Book a call" onSubmit={onSubmit}>
+          {/* Kept in the page while hidden, so going back loses nothing typed. */}
+          <div className={choosing || confirming ? "hidden" : "booking-step space-y-5"}>
+            <div>
+              <h2 ref={choosing || confirming ? undefined : stepHeading} tabIndex={-1} className="font-heading text-2xl font-bold text-navy-900 outline-none">
+                Book a call
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {slots?.length === 0
+                  ? "Tell us your standard and which days suit you, and we will set up a short call to show you the platform."
+                  : "Tell us about your company, then pick a time for a short Zoom call."}
+              </p>
+            </div>
             {/* Honeypot: the server discards submissions where this is filled in. */}
             <input
               type="checkbox"
@@ -162,11 +246,12 @@ export function ContactForm({
             </div>
             <div>
               <Label htmlFor={`${id}-standard`}>Standard of interest</Label>
+              <div className="relative mt-1.5">
               <select
                 ref={standardSelect}
                 id={`${id}-standard`}
                 name="standard"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                className="w-full appearance-none rounded-lg border border-slate-300 bg-white py-3 pl-4 pr-10 text-sm text-navy-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                 defaultValue=""
               >
                 <option value="" disabled>
@@ -179,6 +264,8 @@ export function ContactForm({
                 ))}
                 <option value="not-sure">Not sure yet</option>
               </select>
+                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              </div>
             </div>
             <div>
               <Label htmlFor={`${id}-message`}>Anything we should know? (optional)</Label>
@@ -186,15 +273,142 @@ export function ContactForm({
                 id={`${id}-message`}
                 name="message"
                 maxLength={5000}
-                rows={compact ? 2 : 4}
+                rows={3}
                 placeholder="For example: first audit in March, 40 people, documents in shared folders"
-                className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                className="mt-1.5 w-full resize-none rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
               />
             </div>
+          </div>
+          {choosing && (
+            <div className="booking-step">
+              <button
+                type="button"
+                disabled={status === "submitting"}
+                onClick={() => {
+                  setStatus("idle");
+                  setTaken("");
+                  setMissingTime(false);
+                  setFailure("");
+                  open("details");
+                }}
+                className="-ml-1 inline-flex items-center gap-1.5 rounded px-1 py-2 text-sm font-semibold text-teal-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:opacity-50"
+              >
+                <ArrowRight className="h-4 w-4 rotate-180" />
+                Your details
+              </button>
+              <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
+                <h2 ref={stepHeading} tabIndex={-1} className="font-heading text-2xl font-bold text-navy-900 outline-none">
+                  {otherTime ? "We will find a time with you" : "Pick a time"}
+                </h2>
+                {!otherTime && <p className="text-sm text-slate-600">{BOOKING.minutes} minutes on Zoom</p>}
+              </div>
+            </div>
+          )}
+            {taken && (
+              <p role="alert" className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                {taken}
+              </p>
+            )}
+            {choosing && slots === null && <CalendarLoading />}
+            {choosing && picking && slots && (
+              <SlotPicker
+                slots={slots}
+                timeZone={timeZone}
+                onTimeZone={(zone) => {
+                  setTimeZone(zone);
+                  // The same time can fall on another date in the new time zone.
+                  if (slot) setDate(dateKey(slot, zone));
+                  else if (!slots.some((item) => dateKey(item, zone) === date)) setDate("");
+                }}
+                date={date}
+                onDate={(next) => {
+                  setDate(next);
+                  setTaken("");
+                }}
+                value={slot}
+                onChange={(next) => {
+                  setSlot(next);
+                  if (next) setMissingTime(false);
+                }}
+                onOther={() => {
+                  setOtherTime(true);
+                  setSlot("");
+                  setTaken("");
+                  setMissingTime(false);
+                }}
+              />
+            )}
+            {choosing && otherTime && (
+              <div className="booking-step">
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Send your request without a time. We reply within one business day to arrange one.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setOtherTime(false)}
+                  className="mt-2 rounded py-2 text-sm font-semibold text-teal-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                >
+                  Pick a time instead
+                </button>
+              </div>
+            )}
+            {confirming && (
+              <div className="booking-step">
+                <button
+                  type="button"
+                  disabled={status === "submitting"}
+                  onClick={() => {
+                    setFailure("");
+                    open("time");
+                  }}
+                  className="-ml-1 inline-flex items-center gap-1.5 rounded px-1 py-2 text-sm font-semibold text-teal-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:opacity-50"
+                >
+                  <ArrowRight className="h-4 w-4 rotate-180" />
+                  Pick a time
+                </button>
+                <h2 ref={stepHeading} tabIndex={-1} className="mt-1 font-heading text-2xl font-bold text-navy-900 outline-none">
+                  Check your email
+                </h2>
+                <p className="mt-2 break-words text-sm leading-6 text-slate-600">
+                  Enter the 6-digit code we sent to <span className="font-semibold text-navy-900">{sentTo}</span>. It works for 10 minutes, and your time is not held until you confirm.
+                </p>
+                <div className="mt-5">
+                  <Label htmlFor={`${id}-code`}>Code</Label>
+                  <input
+                    key={challenge}
+                    id={`${id}-code`}
+                    name="code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    pattern="[0-9]{6}"
+                    title="The 6 digits from the email"
+                    maxLength={6}
+                    required
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-center text-xl font-semibold tracking-[0.4em] text-navy-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="mt-5 space-y-4">
+            {missingTime && (
+              <p role="alert" className="text-sm font-medium text-red-700">
+                {date ? "Choose a time to book your call." : "Choose a day and a time to book your call."}
+              </p>
+            )}
+            {(choosing || confirming) && picking && slot && (
+              <p aria-live="polite" className="rounded-lg bg-teal-600/10 px-4 py-3 text-sm font-semibold text-navy-900">
+                {formatFull(slot, timeZone)}
+              </p>
+            )}
+            {failure && (
+              <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {failure}
+              </p>
+            )}
             {status === "error" && (
               <p
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
               >
                 The message could not be sent. Please try again, or email{" "}
                 <a
@@ -208,22 +422,42 @@ export function ContactForm({
             )}
             <button
               type="submit"
-              disabled={status === "submitting"}
+              disabled={!ready || status === "submitting" || (choosing && slots === null)}
               className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "submitting"
-                ? "Sending…"
+                ? confirming ? "Booking…" : picking ? "Sending your code…" : "Sending…"
                 : status === "error"
                   ? "Try again"
-                  : submitLabel}
+                  : confirming ? "Confirm my call"
+                  : !choosing && slots?.length !== 0
+                    ? "Choose a time"
+                    : choosing && !otherTime ? "Book my call" : "Request a call"}
               {status !== "submitting" && <ArrowRight className="h-4 w-4" />}
             </button>
+            {confirming && (
+              <button
+                type="submit"
+                value="again"
+                formNoValidate
+                disabled={status === "submitting"}
+                className="mx-auto block rounded py-2 text-sm font-semibold text-teal-700 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:opacity-50"
+              >
+                Send a new code
+              </button>
+            )}
             <p className="text-center text-xs text-slate-500">
-              We reply within one business day. No spam, ever.
+              {confirming
+                ? "Can't find it? Check your spam folder."
+                : choosing && !otherTime
+                  ? "We will email you a code to confirm."
+                  : slots?.length === 0 || choosing
+                    ? "We reply within one business day. No spam, ever."
+                    : "Next: pick a day and time."}
             </p>
-          </motion.form>
-        )}
-      </AnimatePresence>
+            </div>
+        </form>
+      )}
     </div>
   );
 }
@@ -271,7 +505,7 @@ function Field({
         name={name}
         required={required}
         placeholder={placeholder}
-        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
       />
     </div>
   );
