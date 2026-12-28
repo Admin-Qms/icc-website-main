@@ -1,3 +1,4 @@
+import { recordEnquiry } from "../lib/booking/delivery.ts";
 import { createHash } from "node:crypto";
 import { SITE, STANDARDS } from "../lib/site.ts";
 
@@ -56,7 +57,7 @@ function field(data: Record<string, unknown>, name: string, max: number, optiona
   return value.trim();
 }
 
-export default {
+const contact = {
   async fetch(request: Request): Promise<Response> {
     if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, { Allow: "POST" });
     const origin = request.headers.get("origin");
@@ -136,6 +137,12 @@ export default {
         return json({ error: "The message could not be sent. Please try again or email the team." }, 502);
       }
       console.info(JSON.stringify({ event: "contact_sent", emailId: result.id }));
+      // Preserve the email handoff even if the CRM or booking database is down.
+      try {
+        await recordEnquiry(enquiry, result.id);
+      } catch {
+        console.warn(JSON.stringify({ event: "contact_crm_unavailable", emailId: result.id }));
+      }
       return json({ success: true });
     } catch {
       console.warn(JSON.stringify({ event: "contact_provider_unavailable" }));
@@ -143,3 +150,5 @@ export default {
     }
   },
 };
+
+export default contact;

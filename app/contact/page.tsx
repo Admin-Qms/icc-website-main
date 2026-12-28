@@ -38,6 +38,14 @@ export default function ContactPage() {
             </p>
           </Reveal>
 
+          {process.env.NEXT_PUBLIC_DEMO_BOOKING === "1" && (
+            <Reveal className="mt-6">
+              <Link href="/book-demo/" className="btn-primary">
+                Choose a time for a 30-minute Zoom demo
+              </Link>
+            </Reveal>
+          )}
+
           <Reveal delay={0.15} className="mt-8 space-y-4">
             {[
               "The platform shown on your own standard",

@@ -65,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = findStaticPages()
     .filter((p) => !LISTED_ELSEWHERE.has(p))
+    .filter((p) => !p.startsWith("/book-demo"))
     .map((p) => ({ path: p, priority: PRIORITY[p] ?? 0.7 }))
     .sort((x, y) => y.priority - x.priority || x.path.localeCompare(y.path))
     .map((r) => ({

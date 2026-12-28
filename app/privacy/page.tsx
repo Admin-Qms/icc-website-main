@@ -9,7 +9,7 @@ import { analyticsEnabled } from "@/lib/analytics";
 // with the code: the contact form (api/contact.ts, sent through Resend), the chat
 // assistant (api/chat.ts, answered through Groq, history in localStorage for 30
 // minutes), and Google Analytics when NEXT_PUBLIC_GA_MEASUREMENT_ID is set.
-const UPDATED = "October 15, 2026";
+const UPDATED = "December 28, 2026";
 
 export const metadata: Metadata = withPagePreviews({
   title: "Privacy Policy",
@@ -35,6 +35,10 @@ When you submit the contact form, we collect your name, work email address, comp
 
 The form is delivered to our inbox by Resend, an email delivery service. We do not sell your information, and we do not add you to a marketing list unless you ask us to.
 
+## Booking a demo
+
+We use your contact details, the time you choose and any notes you provide to arrange your demo. We store bookings in our database and use ClickUp to track website enquiries and demo follow-ups. Resend delivers verification codes, confirmations and reminders. Zoom hosts the call. Your private booking link lets you change or cancel the appointment. Please keep that link private.
+
 ## The chat assistant
 
 The chat assistant answers questions about our services. Your messages are sent to our server and passed to Groq, an AI service provider, which generates the reply. Please do not enter confidential, personal or sensitive information in the chat.
@@ -53,7 +57,7 @@ Our hosting provider, Vercel, processes technical information such as your IP ad
 
 ## Where your information is processed
 
-Our service providers, including Vercel, Resend and Groq${analyticsEnabled ? ", and Google" : ""}, may process and store information in the United States and other countries. Information held outside Canada is subject to the laws of those countries, and may be accessed by their courts, law enforcement and national security authorities.
+Our service providers, including Vercel, Resend, ClickUp, Zoom and Groq${analyticsEnabled ? ", and Google" : ""}, may process and store information in the United States and other countries. Information held outside Canada is subject to the laws of those countries, and may be accessed by their courts, law enforcement and national security authorities.
 
 ## How long we keep it
 

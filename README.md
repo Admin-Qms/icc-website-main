@@ -56,6 +56,11 @@ and use `npm run dev`; the local server handles both contact and chat endpoints.
 Run `npm run test:contact` for the contact API checks. Serving `out/` alone, such
 as on the cPanel backup, does not provide these Vercel endpoints.
 
+## Website leads and demos
+
+See [ICC demo setup](docs/demo-booking.md) for the Zoom app permissions, ClickUp list,
+database setup, Resend notifications and host availability page.
+
 ## Notes
 
 - The site was rebuilt from scratch; `team/` holds the agents from the previous

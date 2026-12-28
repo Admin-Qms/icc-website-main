@@ -19,7 +19,7 @@ export function Analytics() {
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 var host = location.hostname.replace(/^www\\./, '');
-if (host === '${SITE.domain}') {
+if (host === '${SITE.domain}' && !location.pathname.startsWith('/book-demo')) {
   gtag('config', '${GA_MEASUREMENT_ID}');
   // One listener records every click towards a lead: phone, email and contact-page links.
   document.addEventListener('click', function (event) {

@@ -7,6 +7,17 @@ import chat from "../api/chat.ts";
 import productionConfig from "../next.config.mjs";
 import { developmentConfig } from "./development-config.mjs";
 import contact from "../api/contact.ts";
+import demoBooking from "../api/demo-booking.ts";
+import demoReminders from "../api/demo-reminders.ts";
+import demoAvailability from "../api/demo-availability.ts";
+
+const endpoints = new Map([
+  ["/api/chat", chat],
+  ["/api/contact", contact],
+  ["/api/demo-booking", demoBooking],
+  ["/api/demo-reminders", demoReminders],
+  ["/api/demo-availability", demoAvailability],
+]);
 
 // Review comments pinned with components/DevComments.tsx, kept in a git-ignored file.
 const COMMENTS_FILE = new URL("../.dev-comments.json", import.meta.url);
@@ -97,7 +108,7 @@ try {
     const url = new URL(req.url || "/", `http://${req.headers.host || `${host}:${port}`}`);
     const endpoint = url.pathname.replace(/\/$/, "");
     if (endpoint === "/__dev/comments") return devComments(req, res, url);
-    const api = endpoint === "/api/chat" ? chat : endpoint === "/api/contact" ? contact : null;
+    const api = endpoints.get(endpoint);
     if (api) {
       try {
         const headers = new Headers();

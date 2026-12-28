@@ -1,5 +1,8 @@
 {
+  "crons": [{ "path": "/api/demo-reminders/", "schedule": "0 13 * * *" }],
   "functions": {
+    "api/demo-reminders.ts": { "maxDuration": 150 },
+    "api/demo-booking.ts": { "maxDuration": 60 },
     "api/chat.ts": {
       "includeFiles": "content/chatbot-context.md"
     }
