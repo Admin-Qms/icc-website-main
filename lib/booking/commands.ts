@@ -7,6 +7,10 @@ import { cancelMeeting, createMeeting, moveMeeting, ProviderError, sendCode, upc
 import { deliver } from "./delivery.ts";
 
 type Input = Record<string, unknown>;
+// A verified address could otherwise fill the calendar, or keep moving a call and send
+// the team an email each time.
+const MAX_UPCOMING = 2;
+const MAX_CHANGES = 10;
 const idPattern = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const conflict = () => new BookingError(409, "That time has just been taken. Please choose another.", "slot_taken");
 const changing = () => new BookingError(409, "We’re checking this booking with Zoom. Please check your email or contact ICC before booking again.");
@@ -71,6 +75,11 @@ export async function book(data: Input) {
     if (prior) return { prior };
     const slot = proof.slot.toISOString() as string;
     checkSlot(slot);
+    // Bookings for one address take turns, so two at once cannot both pass the count.
+    await sql`select pg_advisory_xact_lock(hashtext(${proof.lead.email}))`;
+    const [{ upcoming }] = await sql`select count(*)::int as upcoming from icc_leads
+      where lead->>'email'=${proof.lead.email} and state in ('creating','confirmed','moving') and slot > now()`;
+    if (upcoming >= MAX_UPCOMING) throw new BookingError(409, "You already have two calls booked. Use the link in your booking email to move or cancel one.");
     await sql`insert into icc_leads (id,lead,slot,state)
       values (${id},${sql.json(proof.lead)},${slot},'creating')`;
     const held = await sql`insert into icc_demo_slots values (${slot},${id}) on conflict do nothing`;
@@ -87,6 +96,7 @@ export async function manage(data: Input) {
   const id = typeof token === "string" ? token.split(".")[0] : "";
   const denied = new BookingError(404, "This booking link is invalid or expired.");
   if (typeof token !== "string" || !idPattern.test(id) || !equal(token, managementToken(id))) throw denied;
+  if (action === "move") await limit("move:" + id, 5);
   const row = await db().begin(async sql => {
     const [entry] = await sql<Entry[]>`select * from icc_leads where id=${id} and state <> 'enquiry' for update`;
     if (!entry || entry.slot.getTime() <= Date.now()) throw denied;
@@ -94,6 +104,7 @@ export async function manage(data: Input) {
     if (entry.state !== "confirmed") throw changing();
     if (entry.slot.toISOString() !== previousSlot) throw new BookingError(409, "Booking changed. Reopen the latest confirmation.");
     if (action === "move") {
+      if (entry.version >= MAX_CHANGES) throw new BookingError(409, "This call has been moved too many times. Reply to your booking email and we will arrange a time.");
       checkSlot(slot);
       const held = await sql`insert into icc_demo_slots values (${slot},${id}) on conflict do nothing`;
       if (!held.count) throw conflict();

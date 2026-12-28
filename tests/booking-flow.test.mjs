@@ -321,3 +321,30 @@ test("a test recipient replaces the team in bookings and enquiries", async () =>
   assert.deepEqual(mail.map(email => email.to[0]), [lead.email, lead.email, "tester@example.org", "tester@example.org"]);
   assert.ok(!JSON.stringify(mail).includes(SITE.email));
 });
+
+test("one address holds at most two upcoming calls, even when booking at the same moment", async () => {
+  const [a, b, c] = await slots();
+  const proofs = [await verify(a), await verify(b), await verify(c)];
+  const results = await Promise.all(proofs.map(proof => call(booking, proof)));
+  assert.deepEqual(results.map(result => result.status).sort(), [200, 200, 409]);
+  const refused = results.findIndex(result => result.status === 409);
+  assert.match(results[refused].body.error, /already have two calls/);
+  assert.equal(results[refused].body.code, undefined);
+  assert.ok((await slots()).includes([a, b, c][refused]));
+  assert.equal(meetings.length, 2);
+  const kept = results.find(result => result.status === 200).body;
+  await call(booking, { action: "cancel", token: kept.token, previousSlot: kept.slot });
+  assert.equal((await call(booking, proofs[refused])).status, 200);
+});
+
+test("a call can only be moved so often, and can still be cancelled", async () => {
+  const free = await slots();
+  const { token } = (await call(booking, await verify(free[0]))).body;
+  const move = index => call(booking, { action: "move", token, previousSlot: free[index], slot: free[index + 1] });
+  for (let i = 0; i < 5; i++) assert.equal((await move(i)).status, 200);
+  assert.equal((await move(5)).status, 429);
+  await sql`truncate icc_demo_limits`;
+  await sql`update icc_leads set version=10`;
+  assert.match((await move(5)).body.error, /too many times/);
+  assert.equal((await call(booking, { action: "cancel", token, previousSlot: free[5] })).body.status, "cancelled");
+});
