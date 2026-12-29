@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Phone } from "./Icons";
 import { SITE } from "@/lib/site";
 import { ANTHONY_MANNELLA } from "@/lib/people";
@@ -80,7 +81,9 @@ function ReplyText({ content }: { content: string }) {
 }
 
 export function ChatWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [covering, setCovering] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -106,6 +109,16 @@ export function ChatWidget() {
   const restoreFocusRef = useRef(false);
   const followReplyRef = useRef(true);
   const scrollActionRef = useRef<"bottom" | "reply" | "error" | null>(null);
+
+  // Step aside while a booking form is behind the launcher, so its buttons are never covered.
+  useEffect(() => {
+    setCovering(false);
+    const form = document.querySelector("[data-keep-clear]");
+    if (!form) return;
+    const observer = new IntersectionObserver(([entry]) => setCovering(entry.isIntersecting), { rootMargin: "-85% 0px 0px 0px" });
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   function closeChat() {
     restoreFocusRef.current = true;
@@ -341,7 +354,7 @@ export function ChatWidget() {
   return (
     <div ref={rootRef} className="fixed bottom-3 right-3 z-[60] sm:bottom-6 sm:right-6">
       {!open && (
-        <div className="flex items-center gap-1.5 rounded-full border border-teal-200 bg-white p-1.5 shadow-[0_14px_38px_-14px_rgba(22,43,77,0.55)] sm:gap-2 sm:p-2">
+        <div className={`flex items-center gap-1.5 rounded-full border border-teal-200 bg-white p-1.5 shadow-[0_14px_38px_-14px_rgba(22,43,77,0.55)] transition-[opacity,visibility] duration-200 sm:gap-2 sm:p-2 ${covering ? "invisible opacity-0" : ""}`}>
           <AssistantAvatar small />
           <span className="mr-1 text-xs font-semibold text-navy-900">Need Help?</span>
           <a

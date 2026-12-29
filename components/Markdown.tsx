@@ -48,7 +48,7 @@ function buildComponents(): Components {
         return <Link href={href} className="hover:underline focus-visible:underline">{children}</Link>;
       }
       const className =
-        "font-medium text-teal-700 underline decoration-teal-300 underline-offset-4 transition-colors hover:text-teal-800 hover:decoration-teal-600";
+        "[overflow-wrap:anywhere] font-medium text-teal-700 underline decoration-teal-300 underline-offset-4 transition-colors hover:text-teal-800 hover:decoration-teal-600";
       if (href.startsWith("/") || href.startsWith("#")) {
         return (
           <Link href={href} className={className}>

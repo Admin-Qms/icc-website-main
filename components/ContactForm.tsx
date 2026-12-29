@@ -171,6 +171,7 @@ export function ContactForm() {
   return (
     <div
       ref={card}
+      data-keep-clear
       className="relative scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_60px_-40px_rgba(22,43,77,0.5)] sm:p-7 lg:p-9"
     >
       {booking ? (

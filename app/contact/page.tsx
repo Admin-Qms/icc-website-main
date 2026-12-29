@@ -10,7 +10,7 @@ import { SITE, ADDRESS_LINE } from "@/lib/site";
 export const metadata: Metadata = withPagePreviews({
   title: "Contact Us",
   description:
-    "Get a demo of our compliance management software on your own standard. Serving Canada and the USA. We reply in one business day.",
+    "Book a short Zoom call to see our compliance management software on your own standard. Pick a day and time that suits you. Serving Canada and the USA.",
   alternates: { canonical: "/contact" },
 });
 
@@ -42,7 +42,7 @@ export default function ContactPage() {
             {[
               "The platform shown on your own standard",
               "Which modules you need, and how setup works",
-              "A reply within one business day",
+              "A day and time that suits you, on Zoom",
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
                 <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-teal-50 text-teal-700 ring-1 ring-teal-100">

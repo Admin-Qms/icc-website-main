@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import { motion, useSpring, useTransform } from "framer-motion";
@@ -279,15 +279,17 @@ function Slider({
   label: string; value: number; onChange: (v: number) => void;
   min: number; max: number; step: number; format: (v: number) => string;
 }) {
+  const id = useId();
   return (
     <div>
       <div className="mb-2 flex items-end justify-between gap-4">
-        <label className="text-sm font-medium leading-snug text-slate-700">{label}</label>
+        <label htmlFor={id} className="text-sm font-medium leading-snug text-slate-700">{label}</label>
         <span className="shrink-0 rounded-md bg-teal-50 px-2.5 py-1 font-heading text-sm font-bold text-teal-700">
           {format(value)}
         </span>
       </div>
       <input
+        id={id} aria-valuetext={format(value)}
         type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-teal-600"

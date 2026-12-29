@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AvailabilityPage() {
   return (
     <section className="min-h-screen bg-slate-50 pb-16 pt-28 sm:pt-36">
-      <div className="container-page max-w-3xl">
+      <div data-keep-clear className="container-page max-w-3xl">
         <span className="label label-line">ICC demo host</span>
         <h1 className="mt-3 font-heading text-3xl font-semibold text-navy-950 sm:text-4xl">
           Manage demo availability

@@ -204,7 +204,7 @@ export function GapCreditBanner() {
 
 // What a visitor can expect after asking for a call, shown with every closing CTA.
 const CALL_STEPS = [
-  { title: "Tell us your standard", detail: "Fill in the short form. We reply within one business day." },
+  { title: "Tell us your standard", detail: "Fill in the short form and pick a time that suits you." },
   { title: "See it on a short call", detail: "We show the platform set up for your standard and your kind of operation." },
   { title: "Leave with a clear next step", detail: "You know which modules you need and how setup works." },
 ];

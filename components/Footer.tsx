@@ -86,7 +86,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-4 py-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {SITE.legalName}. Serving companies across Canada &amp; the
+            © {year} {SITE.legalName} Serving companies across Canada &amp; the
             USA.
           </p>
           <div className="flex items-center gap-6">
