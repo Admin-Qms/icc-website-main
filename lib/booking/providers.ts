@@ -19,6 +19,8 @@ export type Booking = Lead & {
   token: string;
   slot: string;
   joinUrl: string;
+  /** Private link that opens the call as host. Never send it to the visitor. */
+  hostUrl: string;
   version: number;
   updatedAt?: string;
 };
@@ -128,6 +130,15 @@ export async function createMeeting(id: string, slot: string) {
   return { meetingId, joinUrl };
 }
 
+/** Lets whoever opens it run the call as the host, so it is never stored or logged. */
+export async function meetingStartUrl(meetingId: string) {
+  const { start_url: startUrl } = await zoom(`meetings/${encodeURIComponent(meetingId)}`, "GET");
+  if (typeof startUrl !== "string" || !/^https:\/\/(?:[a-z0-9-]+\.)*zoom\.(?:us|com)\/s\/\d+\?[^\s]+$/i.test(startUrl)) {
+    throw new ProviderError("Invalid Zoom host link");
+  }
+  return startUrl;
+}
+
 export async function moveMeeting(meetingId: string, slot: string) {
   await zoom(`meetings/${encodeURIComponent(meetingId)}`, "PATCH", timing(slot));
 }
@@ -156,7 +167,7 @@ export async function sendCode(email: string, code: string, challenge: string) {
   });
 }
 
-function calendar(booking: Booking, cancelled: boolean) {
+function calendar(booking: Booking, cancelled: boolean, url: string) {
   const date = (value: number) => new Date(value).toISOString().replace(/[-:]/g, "").replace(".000Z", "Z");
   const start = Date.parse(booking.slot);
   // Use the same UID on changes and a stable timestamp for Resend retries.
@@ -166,7 +177,7 @@ function calendar(booking: Booking, cancelled: boolean) {
     `DTSTAMP:${date(Date.parse(booking.updatedAt || booking.slot))}`,
     `DTSTART:${date(start)}`, `DTEND:${date(start + BOOKING.minutes * 60_000)}`,
     `SUMMARY:Demo call with ${SITE.name}`, `STATUS:${cancelled ? "CANCELLED" : "CONFIRMED"}`,
-    ...(cancelled ? [] : [`LOCATION:${booking.joinUrl.replace(/[\\;,]/g, "\\$&")}`, `URL:${booking.joinUrl}`]),
+    ...(cancelled ? [] : [`LOCATION:${url.replace(/[\\;,]/g, "\\$&")}`, `URL:${url}`]),
     "END:VEVENT", "END:VCALENDAR", "",
   ];
   // All fields here are ASCII. Fold each long line to the iCalendar 75-octet limit.
@@ -180,7 +191,7 @@ export async function sendNotice(kind: NoticeKind, audience: "guest" | "host", b
     to: [guest ? booking.email : teamEmail()],
     reply_to: guest ? teamEmail() : booking.email,
     ...noticeEmail(kind, audience, booking),
-    attachments: kind === "reminder" ? [] : [calendar(booking, kind === "cancelled")],
+    attachments: kind === "reminder" ? [] : [calendar(booking, kind === "cancelled", guest ? booking.joinUrl : booking.hostUrl)],
   });
 }
 

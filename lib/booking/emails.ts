@@ -138,16 +138,16 @@ export function noticeEmail(kind: NoticeKind, audience: "guest" | "host", bookin
       subject,
       [guestTime === teamTime ? "" : `Visitor's time: ${guestTime}`, ...visitor.map(([label, value]) => `${label}: ${value}`),
         booking.message ? `\n${booking.message}` : ""].filter(Boolean).join("\n"),
-      ...(cancelled ? [] : [`Join Zoom meeting: ${booking.joinUrl}`]),
+      ...(cancelled ? [] : [`Join Zoom meeting as host: ${booking.hostUrl}`]),
     ].join("\n\n"),
     html: page(words.host, `${booking.name}, ${booking.company}`, [
       when(booking.slot, BOOKING.timeZone, cancelled),
-      ...(cancelled ? [] : [button("Join the Zoom call", booking.joinUrl)]),
+      ...(cancelled ? [] : [button("Join the Zoom call", booking.hostUrl)]),
       rows([
         ...(guestTime === teamTime ? [] : [["Their time", escape(guestTime)] as [string, string]]),
         ...visitor.map(([label, value]) => [label, label === "Email" ? link(escape(value), `mailto:${value}`) : escape(value)] as [string, string]),
         ...(booking.message ? [["Message", escape(booking.message).replaceAll("\n", "<br>")] as [string, string]] : []),
       ]),
-    ].join("\n"), "Reply to this email to write to the visitor."),
+    ].join("\n"), `${cancelled ? "" : "The Zoom button opens the call with host controls, so please do not forward this email. "}Reply to this email to write to the visitor.`),
   };
 }

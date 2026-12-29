@@ -9,6 +9,7 @@ import { developmentConfig } from "./development-config.mjs";
 import contact from "../api/contact.ts";
 import demoBooking from "../api/demo-booking.ts";
 import demoReminders from "../api/demo-reminders.ts";
+import demoHost from "../api/demo-host.ts";
 import demoAvailability from "../api/demo-availability.ts";
 
 const endpoints = new Map([
@@ -16,6 +17,7 @@ const endpoints = new Map([
   ["/api/contact", contact],
   ["/api/demo-booking", demoBooking],
   ["/api/demo-reminders", demoReminders],
+  ["/api/demo-host", demoHost],
   ["/api/demo-availability", demoAvailability],
 ]);
 

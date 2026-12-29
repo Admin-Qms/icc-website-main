@@ -14,6 +14,7 @@ const lead = {
 const booking = {
   ...lead, id: "demo-id", token: "private-link", version: 1, slot: "2027-03-16T15:00:00.000Z",
   joinUrl: "https://us02web.zoom.us/j/123456789?pwd=meeting", updatedAt: "2027-03-15T10:00:00.000Z",
+  hostUrl: "https://example.org/api/demo-host/?t=host-secret",
 };
 const moved = { ...booking, slot: "2027-03-17T15:30:00.000Z", version: 2 };
 

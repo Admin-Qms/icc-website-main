@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { db, managementToken, type Entry } from "./store.ts";
+import { SITE } from "../site.ts";
+import { db, hostToken, managementToken, type Entry } from "./store.ts";
 import { ProviderError, sendNotice, syncLead, type Booking, type Lead } from "./providers.ts";
 
 function crmEnabled() {
@@ -19,7 +20,7 @@ export async function recordEnquiry(lead: Lead, delivery: string) {
 function details(entry: Entry): Booking {
   return {
     ...entry.lead, id: entry.id, token: managementToken(entry.id), slot: entry.slot.toISOString(),
-    joinUrl: entry.join_url, version: entry.version, updatedAt: entry.updated_at.toISOString(),
+    joinUrl: entry.join_url, hostUrl: `${SITE.url}/api/demo-host/?t=${hostToken(entry.id)}`, version: entry.version, updatedAt: entry.updated_at.toISOString(),
   };
 }
 

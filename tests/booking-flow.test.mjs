@@ -10,6 +10,7 @@ import { formatFull } from "../lib/booking/rules.ts";
 import { SITE } from "../lib/site.ts";
 import booking from "../api/demo-booking.ts";
 import availability from "../api/demo-availability.ts";
+import host from "../api/demo-host.ts";
 import reminders from "../api/demo-reminders.ts";
 import contact from "../api/contact.ts";
 
@@ -19,7 +20,8 @@ let dir, sql, started;
 const lead = { name: "Lee", email: "lee@example.org", company: "Shop" };
 const joinUrl = "https://zoom.us/j/123456?pwd=test";
 const mail = [], tasks = [], meetings = [], created = [];
-let zoomList = [], zoomFailure, crmFailure, mailFailure;
+const startUrl = "https://us02web.zoom.us/s/123456?zak=host";
+let zoomList = [], startFailure, zoomFailure, crmFailure, mailFailure;
 
 before(async () => {
   // Private Unix socket, no network listener, never use a configured database.
@@ -49,11 +51,14 @@ beforeEach(async t => {
   await sql`truncate icc_demo_slots,icc_leads,icc_demo_codes,icc_demo_limits`;
   mail.length = tasks.length = meetings.length = created.length = 0;
   zoomList = [];
-  zoomFailure = crmFailure = mailFailure = 0;
+  startFailure = zoomFailure = crmFailure = mailFailure = 0;
   t.mock.method(globalThis, "fetch", async (url, options) => {
     if (url === "https://zoom.us/oauth/token") return Response.json({ access_token: "mock" });
     const data = options.body ? JSON.parse(options.body) : {};
     if (url.startsWith("https://api.zoom.us/")) {
+      if (url === "https://api.zoom.us/v2/meetings/123456" && options.method === "GET") {
+        return startFailure ? new Response(null, { status: startFailure }) : Response.json({ start_url: startUrl });
+      }
       if (options.method === "GET") return zoomList ? Response.json({ meetings: zoomList }) : new Response(null, { status: 500 });
       meetings.push(options.method);
       if (options.method === "POST") created.push(data);
@@ -347,4 +352,34 @@ test("a call can only be moved so often, and can still be cancelled", async () =
   await sql`update icc_leads set version=10`;
   assert.match((await move(5)).body.error, /too many times/);
   assert.equal((await call(booking, { action: "cancel", token, previousSlot: free[5] })).body.status, "cancelled");
+});
+
+test("only the team's email opens the call as host, and it falls back to joining", async () => {
+  const [slot] = await slots();
+  const booked = (await call(booking, await verify(slot))).body;
+  const [guest, team] = mail.slice(1);
+  const calendar = email => Buffer.from(email.attachments[0].content, "base64").toString().replace(/\r\n /g, "");
+  const link = team.text.match(/https:\S+demo-host\S+/)[0];
+  assert.ok(link.startsWith(SITE.url));
+  assert.match(team.html, /demo-host[^>]*>[^<]*Join the Zoom call/);
+  assert.ok(calendar(team).includes(link));
+  for (const shown of [JSON.stringify(guest), calendar(guest), JSON.stringify(booked), JSON.stringify(tasks)]) assert.doesNotMatch(shown, /demo-host/);
+  const open = url => host.fetch(new Request(url));
+  const opened = await open(link);
+  assert.equal(opened.status, 302);
+  assert.equal(opened.headers.get("location"), startUrl);
+  assert.match(opened.headers.get("cache-control"), /no-store/);
+  startFailure = 400;
+  assert.equal((await open(link)).headers.get("location"), joinUrl);
+  startFailure = 0;
+  // The visitor's own link, a changed one and none at all give nothing.
+  for (const token of [booked.token, new URL(link).searchParams.get("t") + "x", ""]) {
+    const refused = await open(`${SITE.url}/api/demo-host/?t=${token}`);
+    assert.equal(refused.status, 404);
+    assert.equal(refused.headers.get("location"), null);
+  }
+  await call(booking, { action: "cancel", token: booked.token, previousSlot: slot });
+  assert.equal((await open(link)).status, 410);
+  await sql`update icc_leads set state='confirmed', slot=now()-interval '25 hours'`;
+  assert.equal((await open(link)).status, 410);
 });

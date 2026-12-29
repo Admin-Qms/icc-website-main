@@ -74,6 +74,11 @@ export function managementToken(id: string) {
   return id + "." + sign("manage:" + id);
 }
 
+/** Opens the call as host. Only ever put this in the team's copy. */
+export function hostToken(id: string) {
+  return id + "." + sign("host:" + id);
+}
+
 export function equal(a: string, b: string) {
   const encoder = new TextEncoder();
   const left = encoder.encode(a);
