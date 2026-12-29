@@ -363,6 +363,9 @@ test("only the team's email opens the call as host, and it falls back to joining
   assert.ok(link.startsWith(SITE.url));
   assert.match(team.html, /demo-host[^>]*>[^<]*Join the Zoom call/);
   assert.ok(calendar(team).includes(link));
+  // A reply would quote the link, so it must not go to the visitor.
+  assert.deepEqual([team.reply_to, guest.reply_to], [SITE.email, SITE.email]);
+  assert.ok(team.html.includes(`mailto:${lead.email}`));
   for (const shown of [JSON.stringify(guest), calendar(guest), JSON.stringify(booked), JSON.stringify(tasks)]) assert.doesNotMatch(shown, /demo-host/);
   const open = url => host.fetch(new Request(url));
   const opened = await open(link);
@@ -379,6 +382,8 @@ test("only the team's email opens the call as host, and it falls back to joining
     assert.equal(refused.headers.get("location"), null);
   }
   await call(booking, { action: "cancel", token: booked.token, previousSlot: slot });
+  assert.equal(mail.at(-1).reply_to, lead.email);
+  assert.doesNotMatch(JSON.stringify(mail.at(-1)), /demo-host/);
   assert.equal((await open(link)).status, 410);
   await sql`update icc_leads set state='confirmed', slot=now()-interval '25 hours'`;
   assert.equal((await open(link)).status, 410);

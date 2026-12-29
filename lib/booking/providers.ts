@@ -189,7 +189,8 @@ export async function sendNotice(kind: NoticeKind, audience: "guest" | "host", b
   const guest = audience === "guest";
   await send(`demo/${booking.id}/${booking.version}/${kind}/${audience}`, {
     to: [guest ? booking.email : teamEmail()],
-    reply_to: guest ? teamEmail() : booking.email,
+    // A reply quotes the email, so one that holds the host link must never go to the visitor.
+    reply_to: guest || kind !== "cancelled" ? teamEmail() : booking.email,
     ...noticeEmail(kind, audience, booking),
     attachments: kind === "reminder" ? [] : [calendar(booking, kind === "cancelled", guest ? booking.joinUrl : booking.hostUrl)],
   });

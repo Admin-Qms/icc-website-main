@@ -148,6 +148,8 @@ export function noticeEmail(kind: NoticeKind, audience: "guest" | "host", bookin
         ...visitor.map(([label, value]) => [label, label === "Email" ? link(escape(value), `mailto:${value}`) : escape(value)] as [string, string]),
         ...(booking.message ? [["Message", escape(booking.message).replaceAll("\n", "<br>")] as [string, string]] : []),
       ]),
-    ].join("\n"), `${cancelled ? "" : "The Zoom button opens the call with host controls, so please do not forward this email. "}Reply to this email to write to the visitor.`),
+    ].join("\n"), cancelled
+      ? "Reply to this email to write to the visitor."
+      : "The Zoom button opens the call with host controls, so please do not forward this email. To write to the visitor, click their email address above instead of replying."),
   };
 }

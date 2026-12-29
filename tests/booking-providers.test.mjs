@@ -111,7 +111,7 @@ test("verification and per-recipient Resend notices isolate management access an
   assert.deepEqual(guest, retry);
   assert.deepEqual(host.to, [SITE.email]);
   assert.deepEqual(guest.to, [lead.email]);
-  assert.equal(host.reply_to, lead.email);
+  assert.equal(host.reply_to, SITE.email);
   assert.ok(guest.html.includes(booking.joinUrl));
   assert.ok(guest.text.includes(`/book-demo/#manage=${booking.token}`));
   assert.ok(!JSON.stringify(host).includes(booking.token));

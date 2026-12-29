@@ -6,7 +6,7 @@ Visitors book from the form on `/contact`: their details, a free time, then a si
 - **Busy times:** a time is hidden when it is booked here, blocked by the host, or overlaps any meeting in the Zoom account. Other calendars are not checked.
 - **Limits:** one email address can hold two upcoming calls. A call can be moved five times in ten minutes and about ten times in all; it can always be cancelled.
 - **Changes:** the visitor's email holds a private link to `/book-demo/` to move or cancel the call. Keep it out of analytics, ClickUp and support logs.
-- **Host link:** the button and calendar file in the team's email open the call with host controls through `/api/demo-host/`, with no Zoom sign-in. Do not forward that email. If Zoom refuses, the link joins as a participant and logs `icc_host_link_unavailable`.
+- **Host link:** the button and calendar file in the team's email open the call with host controls through `/api/demo-host/`, with no Zoom sign-in. Do not forward that email; replies to it go to the team, not the visitor, because a reply would quote the link. If Zoom refuses, the link joins as a participant and logs `icc_host_link_unavailable`.
 - **Host page:** `/book-demo/availability/` opens with the host key and blocks or reopens times for the next four weeks. Use Lock when done.
 - **Fallback:** if booking is not set up, or Zoom or the database cannot be reached, the form sends a plain call request by email.
 
