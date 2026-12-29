@@ -35,6 +35,7 @@ type Gtag = (
 ) => void;
 
 const leadTypes = {
+  demo_booking: "demo_confirmed",
   contact_form: "demo_request",
   contact_form_compact: "demo_request",
   checklist_download: "download",

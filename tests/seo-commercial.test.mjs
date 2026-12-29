@@ -3,12 +3,36 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { articleLinks, guideLinks } from "../lib/article-links.ts";
-import { MODULES } from "../lib/site.ts";
+import { MODULES, SITE } from "../lib/site.ts";
+import { ANSWER_PAGES } from "../lib/answer-pages/index.ts";
 import { SOFTWARE_PAGES } from "../lib/software-pages/index.ts";
 
 const read = (url) => readFileSync(join(process.env.SEO_EXPORT_DIR || "out", url, "index.html"), "utf8");
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+test("the answer collection mirrors the visible cards and their canonical sitemap URLs", () => {
+  const hub = read("/answers/");
+  const sitemap = readFileSync(join(process.env.SEO_EXPORT_DIR || "out", "sitemap.xml"), "utf8");
+  const collection = [...hub.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((match) => JSON.parse(match[1])).find((item) => item["@type"] === "CollectionPage");
+  assert.equal(collection.url, SITE.url + "/answers/");
+  assert.ok(hub.includes(`rel="canonical" href="${collection.url}"`));
+  assert.ok(sitemap.includes(`<loc>${collection.url}</loc>`));
+  assert.equal(collection.mainEntity["@type"], "ItemList");
+  const cards = hub.split("<main>")[1].split("</main>")[0];
+  const urls = [...cards.matchAll(/href="(\/answers\/[^"]+)"/g)].map(m => SITE.url + m[1]);
+  assert.equal(urls.length, ANSWER_PAGES.length);
+  assert.deepEqual(collection.mainEntity.itemListElement, ANSWER_PAGES.map((page, index) => {
+    const path = `/answers/${page.slug}/`;
+    const url = SITE.url + path;
+    assert.equal(urls[index], url);
+    assert.ok(cards.includes(escape(page.quickAnswer.question)));
+    assert.ok(read(path).includes(`rel="canonical" href="${url}"`));
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+    return { "@type": "ListItem", position: index + 1, name: page.quickAnswer.question, url };
+  }));
+});
 
 test("each reviewed post and chapter links its existing phrase once to an exported page", () => {
   const sources = [

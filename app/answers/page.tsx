@@ -5,20 +5,43 @@ import { PageHeader, CTASection } from "@/components/ui";
 import { ArrowRight } from "@/components/Icons";
 import { pageTitle } from "@/lib/seo";
 import { ANSWER_PAGES } from "@/lib/answer-pages";
+import { SITE } from "@/lib/site";
+import { organization } from "@/lib/schema-entities";
+import { serializeJsonLd } from "@/lib/blog";
+
+const heading = "ISO certification questions, answered";
 
 export const metadata: Metadata = withPagePreviews({
   title: pageTitle("ISO Certification Questions, Answered"),
   description:
-    "Straight answers to the questions manufacturers ask about ISO certification: how long ISO 9001 takes, and when a supplier needs IATF 16949 instead.",
+    "How long does ISO 9001 certification take in Canada? See the steps and typical timelines, and learn when automotive suppliers need IATF 16949.",
   alternates: { canonical: "/answers" },
 });
 
 export default function AnswersHub() {
+  const collection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    url: `${SITE.url}/answers/`,
+    name: heading,
+    inLanguage: "en-CA",
+    publisher: organization,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: ANSWER_PAGES.map((page, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: page.quickAnswer.question,
+        url: `${SITE.url}/answers/${page.slug}/`,
+      })),
+    },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collection) }} />
       <PageHeader
         eyebrow="Answers"
-        title="ISO certification questions, answered"
+        title={heading}
         intro="Each page starts with a short answer, then explains the steps, the rules behind them and what changes the result for your company."
       >
         <Link href="/contact/" className="btn-primary">

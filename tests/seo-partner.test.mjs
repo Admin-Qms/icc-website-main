@@ -59,6 +59,7 @@ test("lead analytics separates requests without passing visitor details", async 
   trackLead("visitor@example.invalid");
   assert.equal(events.length, 0);
   const sources = {
+    demo_booking: "demo_confirmed",
     contact_form: "demo_request", contact_form_compact: "demo_request",
     checklist_download: "download", assessment_breakdown: "assessment", chat_follow_up: "chat",
   };

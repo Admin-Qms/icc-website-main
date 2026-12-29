@@ -85,7 +85,7 @@ export function ContactForm() {
         return;
       }
       const booked = await askBooking<Booking>("book", { challenge, code: data.code });
-      trackLead("contact_form");
+      if (booked.status === "confirmed") trackLead("demo_booking");
       setBooking(booked);
       setStatus("done");
       requestAnimationFrame(() => {

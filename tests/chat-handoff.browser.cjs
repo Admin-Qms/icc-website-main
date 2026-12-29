@@ -21,6 +21,7 @@ const profiles = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
         let pending;
         await page.route('**/api/chat{,/**}', route => { pending = route; });
         await page.route('**/api/contact{,/**}', route => route.abort());
+        await page.route('**/api/demo-availability/**', route => route.fulfill({ json: { slots: [] } }));
         await page.goto(base, { waitUntil: 'networkidle' });
         await page.getByRole('button', { name: 'Chat with the AI Assistant', exact: true }).click();
 
@@ -61,9 +62,16 @@ const profiles = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
         await page.waitForURL('**/contact/');
         await page.getByLabel('Full name', { exact: true }).waitFor({ state: 'visible' });
         assert.equal(await page.getByRole('dialog').count(), 0);
-        assert.ok(await page.getByRole('button', { name: 'Chat with the AI Assistant', exact: true }).isVisible());
         assert.equal(await page.locator('main').evaluate(e => e.inert), false);
         await page.waitForFunction(() => document.body.style.overflow !== 'hidden' && document.documentElement.style.overflow !== 'hidden');
+        // The launcher steps aside when the booking form occupies the bottom of the screen.
+        const launcher = page.getByRole('button', { name: 'Chat with the AI Assistant', exact: true });
+        const form = page.locator('[data-keep-clear]');
+        await form.evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+        await launcher.waitFor({ state: 'hidden', timeout: 3000 });
+        await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+        await launcher.waitFor({ state: 'visible', timeout: 3000 });
+        assert.ok(await launcher.isEnabled());
         console.log(`PASS: human-contact handoff at ${width}×${height}`);
       } finally {
         await context.close();

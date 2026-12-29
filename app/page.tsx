@@ -12,7 +12,7 @@ import { SITE } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Compliance Management Software for ISO 9001 & IATF 16949" },
+  title: { absolute: "ISO Consultants in Canada | ISO 9001 & IATF 16949 Software" },
   description:
     "AI-powered compliance management software that unifies quality, documents, audits, training and suppliers. Stay audit-ready for ISO 9001, IATF 16949 and AS9100.",
   alternates: { canonical: "/" },

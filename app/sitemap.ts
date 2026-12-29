@@ -58,10 +58,12 @@ function lastmod(date: string | undefined) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
   const day = (d: string) => new Date(`${d}T12:00:00Z`);
-  // lastmod is only given where a real change date is known: service and industry
-  // copy carries its own `updated` date, posts and guides carry theirs. Fixed pages
-  // and software modules leave it out, because Google ignores lastmod values that
-  // are not consistently accurate.
+  // Include significant structured data changes without resetting dates on each build.
+  const answerSchemaDate = "2026-12-26";
+  const hubDate = ANSWER_PAGES.reduce(
+    (latest, page) => page.updated > latest ? page.updated : latest,
+    "2026-12-29",
+  );
 
   const staticRoutes = findStaticPages()
     .filter((p) => !LISTED_ELSEWHERE.has(p))
@@ -70,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .sort((x, y) => y.priority - x.priority || x.path.localeCompare(y.path))
     .map((r) => ({
       url: `${base}${r.path}/`,
+      ...(r.path === "/answers" ? { lastModified: new Date(hubDate) } : {}),
       changeFrequency: "monthly" as const,
       priority: r.priority,
     }));
@@ -88,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const answerRoutes = ANSWER_PAGES.map((p) => ({
     url: `${base}/answers/${p.slug}/`,
-    lastModified: day(p.updated),
+    lastModified: day(p.updated > answerSchemaDate ? p.updated : answerSchemaDate),
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));
