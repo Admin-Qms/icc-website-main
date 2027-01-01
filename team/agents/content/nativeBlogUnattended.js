@@ -91,13 +91,26 @@ function sendRequest({ fixture, expectedParent }) {
   return { status: 'awaiting-review', requestHash, revision, slot: input.slot, checkout: input.checkout };
   } finally { fs.unlinkSync(lock); }
 }
-function acceptResponse({ fixture, privateKey }) {
+function receiveCurrent({ fixture, privateKey }) {
   enabled(); const self = recipient('blog'); ownedLease(); ownedCheckpoint(fixture);
   const input = native.reviewInput(fixture); const requestHash = digest(input);
   const sender = reviewers.find(k => k.id === 'icc-guides-reviewer-38aef630-v1');
   if (!sender || typeof sender.publicKey !== 'string') throw new Error('Guides sender identity unavailable');
   const senderKeyPin = crypto.createHash('sha256').update(crypto.createPublicKey(sender.publicKey).export({ type: 'spki', format: 'der' })).digest('hex');
   const received = exchange.receive({ repo: SITE_ROOT, type: 'response', requestHash, privateKey, ...self, expectedSender: sender.id, senderPublicKey: sender.publicKey, senderKeyPin });
+  return {input, requestHash, received};
+}
+function readCorrections(options) {
+  const {input, received} = receiveCurrent(options);
+  const { validateCorrections } = require('./blogCorrections');
+  const notice = validateCorrections(received.payload, input);
+  ownedLease();
+  ownedCheckpoint(options.fixture);
+  if (digest(native.reviewInput(options.fixture)) !== notice.inputHash) throw Error('Draft changed');
+  return {status:'revision-required', findings:notice.findings};
+}
+function acceptResponse({ fixture, privateKey }) {
+  const {input, requestHash, received} = receiveCurrent({fixture, privateKey});
   const receipt = received.payload;
   const matching = Array.isArray(reviewers) && reviewers.filter(k => k && k.id === receipt?.verdict?.trace?.reviewer && typeof k.publicKey === 'string');
   if (!matching || matching.length !== 1 || !verifyEnvelope({ envelope: receipt, expectedInput: input, pinnedPublicKey: matching[0].publicKey })) throw new Error('Independent signed review rejected');
@@ -145,4 +158,4 @@ function acceptResponse({ fixture, privateKey }) {
   native.verifyManaged(fixture);
   return { requestHash, revision: received.revision };
 }
-module.exports = { sendRequest, acceptResponse, planRequest };
+module.exports = { sendRequest, acceptResponse, planRequest, readCorrections };

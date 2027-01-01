@@ -169,3 +169,20 @@ test('Guide author transports independently signed receipt and rejects duplicate
  exchange.publish({repo:reviewer,channel:'guide',type:'response',expectedParent:null,requestHash:sent.requestHash,payload:{inputHash:sent.requestHash,receipt},recipientCertificate:a.cert,recipientPin:a.pin,...sender(b)});
  assert.equal(await authorFlow.receive({job:'fixture',page:'page',requestHash:sent.requestHash}),'accepted');await assert.rejects(authorFlow.receive({job:'fixture',page:'page',requestHash:sent.requestHash}),/duplicate/);await assert.rejects(authorFlow.receive({job:'fixture',page:'page',requestHash:'c'.repeat(64)}),/changed/);
 });
+test('private corrections require the pinned reviewer and the exact draft, and never approve publication', t => {
+  const {validateCorrections} = require('../agents/content/blogCorrections');
+  const {verifyEnvelope} = require('../agents/content/nativeReviewEnvelope');
+  const reviewer = keypair(t), author = keypair(t);
+  const input = {body:'Check the cited source.'}, requestHash = digest(input);
+  const payload = {kind:'blog-corrections-v1', inputHash:requestHash,
+    findings:[{category:'source-placement',evidenceId:'article:paragraph:0'}]};
+  const binding = {type:'response', requestHash, recipientCertificate:author.cert, recipientPin:author.pin};
+  const ciphertext = exchange.seal({...binding,payload,...sender(reviewer)});
+  assert.equal(ciphertext.includes(Buffer.from('source-placement')),false);
+  const options = {...binding,ciphertext,privateKey:author.key,...verifier(reviewer)};
+  const result = exchange.open(options);
+  assert.deepEqual(validateCorrections(result,input),payload);
+  assert.throws(()=>exchange.open({...options,...verifier(author)}));
+  assert.throws(()=>exchange.open({...options,requestHash:digest({body:'New version'})}));
+  assert.equal(verifyEnvelope({envelope:result,expectedInput:input,pinnedPublicKey:options.senderPublicKey}),false);
+});

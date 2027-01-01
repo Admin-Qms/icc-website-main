@@ -13,6 +13,7 @@ try {
     }
   }
   else if (op === 'response' && fixture && !parent && process.argv.length === 4) result = x.acceptResponse({ fixture, privateKey: '/workspace/icc-blog-cloud-identities/exchange-private.pem' });
-  else throw new Error('Usage: request <managed-draft.json> <expected-ref, auto or none> | response <managed-draft.json>');
+  else if (op === 'corrections' && fixture && process.argv.length === 4) result = x.readCorrections({ fixture, privateKey: '/workspace/icc-blog-cloud-identities/exchange-private.pem' });
+  else throw new Error('Usage: request <managed-draft.json> <expected-ref, auto or none> | response|corrections <managed-draft.json>');
   console.log(JSON.stringify(result));
 } catch (e) { console.error(`PRIVATE_BLOG_EXCHANGE_FAILED: ${e.message}`); process.exitCode = 1; }

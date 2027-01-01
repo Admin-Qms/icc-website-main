@@ -26,7 +26,24 @@ function makeReceiver({ exchange, context, pins }) {
     if (check.revision!==current.revision || check.inputHash!==current.inputHash) throw Error('Request changed');
     return exchange.publish({...pins.publish,type:'response',requestHash:current.inputHash,payload:receipt,expectedParent,expiresAt});
   }
-  return {receive,respond};
+  function reject({request, findings, expectedParent, expiresAt, saveOutcome}) {
+    const current = receive();
+    if (!request || request.revision !== current.revision || request.inputHash !== current.inputHash)
+      throw Error('Request changed');
+    const { validateCorrections } = require('./blogCorrections');
+    const notice = validateCorrections({
+      kind: 'blog-corrections-v1', inputHash: current.inputHash, findings
+    }, current.input);
+    const trusted = context(current.input);
+    if (!Number.isSafeInteger(expiresAt) || expiresAt <= trusted.now || expiresAt >= trusted.lease.expiresAt)
+      throw Error('Invalid correction expiry');
+    saveOutcome(current, notice);
+    const check = receive();
+    if (check.revision !== current.revision || check.inputHash !== current.inputHash) throw Error('Request changed');
+    return exchange.publish({...pins.publish, type:'response', requestHash:current.inputHash,
+      payload:notice, expectedParent, expiresAt});
+  }
+  return {receive,respond,reject};
 }
 function productionReceiver() {
   if (!configured.guidesCertificate || !configured.guidesPin) throw Error('Guides recipient identity is not provisioned');
