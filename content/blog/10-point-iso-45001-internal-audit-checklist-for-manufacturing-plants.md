@@ -16,7 +16,7 @@ keywords:
   - Emergency Preparedness Drill Records
 articleType: checklist
 readTime: 9
-wordCount: 1700
+wordCount: 1728
 image:
   src: >-
     /images/blog/10-point-iso-45001-internal-audit-checklist-for-manufacturing-plants/hero.webp
@@ -142,12 +142,16 @@ Clause 10.2 requires the plant to react to incidents and nonconformities, invest
 
 The same sample should show whether workers took part in the investigation, as clause 5.4 expects, and whether lessons reached other departments that run similar equipment.
 
+For a recent injury, trace the first report through the [incident investigation checklist](/blog/9-point-iso-45001-incident-investigation-procedure-checklist-for-manufacturers/).
+
 ## 10. Management Review Inputs and Continual Improvement Metrics
 
 Clause 9.3 requires top management to review the system at planned intervals. The inputs include the status of actions from earlier reviews, audit results, incident trends, consultation outcomes and legal compliance. The outputs should include decisions about resources and improvement.
 
 - **Read the last management review record** and confirm that it covers every required input, not only injury counts.
 - **Look for decisions with owners and dates,** since a review that produces no actions has not driven improvement.
+
+To compare results across shifts, see how [internal audit software](/guides/internal-audit-software/) records findings and follow-up work.
 
 ## Quick-Reference Summary
 

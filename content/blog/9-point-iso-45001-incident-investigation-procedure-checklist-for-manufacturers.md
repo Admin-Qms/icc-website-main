@@ -6,6 +6,7 @@ description: >-
   events, identify root causes, assign corrective actions, and prevent
   recurrence.
 date: '2026-11-16'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 45001
 primaryKeyword: iso 45001 incident investigation procedure
@@ -17,7 +18,7 @@ keywords:
   - Worker participation in investigations
 articleType: checklist
 readTime: 10
-wordCount: 1940
+wordCount: 1964
 image:
   src: >-
     /images/blog/9-point-iso-45001-incident-investigation-procedure-checklist-for-manufacturers/hero.webp
@@ -54,7 +55,7 @@ inlineImages:
 > - Near misses belong in the procedure as much as injuries do, because they show the same weakness before anyone is hurt.
 > - The investigation is only finished when the corrective action is verified and the OH&S risk assessments and controls reflect what was learned.
 
-**Illustrative example:** What should happen in the first hour after a press operator is hurt, a forklift clips a rack, or a worker reports a near miss on the night shift? If the answer depends on who happens to be on site, the plant does not yet have a working ISO 45001 incident investigation procedure. This checklist walks through nine points that turn an ad hoc reaction into a repeatable method, written for plant managers and quality leads at Ontario manufacturers.
+**Illustrative example:** A press operator suffers a hand injury on the night shift. Who calls for emergency help? Who keeps others away from the press? Who checks whether the employer must notify an inspector immediately? The first hour tests whether the plant has assigned those duties on every shift.
 
 ## When to Start an ISO 45001 Incident Investigation
 
@@ -79,11 +80,15 @@ Preserve the scene as far as safety allows. Lockout of the machine, photographs 
 
 ## 2. Report and Record the Incident Promptly
 
-The reporting route should be short and available on every shift. A paper form at the supervisor's station, a QR code on the machine, or a verbal report to the shift lead that gets logged within the shift all work, as long as the person reporting does not fear blame.
+Give every shift a way to report an incident immediately. A supervisor can complete the internal log afterward. Never wait for the form before making a required notification.
 
-Record the basics while memories are fresh: date, time, location, people involved, what happened, and what was done at once. Ontario employers also carry legal reporting duties for certain serious events under the [Ontario Occupational Health and Safety Act](https://www.ontario.ca/laws/statute/90o01), so the procedure should point to the person who decides whether a regulator, the joint health and safety committee or the workers' compensation board must be notified.
+In Ontario, when section 51 of the Occupational Health and Safety Act applies to a death or critical injury, the employer must ensure immediate notice by telephone or other direct means to a ministry inspector and any applicable committee, health and safety representative and trade union. On a construction project the constructor also has notification duties. Within 48 hours the employer must send the prescribed written report to a ministry Director and provide the required copies to the workplace parties. Preserve the scene subject to the exceptions in section 51, including the need to save a life or relieve suffering.
+
+Record the date, time, location, people involved and immediate actions. Assign a person on each shift to check the [Ontario Occupational Health and Safety Act](https://www.ontario.ca/laws/statute/90o01) and any separate workplace insurance reporting duties.
 
 > **Important:** A procedure that records only injuries misses the cheapest learning available. A near-miss investigation may require fewer resources than an injury investigation, and its causes may be similar.
+
+When comparing reporting options, test whether the next shift can find the original record in the [incident and near-miss reporting system](/guides/incident-and-near-miss-reporting-software/).
 
 ## 3. Define the Investigation Scope and Team
 
@@ -167,7 +172,7 @@ The procedure should cover injuries, cases of work-related ill health, and near 
 
 ### How soon should a manufacturer investigate a workplace incident?
 
-Immediately for safety, and as soon as practical for the investigation itself. The standard asks for a timely reaction, and evidence and memories fade quickly, so many plants begin interviews and photography within the same shift and set a short deadline for the first report.
+Respond to the emergency immediately and meet any statutory notification deadlines. Begin the investigation as soon as it is safe and lawful to do so. Confirm the scene preservation requirements before collecting or moving physical evidence.
 
 ### Who should participate in an ISO 45001 incident investigation?
 

@@ -16,7 +16,7 @@ keywords:
   - Corrective action verification steps
 articleType: checklist
 readTime: 10
-wordCount: 1848
+wordCount: 1890
 image:
   src: >-
     /images/blog/12-point-iso-9001-internal-audit-checklist-for-manufacturing-plants/hero.webp
@@ -92,6 +92,8 @@ Choose three roles that affect product quality, such as a press operator, an ins
 
 Look at the gap between the training matrix and the person standing at the machine. Training records that show a course date but no evidence the person can do the task are a frequent weak spot.
 
+Use the same machine-side competence check when you [evaluate internal audit software](/guides/internal-audit-software/).
+
 ## 5. Documented Information and Revision Controls (Clause 7.5)
 
 Walk to a workstation and check that the work instruction, drawing or inspection plan in use is the current revision. This takes two minutes and finds more problems than reading the procedure on document control.
@@ -123,6 +125,8 @@ Ask how suppliers are approved, how they are monitored and what happens when one
 
 Check receiving inspection against the purchase order. For suppliers that claim a certificate, a plant can confirm validity through the [IAF CertSearch database](https://www.iafcertsearch.org/), which lists accredited management system certificates. **A supplier's certificate is evidence, not a substitute for monitoring their delivered quality.**
 
+Ask the buyer to show [how the team assessed risk](/blog/how-ontario-manufacturers-apply-risk-based-thinking-in-iso-9001-quality-systems/) when the supplier changed sites.
+
 ## 9. Production Control, Traceability, and Preservation (Clause 8.5)
 
 Spend time on the floor here. Ask operators to show the instruction for the job in front of them, the gauges they are using and the calibration status of each gauge.
@@ -151,6 +155,8 @@ Follow one nonconformance report from discovery to closure. Check who decided th
 Ask for the last management review minutes and compare them with the required inputs: audit results, customer feedback, process performance, status of corrective actions, supplier performance and risks. Missing inputs show up quickly when the meeting record is read line by line.
 
 The outputs matter as much as the inputs. Look for decisions, owners and dates, and then confirm that at least one of those decisions was acted on by the next meeting.
+
+Check how the team [measures progress against its quality objectives](/blog/5-iso-9001-quality-objectives-myths-that-derail-ontario-manufacturers/) before accepting a dashboard total.
 
 ## Quick-Reference Summary
 

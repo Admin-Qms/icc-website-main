@@ -16,7 +16,7 @@ keywords:
   - Review permissions
 articleType: checklist
 readTime: 11
-wordCount: 2085
+wordCount: 2104
 image:
   src: >-
     /images/blog/audit-evidence-management-software-for-manufacturers-7-checks-before-a-demo/hero.webp
@@ -134,6 +134,8 @@ A retrieval test can expose a useful distinction: the user may find an audit tit
 The test should use the intended role rather than only an administrator account. If the participant needs help, note whether the obstacle is the identifier, the location, the instruction or access. Each calls for a different response, and the software supplier should show any promised search or export behavior in the proposed setup.
 
 **Evidence is useful when the right person can retrieve and understand it.** The [manufacturing industry page](/industries/manufacturing) sets out ICC's manufacturing focus; the buyer can use an actual production record, suitably anonymized or authorized, to make the evaluation relevant to its own operation.
+
+Use the [internal audit software guide](/guides/internal-audit-software/) to test whether a reviewer can trace a finding back to its evidence.
 
 ## 7. Verify access and corrections
 

@@ -8,6 +8,7 @@ description: >-
   Understand internal audit vs external audit in ISO, including purpose, timing,
   auditor independence, findings, and how manufacturers can prepare.
 date: '2026-11-06'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: Auditing
 primaryKeyword: internal audit vs external audit iso
@@ -20,7 +21,7 @@ keywords:
   - Manufacturer audit preparation
 articleType: comparison
 readTime: 11
-wordCount: 2011
+wordCount: 2016
 image:
   src: >-
     /images/blog/internal-audit-vs-external-audit-in-iso-how-ontario-manufacturers-should-prepare/hero.webp
@@ -58,7 +59,7 @@ inlineImages:
 > - A nonconformity found internally is a chance to fix a gap quietly; the same gap found externally becomes a formal finding on record.
 > - Ontario manufacturers need both, and the stronger the internal program, the fewer surprises on audit day.
 
-The distinction between an internal audit and an external one involves more than who walks the floor. The comparison of internal audit vs external audit in ISO comes down to purpose, independence, timing and what happens to the findings afterward, and each of those changes how a shop should prepare.
+Who requested the audit, and what decision will the findings support? An internal audit helps your organization evaluate its own processes. A customer audit helps a buyer assess a supplier. A certification audit gives the certification body evidence for its certification decision.
 
 This article explains the difference in plain terms for Ontario manufacturers working toward, or already holding, an ISO 9001:2026 certificate. Most of the points apply equally to ISO 14001:2026, ISO 45001:2018 and other management system standards. Many organizations certified to ISO 14001 remain on the 2015 edition during the transition.
 
@@ -150,6 +151,8 @@ Preparation for the two audits overlaps heavily, because the external audit samp
 - **Keep records retrievable.** If a record takes twenty minutes to find, the auditor will notice.
 
 Plants wanting a baseline before the first audit can start with the [free ISO readiness assessment](/assessment), which shows where the system stands against the standard.
+
+For the internal program, see how to [evaluate audit planning and follow-up software](/guides/internal-audit-software/).
 
 ## Which Audit Should a Manufacturer Prioritize?
 

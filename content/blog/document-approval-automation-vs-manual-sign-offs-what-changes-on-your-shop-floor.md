@@ -20,7 +20,7 @@ keywords:
   - Shop floor vs office approval routing
 articleType: comparison
 readTime: 11
-wordCount: 2062
+wordCount: 2093
 image:
   src: >-
     /images/blog/document-approval-automation-vs-manual-sign-offs-what-changes-on-your-shop-floor/hero.webp
@@ -112,6 +112,8 @@ A buyer can measure the current process without inventing a benchmark. Record wh
 
 > **Key Consideration:** A faster handoff is useful only if reviewers still have the information, authority and time needed to make a sound decision.
 
+To compare approval methods, [measure the time spent on each handoff](/blog/manufacturing-qms-software-vs-spreadsheets-where-your-team-loses-hours-every/) using the same record.
+
 ## When manual control fits and when to examine software
 
 Manual sign-offs can fit when documents change infrequently, a few designated reviewers are easy to reach and the team can retrieve the approved revision and decision history reliably. The shop should still test the process: select a recent change and ask the owner to show the requested version, each required approval and the copy available at the workstation.
@@ -150,6 +152,8 @@ Use the same questions for the current manual method and the proposed software:
 Ask the presenter to show the steps rather than describe an idealized process. Check how permissions are configured for your roles, whether the relevant person can access the workflow from the place where they work, and what setup is needed. The publicly described features establish a useful starting point; they do not establish every device, notification or integration available to a particular shop.
 
 A pilot should have a named owner and a clear way to compare the work before and after implementation. For example, the team can use its own records to identify the handoffs involved and whether the approval trail is easier to retrieve. The [manufacturing industry overview](/industries/manufacturing) describes the operating setting for these quality decisions.
+
+Take one revised instruction through the approval and release steps in the [document control software guide](/guides/document-control-software/).
 
 ## Frequently Asked Questions
 

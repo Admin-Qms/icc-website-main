@@ -5,6 +5,7 @@ description: >-
   Explore ISO 22000 certification for Ontario food manufacturers: hazard
   analysis, prerequisite programs, audit readiness and food safety controls.
 date: '2026-11-04'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 22000
 primaryKeyword: iso 22000 certification ontario food manufacturers
@@ -17,7 +18,7 @@ keywords:
   - Ongoing food safety monitoring
 articleType: industry-spotlight
 readTime: 11
-wordCount: 2110
+wordCount: 2138
 image:
   src: >-
     /images/blog/what-iso-22000-certification-requires-of-ontario-food-manufacturers/hero.webp
@@ -135,6 +136,8 @@ Choosing the certification body matters as well. The Standards Council of Canada
 
 The time needed varies with the plant's starting point. A site with an existing HACCP plan and disciplined records typically needs several months. A plant building prerequisite programs and a management system together typically needs longer, and the right estimate comes from a scoped review of the site.
 
+Test the controls on one production line with this [ISO 22000 internal audit walkthrough](/blog/how-to-conduct-your-first-iso-22000-internal-audit-at-a-food-plant-in-7-steps/).
+
 ## Maintaining and Improving Food Safety Controls
 
 Certification is the start of the work, not the end. Accredited certificates are subject to surveillance and recertification audits on schedules set by the certification body. Between audits, the system has to keep running on its own evidence.
@@ -151,6 +154,8 @@ Several habits keep a certified plant steady:
 A certificate also needs to be checkable by customers. The [IAF CertSearch](https://www.iafcertsearch.org/) database lets buyers confirm that an accredited management system certificate is valid, so a plant can expect its own status to be looked up.
 
 For a wider view of how the standard fits with a plant's other programs, see the pages on [ISO 22000 food safety](/services/iso-22000) and the [Food & Beverage industry](/industries/food-beverage).
+
+For a repeat finding, [trace the corrective action](/blog/how-to-document-and-execute-iso-22000-corrective-actions-7-steps-for-food/) from containment to the effectiveness check.
 
 ## Frequently Asked Questions
 
@@ -174,4 +179,4 @@ The standard follows the same logic as HACCP. The plant identifies hazards, eval
 
 Accredited certification schedules include surveillance audits between certification and recertification, with the certification body setting the exact timing. Internal audits are separate and must be planned at intervals the plant defines, based on risk and past results.
 
-Keeping hazard analyzes, monitoring records, internal audit findings and corrective actions current by hand is where food safety systems tend to slip between audits. ISO Certification Consultants' compliance management software keeps those records in one place so changes are traceable, and you can [book a demo](/contact/) to see how it would fit a food plant.
+Keeping hazard analyses, monitoring records, internal audit findings and corrective actions current by hand is where food safety systems tend to slip between audits. ISO Certification Consultants' compliance management software keeps those records in one place so changes are traceable, and you can [book a demo](/contact/) to see how it would fit a food plant.

@@ -17,7 +17,7 @@ keywords:
   - Meeting frequency and participants
 articleType: how-to
 readTime: 11
-wordCount: 2041
+wordCount: 2056
 image:
   src: >-
     /images/blog/how-to-build-an-iso-9001-management-review-meeting-agenda-in-6-steps/hero.webp
@@ -146,6 +146,8 @@ After each review, spend ten minutes asking whether the meeting itself worked: w
 > **Did You Know?** ISO 9001 does not prescribe a template for management review minutes. The standard asks for documented information as evidence, and how you format it is up to you, as long as it shows the inputs were reviewed and the outputs were decided.
 
 **The common mistake.** Letting action follow-up depend on one person's memory. When that person is on vacation or changes roles, the actions stall, and the next review opens with a long list of items nobody remembers agreeing to.
+
+See how to [track management review decisions](/guides/management-review-decision-tracking-software/) from the meeting through the next progress check.
 
 ## Frequently Asked Questions
 

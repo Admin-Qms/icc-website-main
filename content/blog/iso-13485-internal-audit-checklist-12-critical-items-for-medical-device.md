@@ -19,7 +19,7 @@ keywords:
   - Regulatory compliance verification during audits
 articleType: checklist
 readTime: 11
-wordCount: 2037
+wordCount: 2050
 image:
   src: >-
     /images/blog/iso-13485-internal-audit-checklist-12-critical-items-for-medical-device/hero.webp
@@ -127,6 +127,8 @@ Select an appropriate sample and ask how the organization identifies the device 
 Traceability expectations depend on the device, process, applicable standard and regulatory requirements. Do not assume that every medical device has identical record or identifier obligations. The auditor should state which criterion applies and what the sampled records actually demonstrate.
 
 **Illustrative example:** An unnamed manufacturer selects a completed device record and follows its identifier to the related production and release records. The example is hypothetical; the applicable traceability requirements and sampling choices must be determined for the actual device.
+
+Use the same device record when testing [internal audit software](/guides/internal-audit-software/) for evidence retrieval.
 
 ## 8. Review purchasing and external providers
 

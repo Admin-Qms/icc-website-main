@@ -5,6 +5,7 @@ description: >-
   Use this ISO 45001 requirements checklist for manufacturing to check hazard
   controls, worker participation, emergency readiness, and audit evidence.
 date: '2026-11-08'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 45001
 primaryKeyword: iso 45001 requirements checklist manufacturing
@@ -17,7 +18,7 @@ keywords:
   - Internal audit and corrective action
 articleType: checklist
 readTime: 10
-wordCount: 1874
+wordCount: 1932
 image:
   src: >-
     /images/blog/iso-45001-requirements-checklist-for-manufacturing-10-areas-to-verify/hero.webp
@@ -87,6 +88,8 @@ Test it by asking operators on different shifts, not only those on the committee
 
 ## 4. Review Hazard Identification and Risk Assessment
 
+**Illustrative example:** Operators report that a press jams after a tooling change. The plant reviews the hazard with the operators and assigns an engineer to verify the revised control before restarting. The supervisor records the result and checks with the next shift for any recurrence.
+
 Clause 6.1.2 expects a process that identifies hazards on an ongoing and proactive basis, covering routine and non-routine activities, people with access to the workplace, and changes. In a manufacturing plant, that includes machine setup, lockout, material handling, noise, chemicals, ergonomics and maintenance work.
 
 Check that the assessment is current and tied to the real work. The [CCOHS guidance on hazard identification](https://www.ccohs.ca/oshanswers/hsprograms/hazard/hazard_identification.html) is a practical reference for how to inspect and record hazards.
@@ -134,6 +137,8 @@ Check the drill records for dates, shifts covered, problems found and the fixes 
 Clause 9.1 requires the organization to decide what to monitor and measure, and clause 9.2 requires internal audits at planned intervals. Both leading indicators, such as hazard reports closed and inspections completed, and lagging ones, such as recordable injuries, help show how the system performs.
 
 Confirm the audit program covers every part of the system, that auditors are independent of the area they audit, and that findings reach management. The [gap analysis checklist for manufacturers](/blog/9-point-iso-gap-analysis-checklist-for-manufacturers-before-certification) is a useful companion before a first audit.
+
+To sample these records across shifts, use the [ISO 45001 internal audit checklist](/blog/10-point-iso-45001-internal-audit-checklist-for-manufacturing-plants/).
 
 ## 10. Confirm Incident Follow-Up and Corrective Action
 

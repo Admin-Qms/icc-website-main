@@ -5,6 +5,7 @@ description: >-
   Master ISO 13485 design controls requirements in 6 practical steps, from
   planning and design inputs to verification, validation, and design transfer.
 date: '2026-10-17'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 13485
 primaryKeyword: iso 13485 design controls requirements
@@ -16,7 +17,7 @@ keywords:
   - Design transfer to manufacturing
 articleType: how-to
 readTime: 11
-wordCount: 2044
+wordCount: 2042
 image:
   src: >-
     /images/blog/how-to-implement-iso-13485-design-controls-requirements-in-6-steps/hero.webp
@@ -149,7 +150,7 @@ A design is not finished when the last test passes. Clause 7.3.8 of ISO 13485:20
 
 **Common mistake:** A shop-floor adjustment is made to improve yield and never enters the change process. Months later, the released drawing and the product no longer match.
 
-## Step 7: Common Design Control Audit Deficiencies and How to Avoid Them
+## Common design control audit findings and how to avoid them
 
 The final piece is the file itself. Clause 7.3.10 of ISO 13485:2016 requires a design and development file for each device type or family, holding or referencing the records that show conformity with the requirements and the history of changes. Many organizations call this the Design History File.
 

@@ -9,6 +9,7 @@ description: >-
   controls and audits to documentation, site readiness, and ongoing
   certification.
 date: '2026-10-30'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 22000
 primaryKeyword: fssc 22000 certification requirements canada
@@ -20,8 +21,8 @@ keywords:
   - Food defense and food fraud assessments
   - Certification audit stages and surveillance
 articleType: checklist
-readTime: 9
-wordCount: 1784
+readTime: 10
+wordCount: 1859
 image:
   src: >-
     /images/blog/fssc-22000-certification-requirements-in-canada-10-checks-for-food-manufacturers/hero.webp
@@ -74,6 +75,8 @@ The scope statement also feeds the certificate wording. A vague scope leads to a
 
 > **Important:** Version 6 audits remain permitted until 30 April 2027, so a plant mid-way through certification should ask its certification body which version its audit will use.
 
+If the customer accepts either scheme, [compare FSSC 22000 and SQF](/blog/fssc-22000-vs-sqf-comparison-which-food-safety-standard-fits-your-plant/) before you book an audit.
+
 ## 2. Define the Food Safety Management System Boundaries
 
 Clause 4.3 of ISO 22000:2018 asks the organization to determine the scope of its food safety management system. That means naming the products, processes, production sites and activities covered, and recording any exclusion with a reason.
@@ -93,6 +96,8 @@ Prerequisite programs are the basic conditions that keep a plant hygienic enough
 Programs differ by site, but typical ones cover building construction, air and water quality, pest control, cleaning and sanitizing, equipment maintenance, waste handling and personal hygiene. Treat these programs as living routines rather than a binder on a shelf. For each one, keep the procedure, the schedule, the record and a way to show someone reviewed the result. **A cleaning schedule with no verification record is a finding waiting to happen.**
 
 ## 4. Complete Hazard Analysis and Establish Operational Controls
+
+**Illustrative example:** A seasoning supplier changes the carrier in a spice blend. The food safety team compares the new specification with the approved version, reviews the allergen implications and records its decision before releasing the ingredient. The plant uses a supplier change form for this purpose. Its auditor can trace the decision from the notice to the approved specification.
 
 Clause 8.5 of ISO 22000:2018 sets out hazard analysis and the control of hazards, building on the HACCP principles in the [Codex Alimentarius](https://www.fao.org/fao-who-codexalimentarius/en/). The team lists biological, chemical, physical and, where relevant, allergen hazards at each step, then decides which need control measures.
 

@@ -6,6 +6,7 @@ description: >-
   certification in Windsor, helping automotive suppliers satisfy OEM customer
   mandates.
 date: '2026-10-23'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: IATF 16949
 primaryKeyword: iatf 16949 certification windsor
@@ -18,7 +19,7 @@ keywords:
 articleType: industry-spotlight
 targetCity: Windsor
 readTime: 11
-wordCount: 2192
+wordCount: 2152
 image:
   src: >-
     /images/blog/what-iatf-16949-certification-demands-of-windsor-automotive-parts-suppliers/hero.webp
@@ -140,7 +141,7 @@ A useful contingency plan for cross-border supply answers practical questions:
 
 ## A Structured Roadmap for Windsor Plants Approaching Stage 1 and Stage 2 Audits
 
-Plants ask how long the project takes, and the honest answer depends on the starting point. A shop with a healthy ISO 9001 system and good process discipline may need roughly nine to fifteen months, while a plant starting with weaker records may need longer. These are typical estimates, not promises, and the timeline is usually set by how quickly the system produces enough operating records for an auditor to examine.
+**Illustrative example:** A Windsor supplier sets a nine-month target for audit readiness. The team first checks customer requirements and process records, then schedules audits across shifts and closes the gaps it finds. At month nine, management decides whether the site is ready to book the certification audit.
 
 Instead of listing every stage again, think about the roadmap as three overlapping streams of work:
 
@@ -158,7 +159,7 @@ A plant that wants to see where it stands can begin with the [free ISO readiness
 
 ### How long does it take for a Windsor auto parts plant to achieve IATF 16949 certification?
 
-A typical range is nine to eighteen months from the first gap assessment to the certificate, depending on the starting point. The system has to operate long enough to produce internal audit results, a management review and closed corrective actions before the Stage 2 audit.
+Audit readiness and certificate issuance are separate milestones. The certification date depends on auditor availability, the findings raised, the evidence needed to close them and the certification body’s decision.
 
 ### Can an automotive machine shop in Windsor get IATF 16949 without prior ISO 9001 certification?
 

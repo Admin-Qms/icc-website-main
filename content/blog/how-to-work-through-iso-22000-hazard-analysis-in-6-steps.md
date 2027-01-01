@@ -5,6 +5,7 @@ description: >-
   Learn the ISO 22000 hazard analysis steps food manufacturers use to identify
   hazards, assess risks, select controls, and document decisions.
 date: '2026-11-13'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 22000
 primaryKeyword: iso 22000 hazard analysis steps
@@ -16,8 +17,8 @@ keywords:
   - Operational prerequisite programs
   - Hazard analysis documentation
 articleType: how-to
-readTime: 12
-wordCount: 2242
+readTime: 11
+wordCount: 2193
 image:
   src: >-
     /images/blog/how-to-work-through-iso-22000-hazard-analysis-in-6-steps/hero.webp
@@ -55,7 +56,7 @@ inlineImages:
 > - Control measures are classified as either critical control points or operational prerequisite programs, and the classification must be justified.
 > - The analysis is a living record that changes whenever a product, ingredient, process or supplier changes.
 
-**Illustrative example:** A registrar reviewing a plant's hazard analysis might find a seasoning line described with the hazards of a bakery, suggesting a gap in the analysis. A generic hazard list copied from a template can be one reason for a deficient analysis. Clause 8.5 of ISO 22000:2018 asks for something plant-specific, built on the HACCP principles in the [Codex Alimentarius](https://www.fao.org/fao-who-codexalimentarius/en/), and the ISO 22000 hazard analysis steps below start where the clause starts: with the product.
+**Illustrative example:** A plant blends a seasoning that contains tree nuts and then runs a recipe without them. Follow the ingredients, shared scoops and rework through the line. Where could nuts reach the second blend? Clause 8.5 of ISO 22000:2018 asks for something plant-specific, built on the HACCP principles in the [Codex Alimentarius](https://www.fao.org/fao-who-codexalimentarius/en/), and the ISO 22000 hazard analysis steps below start where the clause starts: with the product.
 
 Read them alongside the plant's own [ISO 22000 service scope](/services/iso-22000) when deciding who sits on the hazard team.
 
@@ -85,13 +86,13 @@ Operators often keep a rework bin or a holding cooler that never made it onto th
 
 > **Key Consideration:** Walk the diagram on every shift that runs the product.
 >
-> **Illustrative example:** A night shift might hold product in a different cooler or rework it differently, creating a path the day-shift diagram does not show.
+> Walk the line on the night shift, too. Check where operators hold leftover seasoning and how they identify it before rework.
 
 Plant layout belongs in this step as well. Airflow, people movement and the path of allergen-containing ingredients explain how a hazard can reach a product that never touches the ingredient directly.
 
 **The common mistake.** Drawing the diagram from the procedure binder at a desk.
 
-**Illustrative example:** A diagram might show a clean, one-way process without showing a rework bin beside the filler, where a hazard could be present.
+At the blender, compare the diagram with the actual route of the rework bin. Add any missing return path before assessing the hazard.
 
 ## Step 3: Identify Potential Food Safety Hazards
 
@@ -107,7 +108,7 @@ With the diagram confirmed, the team lists the hazards that could reasonably be 
 
 The [ISO 22000:2018 standard page on iso.org](https://www.iso.org/standard/65464.html) is the official reference for what the clause asks the organization to consider. A hazard list should also name the step where each hazard could be introduced, because that is what lets a reader trace the logic later.
 
-**Illustrative example:** A food co-packer near Guelph runs a seasoning blend that contains a tree-nut ingredient on one line and nut-free products on the next. The team lists allergen cross-contact as a hazard at the changeover step, not only at receiving, because shared scoops and the blender are where the transfer could happen.
+The team records allergen cross-contact at changeover as well as at receiving. Shared scoops and the blender could carry tree nuts into the next blend.
 
 **The common mistake.** Listing only hazards the plant has already had. A short list with no reasoning invites the auditor to ask what else was considered and dismissed.
 
@@ -153,7 +154,7 @@ Plants working toward FSSC 22000 Version 7 should note that the scheme adds requ
 
 ## Step 6: Document Decisions and Keep the Analysis Current
 
-**Illustrative example:** A switch from one flour supplier to another could quietly change the allergen and mycotoxin picture on a line that has not changed. The final step is the routine that catches changes like that.
+When a supplier changes a seasoning ingredient, compare the revised specification with the allergen assessment. Record which controls the team reviewed and why it kept or changed them.
 
 **What to do.** Record the product descriptions, flow diagrams, hazard lists, assessments, classification decisions and the reasoning behind them. Set review triggers, and update the analysis when a trigger occurs.
 

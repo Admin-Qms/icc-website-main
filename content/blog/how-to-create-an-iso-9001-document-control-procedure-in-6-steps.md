@@ -17,7 +17,7 @@ keywords:
   - Document control responsibilities
 articleType: how-to
 readTime: 11
-wordCount: 2166
+wordCount: 2191
 image:
   src: >-
     /images/blog/how-to-create-an-iso-9001-document-control-procedure-in-6-steps/hero.webp
@@ -91,6 +91,8 @@ Keep the approval matrix short. A work instruction might be approved by the depa
 
 The common mistake here is spreading approval so thin that nobody feels responsible. When five people can approve a document, the audit trail often shows that none of them actually reviewed it.
 
+Compare [manual and automated approvals](/blog/document-approval-automation-vs-manual-sign-offs-what-changes-on-your-shop-floor/) using the same inspection instruction.
+
 ## Step 3: Set Up Versioning, Review, and Change Control
 
 Each controlled document needs an identifier, a revision level and a date, shown on the document itself. Auditors will pick up a page on the floor and look for these first.
@@ -127,6 +129,8 @@ Think through three practical questions as you set this up:
 For more detail on how document control fits into the wider management system, the [ISO 9001 quality management service page](/services/iso-9001) and the overview of the [manufacturing industry](/industries/manufacturing) show where this requirement meets day-to-day production.
 
 A common mistake is allowing local copies. Operators print a version just in case, tuck it in a drawer and keep using it long after it has been replaced. The procedure should state that printed copies are either controlled and numbered or treated as uncontrolled and used only for reference.
+
+Use the [document control software guide](/guides/document-control-software/) to check how a revised drawing reaches the operator.
 
 ## Step 5: Prevent the Use of Obsolete Documents
 

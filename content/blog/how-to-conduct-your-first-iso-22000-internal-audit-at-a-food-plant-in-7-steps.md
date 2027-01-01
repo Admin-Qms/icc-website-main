@@ -17,7 +17,7 @@ keywords:
   - Audit findings and corrective action tracking
 articleType: how-to
 readTime: 10
-wordCount: 1970
+wordCount: 1984
 image:
   src: >-
     /images/blog/how-to-conduct-your-first-iso-22000-internal-audit-at-a-food-plant-in-7-steps/hero.webp
@@ -147,6 +147,8 @@ Discuss factual accuracy with the process owner before closing the audit. The ow
 Separate immediate correction from corrective action. Correction addresses the detected issue; corrective action addresses the cause of a nonconformity and seeks to prevent recurrence. The plant's process should determine responsibility, timing, review and the evidence needed to decide whether an action worked.
 
 For a potential product-safety issue, follow the established product-control and escalation arrangements without waiting for the final audit report. Management and the food safety team decide the appropriate response using the information available, applicable requirements and the plant's procedures.
+
+Try the same audit trail when you [compare internal audit software](/guides/internal-audit-software/) for your plant.
 
 ## Frequently Asked Questions
 

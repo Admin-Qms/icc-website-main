@@ -7,6 +7,7 @@ description: >-
   Review ISO 17025 measurement uncertainty requirements, build supported
   uncertainty budgets, and check testing records before accreditation review.
 date: '2026-11-23'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 17025
 primaryKeyword: iso 17025 measurement uncertainty requirements
@@ -20,7 +21,7 @@ keywords:
 articleType: checklist
 targetCity: 'null'
 readTime: 10
-wordCount: 1839
+wordCount: 1928
 image:
   src: >-
     /images/blog/iso-17025-measurement-uncertainty-11-point-compliance-checklist-for-ontario/hero.webp
@@ -97,6 +98,10 @@ Type A evaluates uncertainty using statistical analysis of observations; Type B 
 The [BIPM publications page](https://www.bipm.org/en/committees/jc/jcgm/publications) provides the Guide to the Expression of Uncertainty in Measurement and related documents. Select a method that fits the available information and retain enough detail for another competent person to understand the choice.
 
 ## 4. Build an uncertainty budget around the measurement model
+
+**Illustrative example:** Two independent standard uncertainty contributions are 3 µm and 4 µm. With unit sensitivity coefficients, the combined standard uncertainty is √(3² + 4²) = 5 µm. A coverage factor of 2 gives an expanded uncertainty of 10 µm, or 0.010 mm.
+
+The measured diameter is 9.995 mm and the upper limit is 10.000 mm. The agreed decision rule allows acceptance only when the result plus expanded uncertainty stays within the limit. Here the sum is 10.005 mm. The lab cannot declare the part conforming under that rule.
 
 List the input quantities, units, estimated contributions, evaluation methods, and assumptions used to calculate the reported quantity. Where inputs are combined, account for their relationships and sensitivity to the result rather than adding unlike numbers without a basis.
 

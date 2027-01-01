@@ -12,9 +12,9 @@ import { SITE } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: { absolute: "ISO Consultants in Canada | ISO 9001 & IATF 16949 Software" },
+  title: { absolute: "ISO Certification Consultants in Canada | Compliance Software" },
   description:
-    "AI-powered compliance management software that unifies quality, documents, audits, training and suppliers. Stay audit-ready for ISO 9001, IATF 16949 and AS9100.",
+    "Canadian manufacturers get ISO consulting, compliance management software and an onboarding manager to organize documents and prepare for audits.",
   alternates: { canonical: "/" },
 };
 
@@ -49,9 +49,9 @@ export default function Home() {
 
       <CustomerLogos />
 
-      <Benefits />
-
       <SolutionTeam tone="soft" />
+
+      <Benefits />
 
       {/* BUILT BY ISO AUDITORS */}
       <section className="border-b border-slate-200 bg-white py-16 lg:py-24">

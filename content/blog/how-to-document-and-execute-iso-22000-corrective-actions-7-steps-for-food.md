@@ -19,7 +19,7 @@ keywords:
   - Traceability and product recall coordination
 articleType: how-to
 readTime: 11
-wordCount: 2030
+wordCount: 2048
 image:
   src: >-
     /images/blog/how-to-document-and-execute-iso-22000-corrective-actions-7-steps-for-food/hero.webp
@@ -149,6 +149,8 @@ The following checks make a closeout review easier to follow:
 - Confirm that the effectiveness check has evidence, a conclusion and an authorized reviewer.
 
 A common mistake is to close the record because the owner has finished the assigned task while a product or effectiveness decision remains open. If the evidence is incomplete, keep the appropriate work open and escalate through the plant's normal process.
+
+Follow the missed cleaning check through the [CAPA software evaluation guide](/guides/capa-software/) to test how the team verifies closure.
 
 ## Frequently Asked Questions
 

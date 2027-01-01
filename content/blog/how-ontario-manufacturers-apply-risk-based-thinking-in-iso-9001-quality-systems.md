@@ -9,6 +9,7 @@ description: >-
   Ontario factories integrate ISO 9001 risk principles into operations and
   planning.
 date: '2026-11-27'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 9001
 primaryKeyword: iso 9001 risk based thinking examples manufacturing
@@ -21,7 +22,7 @@ keywords:
   - Risk-based decision making in operations
 articleType: industry-spotlight
 readTime: 11
-wordCount: 2082
+wordCount: 2138
 image:
   src: >-
     /images/blog/how-ontario-manufacturers-apply-risk-based-thinking-in-iso-9001-quality-systems/hero.webp
@@ -147,6 +148,8 @@ The team can use existing records where they answer these questions. For example
 The [NIST Manufacturing Extension Partnership](https://www.nist.gov/mep) connects manufacturers with assistance through a network of centers. An outside resource can help a team examine its process, but the manufacturer still owns its decisions, controls and evidence.
 
 ## Build decisions into quality documentation
+
+**Illustrative example:** A supplier moves machining to another site. The buyer asks for first-piece results and adds receiving inspection for the first three lots. The quality engineer compares the results with the drawing and records whether routine sampling can resume. If a lot fails, the engineer keeps the added checks in place and investigates the cause.
 
 Start with the document or process where the decision is made. If the concern relates to a supplier change, the relevant purchasing or supplier-control process may be the right place to define who is notified and how the change is assessed. If it relates to setup, the work instruction or training arrangement may need attention.
 

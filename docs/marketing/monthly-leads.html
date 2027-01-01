@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>ICC monthly lead report</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:0;background:#f2f6f8;color:#142e48}
+main{max-width:990px;margin:auto;padding:32px}h1{font-size:2rem;margin:4px 0}h2{font-size:1.2rem;margin:0}
+header,section{margin-bottom:18px}small,p{color:#425b70}p{margin:6px 0 14px}
+section{background:white;padding:20px;border:1px solid #d8e2e9;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+input,button,select{display:block;border:1px solid #9baeba;padding:10px;border-radius:6px;font:inherit;color:inherit;background:white;width:100%}
+output{display:block;font-size:1.7rem;font-weight:700;color:#00665f}
+button{width:auto;background:#123b57;color:white;cursor:pointer}summary{cursor:pointer;font-weight:600}
+#warning{color:#963300}section,header{break-inside:avoid} @media print{body,main{background:white;padding:0}button,details{display:none}}
+</style>
+<main>
+<header>
+<small>ICC &nbsp; / &nbsp; INTERNAL MARKETING REPORT</small>
+<h1>Monthly enquiries and demos</h1>
+<p>Local worksheet. Enter aggregate counts for a single cohort. Blank means unavailable. This page sends and saves no data.</p>
+<div class="grid">
+<label>Enquiry month<input type="month"></label>
+<label>Acquisition channel<select><option>All channels</option><option>Organic search</option><option>Paid search</option><option>Referral</option><option>Direct</option><option>Other</option></select></label>
+<label>Landing page or group<input placeholder="All landing pages"></label>
+</div>
+</header>
+<section>
+<div class="grid">
+<div>Requests per session<output id="rate">—</output></div>
+<div>Qualified share<output id="quality">—</output></div>
+<div>Attendance rate<output id="attendance">—</output></div>
+<div>Wins per demo<output id="wins">—</output></div>
+</div>
+<div id="warning" role="status"></div>
+</section>
+<section>
+<h2>Website activity</h2>
+<p>Use GA4 session channel and landing page. Filter events to generate_lead and group by lead_type. Exclude internal and test traffic.</p>
+<div class="grid">
+<label>Sessions<input type="number" id="sessions"></label>
+<label>Demo requests<input type="number" id="requested"></label>
+<label>Checklist downloads<input type="number"></label>
+<label>Assessment requests<input type="number"></label>
+<label>Chat follow-ups<input type="number"></label>
+</div>
+</section>
+<section>
+<h2>Partner follow-up</h2>
+<p>Count each demo request once at each stage reached. Match it to the original enquiry month, channel and landing page. Leave unmatched figures blank.</p>
+<div class="grid">
+<label>Qualified requests<input type="number" id="qualified"></label>
+<label>Demos booked<input type="number" id="booked"></label>
+<label>Demos attended<input type="number" id="attended"></label>
+<label>Customers won<input type="number" id="won"></label>
+</div>
+</section>
+<section>
+<h2>Google Business Profile</h2>
+<p>Use profile totals for the month across all channels. Profile interactions can overlap with website visits and enquiries.</p>
+<div class="grid">
+<label>Website clicks<input type="number"></label>
+<label>Call clicks<input type="number"></label>
+<label>Review invitations<input type="number"></label>
+<label>New reviews<input type="number"></label>
+</div>
+</section>
+<button type="button">Print or save as PDF</button>
+<details><summary>GA4 setup and definitions</summary>
+<p>After release, confirm the ICC stream and check for existing definitions. Register lead_type and lead_source as event-scoped custom dimensions if missing. For earlier records use existing source data only if available. Both contact_form and contact_form_compact are demo requests.</p>
+<p>Verify a single generate_lead per accepted submission. For a demo-only key event, create demo_request from generate_lead filtered to lead_type = demo_request. Avoid counting both events as the same conversion in Ads. Review existing imports with the account owner before changing goals.</p>
+<p>Requests per session divides demo requests by sessions. Qualified share divides qualified requests by demo requests. Attendance divides attended by booked. Wins per demo divides customers won by attended. A missing value or zero denominator displays a dash. Do not enter contact details.</p>
+</details>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const inputs = [...document.querySelectorAll('input[type=number]')];
+for (const input of inputs) {input.min = '0'; input.step = '1'}
+function update() {
+  const invalid = inputs.some(i => !i.validity.valid);
+  const count = id => byId(id).valueAsNumber;
+  const pairs = [['rate','requested','sessions'],['quality','qualified','requested'],
+    ['attendance','attended','booked'],['wins','won','attended']];
+  let mismatch = false;
+  for (const [out,a,b] of pairs) {
+    const n = count(a), d = count(b);
+    if (out !== 'rate' && n > d) mismatch = true;
+    byId(out).value = !invalid && Number.isFinite(n) && d > 0
+      ? (100*n/d).toFixed(1)+'%' : '—';
+  }
+  byId('warning').textContent = invalid ? 'Use whole counts of zero or more.'
+    : mismatch ? 'Check that the counts use the same enquiry cohort.' : '';
+}
+document.addEventListener('input', update);
+document.querySelector('button').onclick = () => window.print();
+update();
+</script>
+</html>

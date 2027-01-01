@@ -19,7 +19,7 @@ keywords:
   - Corrective action and follow-up
 articleType: checklist
 readTime: 11
-wordCount: 2040
+wordCount: 2082
 image:
   src: >-
     /images/blog/iso-17025-internal-audit-checklist-10-areas-testing-laboratories-should-verify/hero.webp
@@ -107,6 +107,8 @@ Take an equipment list and test a sample against the following points:
 
 When a calibration shows a device was out of tolerance, the audit should confirm that the laboratory looked back at results produced since the last good calibration. For measurement uncertainty, the [BIPM publications on the Guide to the expression of uncertainty in measurement](https://www.bipm.org/en/committees/jc/jcgm/publications) are the common reference.
 
+When qualifying an outside lab, [compare ISO 9001 certification with ISO/IEC 17025 accreditation](/blog/iso-17025-vs-iso-9001-for-laboratories-which-standard-does-your-facility-need/).
+
 ## 6. Assess test and calibration methods
 
 Clause 7.2 of ISO/IEC 17025:2017 covers selection, verification and validation of methods. The audit should confirm that the laboratory uses current versions of standard methods, that it verified its ability to perform them before use, and that any non-standard or modified method was validated. Clause 7.6 requires evaluation of measurement uncertainty, so check that the uncertainty budgets are current and match the way the work is actually done.
@@ -127,6 +129,8 @@ Clause 7.7 of ISO/IEC 17025:2017 requires a procedure for monitoring the validit
 
 Review the last cycle of quality control results and look for what happened when a result fell outside the acceptance limits. The laboratory should have recorded the cause, assessed whether reported results were affected and taken action. Canadian accreditation and proficiency testing details are available from the [Canadian Association for Laboratory Accreditation](https://cala.ca/), which lists the programs available to laboratories.
 
+If a round is canceled, review your [proficiency testing options](/blog/5-iso-17025-proficiency-testing-myths-that-undermine-lab-credibility/) before changing the plan.
+
 ## 9. Review reporting, complaints and nonconforming work
 
 Clause 7.8 of ISO/IEC 17025:2017 lists what a report must contain. Pull several recent reports and check each against the requirements for identification, method, results, units, authorization and any statement of conformity. Clause 7.9 covers complaints, and clause 7.10 covers nonconforming work.
@@ -144,6 +148,8 @@ Clause 8.7 of ISO/IEC 17025:2017 sets out corrective action, and clause 8.9 cove
 **Illustrative example:** A laboratory finds that two calibration certificates were filed without review. Correcting those two certificates addresses the symptom. The corrective action asks why review was skipped, perhaps because the reviewer was on leave and no backup was named, and then changes the process so the gap cannot recur.
 
 Audit results should reach top management through the management review. If the reviews do not discuss audit results, the audit program is not doing its job. The [Improvements module](/solutions/nonconformance-capa/) of the compliance management software is built for tracking findings through to verified closure.
+
+When reviewing [internal audit software](/guides/internal-audit-software/), ask the vendor to retrieve the certificate behind a finding.
 
 ## Quick-reference summary
 

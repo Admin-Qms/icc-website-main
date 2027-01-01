@@ -1,10 +1,11 @@
 ---
-title: 5 Myths About Major and Minor ISO Nonconformances in Manufacturing.
+title: "5 Myths About Major and Minor ISO Nonconformances in Manufacturing"
 slug: 5-myths-about-major-and-minor-iso-nonconformances-in-manufacturing
 description: >-
   Understand major vs minor nonconformances in ISO 9001. Learn classification
   rules, corrective action requirements, and audit reporting standards.
 date: '2026-12-02'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO Certification
 primaryKeyword: iso nonconformance major vs minor
@@ -17,7 +18,7 @@ keywords:
   - Real-world manufacturing examples
 articleType: myth-buster
 readTime: 11
-wordCount: 2094
+wordCount: 2105
 image:
   src: >-
     /images/blog/5-myths-about-major-and-minor-iso-nonconformances-in-manufacturing/hero.webp
@@ -75,7 +76,7 @@ A certification body's rules may distinguish between a major nonconformity, whic
 
 **The scope and effect of the evidence matter.** An auditor may need to ask whether the observation is isolated, whether related controls work elsewhere and whether the organization can demonstrate that product and process requirements remain controlled. The auditor should not assume either a widespread breakdown or a harmless exception from one observation alone.
 
-ISO 9001:2026 is identified as the current quality management edition in the publisher's standards table; many certified organizations remain on the 2015 edition during transition. The [ISO 9001 standard page](https://www.iso.org/standard/9001) provides the standard's official context. A manufacturer should confirm the edition and certification arrangements applicable to its own audit.
+Check which edition appears on the audit plan. During the transition to ISO 9001:2026, some manufacturers still hold certificates to ISO 9001:2015. The [ISO 9001 standard page](https://www.iso.org/standard/9001) provides the standard's official context. A manufacturer should confirm the edition and certification arrangements applicable to its own audit.
 
 **Illustrative example:** An unnamed Ontario machine shop finds one inspection record without an identified reviewer. The auditor checks the applicable procedure and examines enough additional evidence to understand whether the problem is limited to that record or reflects a wider failure. The example is hypothetical; the certification body determines classification under its applicable rules.
 
@@ -153,6 +154,8 @@ The [six-stage certification process](/process) gives context for the wider cert
 When a finding concerns a controlled instruction, keep the approved revision and the communication or training evidence linked to the investigation. When it concerns a supplier, retain the relevant supplier response and the manufacturer's own review. The evidence should explain the decision without implying that an external party accepted the finding or action unless that acceptance actually occurred.
 
 A review should also distinguish status from effectiveness. A task can be marked complete because a procedure was updated; an effectiveness check asks whether the updated process works in the intended conditions. Agree the evidence needed for that check before the action is closed, and record the result.
+
+See how [CAPA software](/guides/capa-software/) keeps the original finding, corrective action and effectiveness check together.
 
 ## Frequently Asked Questions
 

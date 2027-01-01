@@ -17,7 +17,7 @@ keywords:
   - Surveillance Versus Recertification Audit
 articleType: checklist
 readTime: 10
-wordCount: 1844
+wordCount: 1857
 image:
   src: >-
     /images/blog/9-point-iso-surveillance-audit-preparation-checklist-for-manufacturers/hero.webp
@@ -97,6 +97,8 @@ A management review record should cover the inputs the standard lists, in words 
 4. Decisions on improvement, resources and any needed system changes.
 
 Hold the meeting with the plant manager or owner in the room, because an auditor will ask them what was decided.
+
+Use the [management review agenda](/blog/how-to-build-an-iso-9001-management-review-meeting-agenda-in-6-steps/) to check whether earlier decisions led to action.
 
 ## Point 4: Measure Performance Metrics Against Stated Quality Objectives
 

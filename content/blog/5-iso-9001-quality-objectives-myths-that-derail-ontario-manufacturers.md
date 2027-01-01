@@ -5,6 +5,7 @@ description: >-
   Discover which ISO 9001 quality objectives myths cost manufacturers time and
   money. Real examples and best practices for manufacturing.
 date: '2026-11-20'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 9001
 primaryKeyword: iso 9001 quality objectives examples manufacturing
@@ -16,7 +17,7 @@ keywords:
   - Communicating objectives across departments
 articleType: myth-buster
 readTime: 10
-wordCount: 1906
+wordCount: 1953
 image:
   src: >-
     /images/blog/5-iso-9001-quality-objectives-myths-that-derail-ontario-manufacturers/hero.webp
@@ -134,6 +135,8 @@ This does not remove management accountability. When inspection records point to
 **Illustrative example:** At an unnamed assembly operation, supervisors and operators agree on when a defect is recorded and how rework is identified. The quality lead checks the definition against the existing inspection procedure, and management reviews the resources needed for the resulting improvement action. Each role contributes while management retains accountability for the system.
 
 ## What actually works: building realistic, achievable objectives
+
+**Illustrative example:** In April, inspectors rejected 12 of the 2,400 units they checked. The rejection rate was 12 ÷ 2,400 × 100 = 0.5%. The quality lead will use the same counting rule in May and review the result against the target at the next management meeting.
 
 For a repeat-defect objective, identify the drawing requirement, the inspection record and the point where a repeated failure triggers containment. For a repeat dimensional defect, the record can identify the inspection log, the supervisor reviewing it, the review date, and the containment action when a part falls outside the drawing tolerance.
 

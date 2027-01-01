@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Icon } from "../Icons";
+import { ArrowRight, Icon } from "../Icons";
 import { MODULES } from "@/lib/site";
 import { ProblemSolved } from "./ProblemSolved";
 
@@ -23,38 +23,41 @@ export function Hero() {
           <div>
             <IndustryTagline reduce={!!reduce} />
 
-            <h1 className="mt-5 font-heading text-4xl font-bold leading-[1.07] text-navy-900 sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 text-balance font-heading text-4xl font-bold leading-[1.07] text-navy-900 sm:text-5xl lg:text-[3.15rem]">
               <AnimatedHeadline />
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-              Documents, corrective actions, audits, training and suppliers in
-              one place. AI drafts the paperwork, your team approves it, and
-              you are ready for an audit any day of the year.
+              Your standards expert helps you close gaps and prepare for audits.
+              Your onboarding manager moves your documents into the software,
+              helps create missing procedures and trains your team.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/contact" className="btn-primary group" data-icc-cta="hero">
-                Book a call
+                Book a walkthrough
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link href="/services/" className="link-arrow">
+                Explore all standards <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              {[
-                "Ready for an audit any day",
-                "Less paperwork for your team",
-                "You approve everything AI prepares",
-              ].map((f) => (
-                <span
-                  key={f}
-                  className="flex items-center gap-2 text-sm font-semibold text-slate-700"
-                >
-                  <Check className="h-4 w-4 text-teal-600" />
-                  {f}
-                </span>
-              ))}
-            </div>
+            <nav aria-label="Consulting by standard" className="mt-7 border-t border-navy-200 pt-4">
+              <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-navy-800">
+                {[
+                  ["iso-9001", "ISO 9001 consulting"],
+                  ["iso-22000", "ISO 22000 food safety"],
+                  ["iso-14001", "ISO 14001 consulting"],
+                ].map(([slug, label]) => (
+                  <li key={slug}>
+                    <Link className="underline decoration-teal-600/50 underline-offset-4 hover:text-teal-700" href={`/services/${slug}/`}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           {/* Right — the problems buyers recognise, and what the platform changes. */}
@@ -146,15 +149,12 @@ function IndustryTagline({ reduce }: { reduce: boolean }) {
 function AnimatedHeadline() {
   return (
     <span className="inline">
-      <span className="block">
-        The compliance platform
-        {/* The lines are block spans; the trailing space keeps the words apart in
-            the page text that crawlers and screen readers read. */}{" "}
-      </span>
-      <span className="relative inline-block text-teal-700">
-        built by ISO auditors
+      ISO consulting and compliance software for{" "}
+      <span className="relative text-teal-700 xl:inline-block">
+        Canadian manufacturers
         <motion.svg
-          className="absolute -bottom-1.5 left-0 w-full"
+          aria-hidden="true"
+          className="absolute -bottom-1.5 left-0 hidden w-full xl:block"
           height="10"
           viewBox="0 0 200 10"
           preserveAspectRatio="none"

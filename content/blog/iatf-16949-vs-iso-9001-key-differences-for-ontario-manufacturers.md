@@ -5,6 +5,7 @@ description: >-
   Compare IATF 16949 vs ISO 9001 differences, requirements, audit demands, and
   supplier expectations to help Ontario manufacturers choose the right standard.
 date: '2026-11-02'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 9001
 primaryKeyword: iatf 16949 vs iso 9001 differences
@@ -17,7 +18,7 @@ keywords:
   - Choosing a standard for an automotive supplier
 articleType: comparison
 readTime: 11
-wordCount: 2108
+wordCount: 2124
 image:
   src: >-
     /images/blog/iatf-16949-vs-iso-9001-key-differences-for-ontario-manufacturers/hero.webp
@@ -49,7 +50,7 @@ inlineImages:
 
 > **Key Takeaways**
 >
-> - ISO 9001:2026 is a general quality management system standard any organization can use, while IATF 16949:2016 adds automotive-specific requirements on top of it.
+> - IATF 16949:2016 builds on ISO 9001:2015 and adds automotive requirements. Check the applicable IATF transition instructions and customer requirements before changing the audit criteria for your site.
 > - IATF 16949 is applied together with each automotive customer's own requirements, so the real obligation is wider than the standard itself.
 > - Only certain automotive sites are eligible for IATF 16949, and certification is granted only through certification bodies recognized by IATF.
 > - Many Ontario plants that supply automotive customers start with ISO 9001 and move to IATF 16949 when a customer or contract requires it.
@@ -155,6 +156,8 @@ A plant moving from ISO 9001 to IATF 16949 is not starting over. The existing sy
 6. **Schedule the certification audit** with the recognized certification body and allow time to close any findings.
 
 A plant that handles one product family is often able to finish in less time than a plant with several customers and several processes. Typical estimates run from several months to more than a year, depending on how many customer rules apply and how much of the core tool work is already in place.
+
+Before assigning a process audit, [check the auditor’s automotive experience and competence](/blog/building-competent-internal-auditors-iatf-16949-requirements-for-automotive/).
 
 ## Frequently Asked Questions
 

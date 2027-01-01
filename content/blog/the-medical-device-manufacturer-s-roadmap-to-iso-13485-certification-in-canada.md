@@ -5,6 +5,7 @@ description: >-
   Navigate ISO 13485 certification for Canada medical device makers. Learn
   Health Canada MDR alignment, quality manual prep, and audit expectations.
 date: '2026-10-09'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 13485
 primaryKeyword: iso 13485 certification canada medical device
@@ -18,7 +19,7 @@ keywords:
 articleType: deep-guide
 targetCity: Mississauga
 readTime: 12
-wordCount: 2244
+wordCount: 2227
 image:
   src: >-
     /images/blog/the-medical-device-manufacturer-s-roadmap-to-iso-13485-certification-in-canada/hero.webp
@@ -163,7 +164,7 @@ ISO 13485 is the international quality management standard for medical devices. 
 
 ### How long does it take an Ontario manufacturer to achieve ISO 13485 certification?
 
-A typical estimate for a small or mid-sized plant starting with a basic system is nine to eighteen months, depending on the device class, the state of the design records and how quickly the team can complete validation work. A plant with an existing ISO 9001 system and clean records may move faster. The audit schedule of the certification body also affects the timeline.
+**Illustrative example:** A device manufacturer allows nine months to prepare for audit. It first confirms device scope and regulatory responsibilities, then reviews design records and validation evidence. If a process needs revalidation, the team revises the schedule before booking the audit. Track any Canadian licensing work separately.
 
 ### Can an ISO 9001 certified facility easily transition to ISO 13485?
 

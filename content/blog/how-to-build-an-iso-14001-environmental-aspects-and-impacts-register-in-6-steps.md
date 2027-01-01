@@ -8,6 +8,7 @@ description: >-
   Build a compliant ISO 14001 environmental aspects and impacts register with
   this 6-step practical method designed for Ontario manufacturing facilities.
 date: '2026-10-05'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 14001
 primaryKeyword: iso 14001 environmental aspects and impacts register
@@ -19,7 +20,7 @@ keywords:
   - Operational Controls and Objectives Linkage
 articleType: how-to
 readTime: 10
-wordCount: 1864
+wordCount: 1915
 image:
   src: >-
     /images/blog/how-to-build-an-iso-14001-environmental-aspects-and-impacts-register-in-6-steps/hero.webp
@@ -122,6 +123,12 @@ Compliance obligations should override the arithmetic. An aspect governed by the
 **Illustrative example:** A stamping plant scores its coolant mist, scrap steel and electricity use. Electricity scores high on scale but low on severity, while coolant mist triggers a legal-requirement rule because of a workplace air quality limit. The written criteria produce a defensible result for both without anyone arguing about it.
 
 ## Step 5: Link Significant Aspects to Operational Controls
+
+**Illustrative example:** The stamping department records the following entry.
+
+| Activity | Aspect | Potential impact | Reason for priority | Control | Owner | Review trigger |
+| --- | --- | --- | --- | --- | --- | --- |
+| Change press oil | Oil released during transfer | Soil or water contamination | Transfer point beside a drain | Use a drip tray and inspect the hose | Maintenance lead | Spill or change of equipment |
 
 **What to do.** Take every significant aspect and trace it to something the plant actually does about it. Clause 6.1.4 of ISO 14001:2015 asks for actions to address significant aspects, clause 6.2 links them to objectives, and clause 8.1 requires operational controls. A useful register therefore carries three extra columns: the control (procedure, work instruction, equipment or training), the objective if one applies, and the person responsible.
 

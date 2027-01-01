@@ -6,6 +6,7 @@ description: >-
   including documented controls, special characteristics, updates and audit
   evidence.
 date: '2026-11-12'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: IATF 16949
 primaryKeyword: iatf 16949 control plan requirements
@@ -18,7 +19,7 @@ keywords:
   - Control plan audit evidence
 articleType: industry-spotlight
 readTime: 12
-wordCount: 2315
+wordCount: 2327
 image:
   src: >-
     /images/blog/what-iatf-16949-control-plan-requirements-mean-for-automotive-suppliers/hero.webp
@@ -105,7 +106,7 @@ A practical habit is to keep the three documents in one controlled revision set,
 
 ### Using measurement and monitoring methods that fit the characteristic
 
-The plan should name the evaluation or measurement technique, not only the characteristic. A critical diameter checked with a calibrated micrometer at a stated frequency is a control. "Check diameter" is not. The IATF standard also expects measurement system analysis and statistical studies for the gauges and methods named in the plan, so the gauge in the plan must be one the plant has actually studied.
+The plan should name the evaluation or measurement technique, not only the characteristic. A critical diameter checked with a calibrated micrometer at a stated frequency is a control. "Check diameter" is not. Identify the study that covers the measurement system in the control plan. When instruments share the same relevant characteristics, the plant can group them into a family and study a representative instrument. Record why the study applies to the other instruments and check any customer-specific requirements.
 
 ## Managing Special Characteristics and Customer-Specific Requirements
 

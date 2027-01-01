@@ -17,7 +17,7 @@ keywords:
   - Repeat defect prevention metrics
 articleType: deep-guide
 readTime: 11
-wordCount: 2098
+wordCount: 2126
 image:
   src: >-
     /images/blog/root-cause-analysis-software-from-defect-trend-to-verified-prevention-plan/hero.webp
@@ -142,6 +142,8 @@ For a fixture-related hypothesis, a meaningful review might require the affected
 
 Preventive thinking can also emerge from the investigation without inventing a second confirmed problem. The team may examine other fixtures or instructions where the same conditions could exist, then decide whether further action is justified. Document which process was examined and why; do not call an untested possibility a verified defect.
 
+Once the team confirms the cause, follow the [six corrective action steps](/blog/how-to-execute-the-iso-9001-corrective-action-process-in-6-steps/) through verification.
+
 ## Read a trend without overstating it
 
 A useful trend starts with consistent descriptions of the defect, process and affected product. If one record describes a dimension and another uses a broad category such as workmanship, a count alone may conceal important differences. Agree on practical descriptions that help the people reviewing the records understand what was actually observed.
@@ -166,6 +168,8 @@ Ask the team to check whether the configured workflow can answer these questions
 - Can the designated reviewer record an inconclusive outcome and decide what happens next?
 
 The [QMS platform overview](/platform) describes the broader compliance management software. Use the demonstration to verify the specific permissions, record relationships and reporting needed for your operation. A platform decision should reflect how the shop will use it, including who maintains records and who makes the final judgment.
+
+Use the two jobs in this example to [test how CAPA software tracks effectiveness](/guides/capa-software/).
 
 ## Frequently Asked Questions
 

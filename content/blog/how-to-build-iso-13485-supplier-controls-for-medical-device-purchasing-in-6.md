@@ -7,6 +7,7 @@ description: >-
   Learn how ISO 13485 supplier controls and purchasing requirements help medical
   device manufacturers qualify, monitor, and re-evaluate suppliers effectively.
 date: '2026-11-05'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 13485
 primaryKeyword: iso 13485 supplier controls purchasing
@@ -19,7 +20,7 @@ keywords:
   - Re-evaluation and corrective action
 articleType: how-to
 readTime: 11
-wordCount: 2037
+wordCount: 2051
 image:
   src: >-
     /images/blog/how-to-build-iso-13485-supplier-controls-for-medical-device-purchasing-in-6/hero.webp
@@ -163,6 +164,8 @@ For Ontario manufacturers working toward licensing, [Health Canada's overview of
 
 **The common mistake.** Letting the approved status stay "approved" forever. Without a review date, nobody notices when a supplier has drifted out of the arrangement.
 
+Use a supplier change notice to [evaluate supplier quality software](/guides/supplier-quality-software/) before choosing a system.
+
 ## Frequently Asked Questions
 
 ### What supplier controls does ISO 13485 require?
@@ -185,4 +188,6 @@ The standard does not fix an interval. It requires planned re-evaluation, so the
 
 Keep the results of supplier evaluation, monitoring and re-evaluation, the purchasing information given to suppliers, verification records for received product, and any quality agreements. Records tied to traceability should be kept for the period the standard and the applicable regulations require.
 
-**Illustrative example:** A sterilization provider's change notice that sits unread in a shared inbox is exactly the gap this standard targets. Compliance management software can tie supplier tiers, review dates and corrective actions to the purchasing record, and you can [book a demo](/contact/) to see it applied to your own supplier list.
+**Illustrative example:** A sterilization provider sends a change notice. The supplier quality engineer identifies the affected devices, checks whether the change affects validation and records the approval decision before the plant accepts work under the new conditions.
+
+[Book a demo](/contact/) to see how your team could track supplier reviews and follow-up actions.

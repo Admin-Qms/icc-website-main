@@ -12,7 +12,7 @@ export type SeoOverride = { title: string; description: string };
 
 export const SEO_OVERRIDES: Record<string, SeoOverride> = {
   "/blog/how-to-execute-the-iso-9001-corrective-action-process-in-6-steps/": {
-    title: "ISO 9001 Corrective Action Procedure: 6 Steps Auditors Accept",
+    title: "ISO 9001 Corrective Action Procedure: 6 Steps and an Example",
     description:
       "A clause 10.2 corrective action procedure in 6 steps: containment, root cause, action plan, effectiveness check and CAR closure, plus pitfalls auditors flag.",
   },
@@ -27,14 +27,14 @@ export const SEO_OVERRIDES: Record<string, SeoOverride> = {
       "Prepare for an ISO 9001 surveillance audit with 9 checks: prior findings, internal audits, management review, objectives, CAPA logs and the shop floor.",
   },
   "/blog/fssc-22000-vs-sqf-comparison-which-food-safety-standard-fits-your-plant/": {
-    title: "FSSC 22000 vs SQF: Side-by-Side Comparison for Food Plants",
+    title: "FSSC 22000 vs SQF: Version 7 and Edition 10 Audit Dates",
     description:
-      "FSSC 22000 vs SQF compared: ISO-based structure vs standalone code, GFSI and retailer acceptance, audit scoring, prerequisites and certification cost.",
+      "Compare FSSC 22000 Version 7 and SQF Edition 10 audit dates, scoring, surveillance and buyer requirements before choosing a scheme for your food plant.",
   },
   "/blog/iso-17025-vs-iso-9001-for-laboratories-which-standard-does-your-facility-need/": {
-    title: "ISO 17025 vs ISO 9001: Accreditation vs Certification for Labs",
+    title: "ISO 17025 vs ISO 9001: What Each Proves for Calibration",
     description:
-      "ISO/IEC 17025 vs ISO 9001 for labs: what each demonstrates, accreditation vs certification, and how to decide which your calibration or test lab needs.",
+      "Compare ISO/IEC 17025 accreditation with ISO 9001 certification. Check a calibration lab’s scope, instrument range and uncertainty using a worked example.",
   },
   "/blog/how-to-implement-iso-13485-design-controls-requirements-in-6-steps/": {
     title: "ISO 13485 Design Controls: How to Implement Them in 6 Steps",

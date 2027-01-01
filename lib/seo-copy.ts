@@ -4,7 +4,7 @@ import type { Industry, Standard } from "./site.ts";
 const consulting: Partial<Record<string, { title: string; description: string }>> = {
   "ISO 9001": {
     title: "ISO 9001 Consultants in Ontario | Certification Support",
-    description: "ISO 9001 certification consultants in Ontario help manufacturers close gaps, document processes and prepare for audits with compliance management software.",
+    description: "ISO 9001 certification consultants help Ontario manufacturers assess gaps, plan internal audits and track corrective actions in compliance management software.",
   },
   "IATF 16949": {
     title: "IATF 16949 Consultants for Automotive Suppliers in Canada",
@@ -16,11 +16,11 @@ const consulting: Partial<Record<string, { title: string; description: string }>
   },
   "ISO 14001": {
     title: "ISO 14001 Consultants in Ontario | Environmental Management",
-    description: "ISO 14001 certification consultants help Ontario plants identify environmental aspects, track obligations and prepare audits in compliance management software.",
+    description: "ISO 14001 certification consultants help Ontario plants link environmental obligations to inspections and records in compliance management software.",
   },
   "ISO 22000": {
     title: "ISO 22000 Certification Consultants in Canada | Food Safety",
-    description: "ISO 22000 certification consultants help Canadian food businesses document hazard controls and prepare for audits with compliance management software.",
+    description: "ISO 22000 certification consultants help Canadian food plants manage supplier approvals, hazard controls and traceability in compliance management software.",
   },
   "ISO 45001": {
     title: "ISO 45001 Consultants in Canada | Workplace Safety Audits",

@@ -8,6 +8,7 @@ description: >-
   suppliers. Master OEM matrices, compliance audits, and Tier-2 supplier
   flowdown.
 date: '2026-10-15'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: IATF 16949
 primaryKeyword: iatf 16949 customer specific requirements
@@ -19,8 +20,8 @@ keywords:
   - Special Characteristics and Control Plans
   - Automotive Audit Nonconformances
 articleType: industry-spotlight
-readTime: 11
-wordCount: 2154
+readTime: 12
+wordCount: 2201
 image:
   src: >-
     /images/blog/what-iatf-16949-customer-specific-requirements-demand-from-ontario-automotive/hero.webp
@@ -124,6 +125,12 @@ For plants that want to see how the findings tend to look before a registrar vis
 ## Building a Dynamic CSR Matrix to Cascade Requirements Across Operations
 
 A matrix is useful only if it stays current and reaches the people who need it. The plants that handle this well treat it as a working tool, reviewed on a schedule and tied to the same change process as other controlled documents.
+
+**Illustrative example:** A customer adds a special characteristic symbol to a bore on a revised drawing.
+
+| Source | Part and requirement | Owner | Document to update | Evidence |
+| --- | --- | --- | --- | --- |
+| Customer drawing, revision C | B17 bracket, marked bore | Quality engineer | Control plan CP-17 and inspection instruction | Approved revision and first inspection record |
 
 A workable approach has four parts:
 

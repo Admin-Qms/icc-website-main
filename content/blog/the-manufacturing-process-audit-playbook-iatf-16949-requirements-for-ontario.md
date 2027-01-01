@@ -7,6 +7,7 @@ description: >-
   Master IATF 16949 manufacturing process audits. Learn scheduling, scope,
   metrics, and nonconformance handling for automotive suppliers in Ontario.
 date: '2026-12-07'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: IATF 16949
 primaryKeyword: iatf 16949 manufacturing process audit requirements
@@ -19,7 +20,7 @@ keywords:
   - Supplier process audit expectations
 articleType: deep-guide
 readTime: 11
-wordCount: 2003
+wordCount: 2049
 image:
   src: >-
     /images/blog/the-manufacturing-process-audit-playbook-iatf-16949-requirements-for-ontario/hero.webp
@@ -94,6 +95,8 @@ Start with a complete view of the manufacturing processes and their interfaces. 
 
 Competence and impartiality matter when choosing the auditor. A person may understand the process well but still need to demonstrate knowledge of applicable requirements, customer expectations and audit techniques. The separate guide to [building competent internal auditors](/blog/building-competent-internal-auditors-iatf-16949-requirements-for-automotive) covers how an organization can support that qualification decision.
 
+Take the shift coverage matrix into an [internal audit software demonstration](/guides/internal-audit-software/) and look for missed shifts.
+
 ## Define scope and build a trail of evidence
 
 An audit plan turns a broad process name into a practical route through production. Identify the product or family, process boundaries, shift, equipment, inputs, outputs, people and relevant support functions. State the criteria against which evidence will be assessed, including internal controls and applicable customer requirements.
@@ -163,7 +166,9 @@ The [VDA Quality Management Center](https://vda-qmc.de/en/) publishes VDA 6.3; c
 
 ### How often does an automotive parts manufacturer need to conduct IATF 16949 process audits?
 
-Set the audit program using the applicable IATF requirements, customer-specific requirements and the organization's risk and performance information. Confirm cycle and shift coverage against the current requirements rather than assuming a single interval is suitable for every operation.
+Cover every manufacturing process on every shift where it operates over the three-year audit cycle, sampling shift handovers as appropriate. Increase the frequency where risk, performance or customer requirements call for it.
+
+**Illustrative example:** A plant audits stamping on days in year one, afternoons in year two and nights in year three. After a night-shift defect escapes, the team brings that audit forward and checks the handover records.
 
 ### What is the difference between a process audit and a system audit under IATF 16949?
 

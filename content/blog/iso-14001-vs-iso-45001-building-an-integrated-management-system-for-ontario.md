@@ -7,6 +7,7 @@ description: >-
   Compare ISO 14001 vs ISO 45001 in an integrated management system, including
   scope, shared processes, audit planning, and how manufacturers choose.
 date: '2026-11-10'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 14001
 primaryKeyword: iso 14001 vs iso 45001 integrated management system
@@ -19,7 +20,7 @@ keywords:
   - Choosing an implementation approach
 articleType: comparison
 readTime: 10
-wordCount: 1974
+wordCount: 1985
 image:
   src: >-
     /images/blog/iso-14001-vs-iso-45001-building-an-integrated-management-system-for-ontario/hero.webp
@@ -148,6 +149,8 @@ A practical audit schedule looks like this:
 
 ![an internal auditor reviewing a waste storage area label and a machine guard inspection tag during a walk through a stamping plant](/images/blog/iso-14001-vs-iso-45001-building-an-integrated-management-system-for-ontario/inline-2.webp)
 
+To include quality controls in the same review, see [how to integrate ISO 9001, ISO 14001 and ISO 45001](/blog/building-an-integrated-management-system-iso-9001-14001-and-45001-under-one/).
+
 ## When to Implement the Standards Together or Separately
 
 A plant with a mature audit program and a single EHS owner will often integrate; a plant with an urgent injury trend or an open regulator inquiry will often stage.
@@ -200,4 +203,6 @@ The audit plan lists both standards as criteria. The auditors sample shared proc
 
 It depends on what drives the project. A plant facing customer requests for one certificate, a pattern of injuries or environmental regulatory pressure should start with the matching standard. A plant with no clear pressure can start with the standard that fits its strongest existing processes.
 
-**Illustrative example:** A solvent that sits in both the aspects register and the hazard register can end up with two owners, two review dates and two versions of the same control. ISO Certification Consultants' compliance management software, including its [Safety](/solutions/safety/) module for hazards and incidents, ties those entries together, and you can [book a demo](/contact/) to see it with your own examples.
+**Illustrative example:** A plant changes solvents. The environmental lead records the waste disposal implications in the aspects register. The safety lead records worker exposure controls in the hazard register. Both entries refer to the same approved change and review date.
+
+[Book a demo](/contact/) to see how the [Safety module](/solutions/safety/) tracks hazards and follow-up actions.

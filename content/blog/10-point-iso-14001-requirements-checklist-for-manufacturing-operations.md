@@ -5,6 +5,7 @@ description: >-
   Evaluate your plant with this 10-point ISO 14001 requirements checklist.
   Verify aspects, legal compliance, and operational controls before your audit.
 date: '2026-10-21'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 14001
 primaryKeyword: iso 14001 requirements checklist
@@ -16,7 +17,7 @@ keywords:
   - Environmental management system internal audit
 articleType: checklist
 readTime: 9
-wordCount: 1692
+wordCount: 1766
 image:
   src: >-
     /images/blog/10-point-iso-14001-requirements-checklist-for-manufacturing-operations/hero.webp
@@ -57,6 +58,8 @@ A tidy binder of environmental procedures does not show an auditor that a plant 
 The current edition is ISO 14001:2026, published in April 2026, and many certified organizations still hold certificates to ISO 14001:2015 during the transition period. The clause numbers below refer to ISO 14001:2015, and each check is written in plain terms so it applies whichever edition your registrar audits you against. [ISO's own explanation of ISO 14001](https://www.iso.org/home/insights-news/resources/iso-14001-explained.html) describes what an environmental management system covers, and the [ISO 14001 Environmental Management](/services/iso-14001) service page explains how the work is usually organized.
 
 ## 1. Context Analysis and EMS Scope Definition (Clauses 4.1 - 4.3 of ISO 14001:2015)
+
+Use the clause numbers below with ISO 14001:2015. If your plant is working to the 2026 edition, record the corresponding requirement from your copy of that edition before you mark an item complete.
 
 Start by writing down the external and internal issues that affect environmental results, and the expectations of interested parties such as neighbors, regulators, customers and lenders. Then draw the boundary of the management system: which sites, products and activities are inside it.
 
@@ -111,6 +114,8 @@ Where an activity needs a provincial approval, confirm that operations match its
 > **Important:** An outsourced process remains inside the management system. If a contractor hauls the plant's waste, the plant still needs to show how it confirmed the contractor was qualified to do so.
 
 ## 8. Emergency Preparedness and Industrial Spill Response (Clause 8.2)
+
+**Illustrative example:** During a spill drill, the team finds that a delivery blocks access to the spill kit. The receiving supervisor marks a clear zone, repeats the drill on the next shift and records whether the team could reach the kit.
 
 The plant must identify potential emergencies, such as a hydraulic line failure, a fire, a chemical release or a storm drain spill, and plan how to respond. The plan has to be tested where practical and reviewed after any real event.
 

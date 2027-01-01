@@ -17,7 +17,7 @@ keywords:
   - Customer compliance and market access requirements
 articleType: comparison
 readTime: 11
-wordCount: 2041
+wordCount: 2056
 image:
   src: >-
     /images/blog/iso-22000-vs-haccp-differences-which-framework-fits-your-food-facility/hero.webp
@@ -105,6 +105,8 @@ An operational prerequisite program controls a significant hazard that is not su
 Under clause 8.5.2 of ISO 22000:2018, the hazard analysis decides which control measures are CCPs and which are OPRPs. Clause 8.5.4 then requires a hazard control plan that sets out how each one is monitored, what action follows a failure and who is responsible.
 
 **The OPRP category exists to keep the CCP list short and meaningful.** A plant that labels everything a CCP ends up with limits it cannot monitor, which is a common reason for findings at audit.
+
+For a worked example, [follow a hazard through the production line](/blog/how-to-work-through-iso-22000-hazard-analysis-in-6-steps/) from receiving to changeover.
 
 ## Direct Comparison Matrix: Side-by-Side Breakdown of Requirements
 

@@ -7,6 +7,7 @@ description: >-
   Learn IATF 16949 internal auditor competency requirements, training standards,
   and how to verify auditor qualification for automotive suppliers.
 date: '2026-11-30'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: IATF 16949
 primaryKeyword: iatf 16949 internal auditor competency requirements
@@ -19,7 +20,7 @@ keywords:
   - Maintaining auditor credentials
 articleType: deep-guide
 readTime: 11
-wordCount: 2068
+wordCount: 2079
 image:
   src: >-
     /images/blog/building-competent-internal-auditors-iatf-16949-requirements-for-automotive/hero.webp
@@ -75,7 +76,7 @@ A useful qualification process separates learning from authorization. It identif
 
 The organization needs a defined way to determine whether internal auditors are competent for their work. Start by describing the proposed assignment: its process, applicable criteria, customer interfaces and expected responsibilities. Then identify the knowledge and behavior needed to gather and evaluate evidence for that assignment.
 
-IATF 16949:2016 is the automotive quality management system standard used with ISO 9001. The publisher's current standards table identifies ISO 9001:2026 as the current edition and notes that many certified organizations remain on the 2015 edition during transition. Each supplier should check the certification and transition arrangements that apply to its own system rather than assume that all customers use the same timetable.
+IATF 16949:2016 is the automotive quality management system standard used with ISO 9001. Before assigning the audit, confirm which edition of ISO 9001 appears in the audit criteria and which customer requirements apply to the site. Each supplier should check the certification and transition arrangements that apply to its own system rather than assume that all customers use the same timetable.
 
 [IATF's explanation of IATF 16949:2016](https://www.iatfglobaloversight.org/iatf-169492016/about/) describes the standard's automotive quality management context. Current IATF publications, sanctioned interpretations and applicable customer-specific requirements should be checked when the supplier establishes or updates its criteria.
 
@@ -147,6 +148,8 @@ A practical record can include:
 **An authorization is not a claim that every future assignment is suitable.** When an auditor is considered for an unfamiliar process or customer, compare the new work with the approved scope. If the required knowledge is not demonstrated, the organization can define additional assessment, training or appropriate support before assigning the work.
 
 Records also need access controls and change discipline. A coordinator should be able to find the current decision, while the organization preserves the supporting evidence according to its own documented information arrangements. If an assessment is corrected or superseded, the record should make the current authorization clear.
+
+When you [evaluate internal audit software](/guides/internal-audit-software/), ask how the scheduler checks auditor assignments.
 
 ## Keep competence current
 

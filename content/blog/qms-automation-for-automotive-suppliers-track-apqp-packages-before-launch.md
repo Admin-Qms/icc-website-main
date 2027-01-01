@@ -5,6 +5,7 @@ description: >-
   QMS automation for automotive suppliers helps teams track APQP packages by
   supplier and part, review status, and prepare launch decisions.
 date: '2026-12-21'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: QMS Software
 primaryKeyword: qms automation for automotive suppliers
@@ -15,7 +16,7 @@ keywords:
   - Launch readiness review
 articleType: how-to
 readTime: 11
-wordCount: 2045
+wordCount: 2039
 image:
   src: >-
     /images/blog/qms-automation-for-automotive-suppliers-track-apqp-packages-before-launch/hero.webp
@@ -135,9 +136,9 @@ A common mistake is to assume that a status label has the same meaning for every
 
 ## Step 6: Resolve the remaining review questions
 
-Before the decision, quality and engineering reviewers consult the package status, the supplier task inbox and their own checklist separately. They need the applicable checklist, outstanding information and a person responsible for each follow-up under the organization’s process.
+**Illustrative example:** The package for bracket B17 shows a submitted control plan. The supplier’s task list still shows an open request for dimensional results. The quality engineer checks the launch checklist and records that the team will hold approval until it reviews those results.
 
-A common mistake is to close the discussion without agreeing on the next review. The responsible people should decide what information is needed, who will obtain it and when the team will revisit the question under its own process.
+The buyer asks the supplier for the report by Thursday. The quality engineer will compare it with the current drawing on Friday and record the release decision.
 
 ## Step 7: Record the human launch-readiness decision
 

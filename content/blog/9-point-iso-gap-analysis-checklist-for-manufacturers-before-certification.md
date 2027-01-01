@@ -5,6 +5,7 @@ description: >-
   An ISO gap analysis for manufacturers reveals where processes, records and
   controls fall short—and helps prioritize fixes before certification audits.
 date: '2026-10-31'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO Certification
 primaryKeyword: iso gap analysis for manufacturers
@@ -16,8 +17,8 @@ keywords:
   - Corrective action prioritization
   - Readiness for certification audits
 articleType: checklist
-readTime: 9
-wordCount: 1786
+readTime: 10
+wordCount: 1841
 image:
   src: >-
     /images/blog/9-point-iso-gap-analysis-checklist-for-manufacturers-before-certification/hero.webp
@@ -69,6 +70,8 @@ Then draw the boundary. List every site, building, product line and outsourced p
 
 > **Important:** A scope can exclude a requirement only if the exclusion does not affect the plant's ability to deliver conforming products. Write the reasoning down at the start, not during the audit.
 
+For a quality-only assessment, use the [ISO 9001 gap analysis checklist](/blog/iso-9001-gap-analysis-checklist-11-critical-items-for-ontario-manufacturers/).
+
 ## 2. Map Processes, Responsibilities and Interfaces
 
 A management system describes how work flows, so the gap analysis should begin with how work actually flows. Walk the path of a typical order from quote to delivery and record each step, who performs it, what goes in and what comes out. Clause 4.4 of ISO 9001:2015 asks the organization to determine these processes and their interactions.
@@ -88,6 +91,8 @@ Test the control, not just the content. Pick three documents at random and ask w
 > **Key Consideration:** A short, usable set of documents that people actually follow is easier to defend than a large library nobody opens.
 
 ## 4. Compare Current Practices with Standard Requirements
+
+**Illustrative example:** A plant changes its cleaning solvent. Purchasing updates the order, but the work instruction still names the old product. Check how the team verified part cleanliness, reviewed waste handling and assessed worker exposure. One change can expose a gap in three systems.
 
 This is the core of the exercise. Take each clause of the standard, restate it as a plain question, and note what the plant does today, what evidence proves it and whether the two match. A clause can be met in practice but not evidenced, or documented but not followed, and the two situations need different fixes.
 

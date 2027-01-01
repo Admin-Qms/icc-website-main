@@ -24,6 +24,7 @@ import { SOFTWARE_PAGES } from "@/lib/software-pages";
 import { SolutionTeam } from "@/components/SolutionTeam";
 import { QuickAnswer } from "@/components/QuickAnswer";
 import { StandardExperts } from "@/components/StandardExperts";
+import { ConsultingExample, consultingOffers } from "./ConsultingExample";
 import { ContactStandard } from "@/components/ContactStandard";
 import { expertsFor, personId } from "@/lib/people";
 import { faqPlainText, serializeJsonLd } from "@/lib/blog";
@@ -84,6 +85,7 @@ export default async function StandardPage({
   // page is linked from its neighbours rather than all pointing at the first three.
   const others = nextInList(STANDARDS, s, 3);
   const copy = getServiceCopy(s.slug);
+  const offer = consultingOffers[s.slug];
   const softwarePage = SOFTWARE_PAGES.find((p) => p.standardCode === s.code);
   const answer = relatedAnswers[s.slug];
   const posts = getPostsAbout([s.code]);
@@ -123,12 +125,16 @@ export default async function StandardPage({
       <ContactStandard code={s.code} />
       <PageHeader
         eyebrow={`${s.name} · ${s.clauses}`}
-        title={
+        title={offer ? (
+          <>
+            {offer.heading} <span className="text-teal-700">{offer.audience}</span>
+          </>
+        ) : (
           <>
             Meet {s.code} with <span className="text-teal-700">less paperwork</span>
           </>
-        }
-        intro={s.summary}
+        )}
+        intro={offer?.intro ?? s.summary}
         visual={
           STANDARD_PHOTOS[s.slug] ? (
             <HeaderPhoto src={STANDARD_PHOTOS[s.slug]} alt={PHOTO_ALT[STANDARD_PHOTOS[s.slug]]} />
@@ -136,13 +142,14 @@ export default async function StandardPage({
         }
       >
         <Link href="/contact" className="btn-primary" data-icc-cta="hero">
-          See it set up for {s.code} <ArrowRight className="h-4 w-4" />
+          {offer?.booking ?? `See it set up for ${s.code}`} <ArrowRight className="h-4 w-4" />
         </Link>
         <Link href="/assessment" className="btn-ghost">
           Free readiness check
         </Link>
       </PageHeader>
 
+      {offer && <ConsultingExample offer={offer} />}
       {copy?.quickAnswer && <QuickAnswer {...copy.quickAnswer} />}
       <StandardExperts code={s.code} />
       {copy && <CopyOverview copy={copy} />}
@@ -297,7 +304,7 @@ export default async function StandardPage({
                   </div>
                 </dl>
                 <Link href="/contact" className="btn-primary mt-6 w-full" data-icc-cta="standard_sidebar">
-                  See it set up for {s.code}
+                  {offer?.booking ?? `See it set up for ${s.code}`}
                 </Link>
               </div>
             </Reveal>

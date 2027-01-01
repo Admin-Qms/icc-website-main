@@ -6,6 +6,7 @@ description: >-
   compliance requirements, risk management scope, and quality system fit for
   your shop.
 date: '2026-10-20'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 9001
 primaryKeyword: iso 13485 vs iso 9001 differences
@@ -18,7 +19,7 @@ keywords:
 articleType: comparison
 targetCity: Mississauga
 readTime: 11
-wordCount: 2087
+wordCount: 2061
 image:
   src: >-
     /images/blog/iso-13485-vs-iso-9001-differences-which-standard-does-your-plant-need/hero.webp
@@ -52,13 +53,13 @@ inlineImages:
 >
 > - ISO 9001:2026 is built around customer satisfaction and continual improvement, while ISO 13485:2016 is built around keeping medical devices safe and effective and meeting regulatory requirements.
 > - ISO 13485 did not adopt the high-level structure used by ISO 9001, so the clauses do not line up one for one.
-> - Risk management, traceability, documentation and regulatory reporting are all stricter under ISO 13485.
-> - The buyer decides which standard a machine shop needs. A medical customer asks for ISO 13485; other customers generally ask for ISO 9001.
+> - Define traceability, complaint handling and reporting procedures for the devices and markets within your scope.
+> - A buyer can specify certification in a contract. Check regulatory obligations separately.
 > - A shop that serves both kinds of customers can run one integrated system and hold both certificates.
 
-Does your plant need ISO 9001, ISO 13485 or both? The ISO 13485 vs ISO 9001 differences come down to who the system is written to protect: ISO 9001 protects the customer's satisfaction and the plant's ability to improve, while ISO 13485 protects the patient and the regulator's trust in the device.
+Does your plant manufacture a finished medical device, supply a component or perform a process such as sterilization? Start with your role, the markets where the device will be sold and the customer’s contract. Those answers help determine whether you need ISO 9001, ISO 13485 or both.
 
-**Illustrative example:** A machine shop that machines housings for an instrument maker feels that difference the first time a customer sends a supplier questionnaire.
+**Illustrative example:** A shop makes housings for a device manufacturer. When the buyer asks for a certificate, the shop checks whether the contract covers machining alone or also assigns design responsibilities.
 
 The current edition of ISO 9001 is ISO 9001:2026, published in September 2026, and many certified organizations are still on ISO 9001:2015 during the three-year transition. ISO 13485 remains on the 2016 edition. This article compares the two as they apply to a manufacturing plant and gives a way to decide.
 
@@ -73,7 +74,7 @@ ISO 13485 starts from a narrower and heavier premise. The system exists so that 
 That shift in purpose changes how an auditor reads the same evidence:
 
 - **Flexibility versus prescription.** ISO 9001 lets the plant decide how much documentation it needs. ISO 13485 states many procedures and records that must exist, whatever the plant's size.
-- **Exclusions.** ISO 9001 allows a plant to treat a requirement as not applicable if it does not affect conformity. ISO 13485 limits exclusions to specific cases, such as design and development when the organization does not design, and the reason must be recorded.
+- **Design and development.** Before excluding design controls from an ISO 13485 quality system, check whether the applicable regulations permit the exclusion. Document the justification and identify who controls design changes.
 - **Regulatory focus.** ISO 13485 asks the organization to identify its role under applicable regulations and to keep records that prove compliance.
 
 ## High-Level Structure: Why ISO 13485 Did Not Adopt Annex SL
@@ -94,7 +95,7 @@ The table below compares the points a plant usually feels first. Cells are short
 | Structure | Common high-level structure | Own structure, no shared layout |
 | Documentation | Plant decides what it needs | Defined procedures plus a medical device file |
 | Risk | Risk-based thinking across the system | Risk management in product realization |
-| Traceability | Required where it is a requirement | Required, with more detail for implantables |
+| Traceability | Control unique identification when traceability is required | Required, with more detail for implantables |
 | Feedback | Monitor customer satisfaction | Feedback and complaint handling processes |
 | Regulatory reporting | Not part of the standard | Notifying authorities when criteria are met |
 
@@ -112,7 +113,7 @@ The standard itself does not force a supplier to run the full device risk file. 
 
 ### Traceability and Process Control
 
-Traceability under ISO 9001:2015 applies when the customer or a regulation asks for it. ISO 13485:2016 treats traceability as a core control. Clause 7.5.9 requires procedures for it, and the records must let the organization follow a component back to its material lot and forward to the customer.
+ISO 13485:2016 requires a documented traceability procedure. Define how far traceability must extend and which records to retain under the applicable regulations. Implantable devices have additional requirements. For a specific component, check which lot, processing and distribution records the procedure requires.
 
 Process control is stricter too. **Processes whose output cannot be fully verified by later inspection must be validated**, and the validation must be documented. Cleaning, sterilization and special processes such as welding or passivation are common examples. A machine shop that passivates stainless parts in-house should expect to show validation records.
 
@@ -120,7 +121,7 @@ Process control is stricter too. **Processes whose output cannot be fully verifi
 
 ISO 9001 asks the plant to monitor customer perception, which is where on-time delivery, complaints and survey feedback come in. The result feeds management review and improvement.
 
-ISO 13485 keeps feedback and complaint handling but adds a regulatory layer. Complaints must be investigated, and where criteria in the applicable regulations are met, the manufacturer must notify the authority. In Canada that authority is Health Canada, and the device manufacturer carries most of the reporting duty. A supplier's job is to alert the customer fast and keep records that let the customer investigate.
+Evaluate each complaint and determine whether it requires regulatory reporting. If a complaint is not investigated, document the justification. In Canada, [section 59 of the Medical Devices Regulations](https://laws-lois.justice.gc.ca/eng/regulations/sor-98-282/) places reporting duties on manufacturers and importers for incidents that meet the reporting criteria. Check which duties and exceptions apply to your role. A component supplier should preserve the relevant records and promptly alert the device manufacturer.
 
 > **Important:** A complaint under ISO 9001 is an input to improvement. A complaint under ISO 13485 may also be a reportable event with a deadline, so the process must show who decides and how quickly.
 

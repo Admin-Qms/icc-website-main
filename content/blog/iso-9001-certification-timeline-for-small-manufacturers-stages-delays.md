@@ -8,6 +8,7 @@ description: >-
   gap assessment to certification, and learn what affects timing and how to
   plan.
 date: '2026-11-11'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 9001
 primaryKeyword: iso 9001 certification timeline small manufacturer
@@ -20,7 +21,7 @@ keywords:
   - Small manufacturer resource planning
 articleType: deep-guide
 readTime: 11
-wordCount: 2134
+wordCount: 2144
 image:
   src: >-
     /images/blog/iso-9001-certification-timeline-for-small-manufacturers-stages-delays/hero.webp
@@ -74,6 +75,8 @@ The audit date is the only hard deadline. Every earlier milestone can slip a lit
 
 > **Key Consideration:** Treat any single number quoted for certification duration as an estimate for a typical shop, not a promise. A shop with an established quality program and a strong coordinator may finish much sooner than one building its first documented system.
 
+Start with the [ISO 9001 gap analysis checklist](/blog/iso-9001-gap-analysis-checklist-11-critical-items-for-ontario-manufacturers/) to identify missing evidence before setting a date.
+
 ## The Main Stages from Readiness Assessment to Certification
 
 The [six-stage certification process](/process) used by ISO Certification Consultants covers each step in detail; what follows concentrates on timing.
@@ -113,7 +116,7 @@ An honest estimate starts from effort, not from a calendar. The following approa
 3. **Add the waiting time.** Records need weeks of operation to exist, and corrective actions need time to prove effective.
 4. **Work backward from the audit.** Place the internal audit and management review several weeks before the certification audit so that findings can be closed.
 
-As a typical estimate, a shop under 50 employees with some existing controls often plans for roughly six to twelve months from kickoff to certificate, while a shop with almost nothing written down should expect the longer end or beyond. Treat that range as a starting position for the conversation with leadership, and replace it with a dated plan once the gap list is known.
+**Illustrative example:** A small shop sets aside six months to prepare. It uses month one to confirm scope, months two and three to put controls into use, month four to sample records and month five for internal audit and management review. In month six, the owner checks whether open actions affect readiness. The certification body confirms audit dates separately.
 
 > **Did You Know?** ISO 9001 requires organizations to retain documented information as evidence that processes were carried out. A written procedure alone does not satisfy that expectation; records of the process running do.
 

@@ -20,7 +20,7 @@ keywords:
 articleType: industry-spotlight
 targetCity: Kitchener
 readTime: 11
-wordCount: 2059
+wordCount: 2090
 image:
   src: >-
     /images/blog/nonconformance-tracking-software-for-machine-shops-stop-losing-defects/hero.webp
@@ -133,6 +133,8 @@ If the finding arrives at the end of a shift, the shop must also test the handof
 
 The demonstration should include a correction to an entered record. Ask what the authorized user sees after the correction, whether the earlier entry remains available to appropriate reviewers, and how access is restricted. Do not enter a real customer drawing or sensitive measurement into a trial without permission.
 
+For a machining defect, [trace the setup, drawing and inspection records](/blog/iso-9001-requirements-for-machine-shops-precision-quality-in-contract-machining/) for the affected job.
+
 ## Trending Defects and Building Prevention Into Daily Operations
 
 A trend is useful only if the records being compared describe comparable conditions. A shop might group findings by part family, operation or observed defect, but inconsistent terms can make the grouping misleading. Before evaluating a chart, decide who defines categories and how the team handles an uncertain classification.
@@ -147,6 +149,8 @@ A practical review can start with these decisions:
 - Agree on what evidence would support an effectiveness check after action is taken.
 
 The [NIST Manufacturing Extension Partnership](https://www.nist.gov/mep) describes a US network supporting manufacturers; it is a source of manufacturing support context rather than evidence of a result at a Canadian shop. For local decisions, the shop's own controlled records and applicable customer requirements remain the relevant evidence.
+
+If the defect recurs, see how [CAPA software](/guides/capa-software/) connects the investigation to the original hold record.
 
 ## What to Verify Before You Demo Nonconformance Tracking Software
 

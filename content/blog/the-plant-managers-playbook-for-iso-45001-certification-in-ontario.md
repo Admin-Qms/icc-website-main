@@ -5,6 +5,7 @@ description: >-
   Navigate ISO 45001 certification in Ontario with a structured roadmap covering
   gap analysis, OHSA alignment, worker consultation, and audit preparation.
 date: '2026-10-24'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: ISO 45001
 primaryKeyword: iso 45001 certification ontario
@@ -17,7 +18,7 @@ keywords:
   - ISO 45001 Stage 1 and Stage 2 audits
 articleType: deep-guide
 readTime: 10
-wordCount: 1892
+wordCount: 1901
 image:
   src: >-
     /images/blog/the-plant-managers-playbook-for-iso-45001-certification-in-ontario/hero.webp
@@ -142,7 +143,7 @@ The [six-stage certification process](/process) describes how this fits with reg
 
 ## Financial Returns: Using WSIB Programs and Reducing Loss-Time Incidents
 
-The financial case for ISO 45001 usually rests on fewer injuries, fewer lost days and lower insurance costs. The Workplace Safety and Insurance Board (WSIB) is Ontario's workplace insurer, and its [website](https://www.wsib.ca/en) describes its Health and Safety Excellence program and other premium-related offerings.
+The financial case for ISO 45001 usually rests on fewer injuries, fewer lost days and lower insurance costs. The Workplace Safety and Insurance Board (WSIB) is Ontario's workplace insurer, and its [Health and Safety Excellence program information](https://www.wsib.ca/en) explains participation and incentives.
 
 Whether a given certificate earns any rebate or recognition is decided by WSIB, and program terms change. Contact WSIB directly, or ask the broker or consultant, to confirm what applies to your firm before putting a figure in a business case. Treat the certificate as one input to the plant's safety record, not a guaranteed discount.
 
@@ -162,7 +163,7 @@ WSIB sets the terms of its programs, and certification does not automatically ea
 
 ### How long does it take an Ontario manufacturer to achieve ISO 45001 certification?
 
-A typical estimate for a plant with an existing safety program is roughly six to twelve months from gap analysis to certificate. The pace depends on how mature the hazard register, consultation records and internal audits already are.
+**Illustrative example:** A plant with an existing safety program sets a six-month target for audit readiness. Supervisors first update the hazard register with workers from each shift. The team then checks that controls work, reviews consultation records and completes the internal audit. Management reviews unresolved risks before confirming readiness.
 
 ### What role must the Joint Health and Safety Committee play in ISO 45001 implementation?
 

@@ -5,6 +5,7 @@ description: >-
   How an ISO certification audit works: what the Stage 1 vs Stage 2 audits each
   check, what auditors ask to see, and how to prepare a plant for both.
 date: '2026-10-02'
+updated: '2027-01-01'
 author: ISO Certification Consultants Editorial Team
 category: Auditing
 primaryKeyword: iso certification audit stage 1 vs stage 2
@@ -16,7 +17,7 @@ keywords:
   - certification body audit process
 articleType: comparison
 readTime: 11
-wordCount: 2087
+wordCount: 2039
 image:
   src: >-
     /images/blog/iso-certification-audit-stage-1-vs-stage-2-what-each-audit-checks/hero.webp
@@ -32,13 +33,13 @@ inlineImages: []
 ---
 
 > **Key Takeaways:**
-> - An initial ISO certification audit always runs in two parts: Stage 1 checks whether the management system is ready to be audited, and Stage 2 checks whether it actually works.
+> - In an initial two-stage management system certification audit, Stage 1 assesses readiness and Stage 2 checks how the system works in practice.
 > - Stage 1 is mostly about design and readiness: scope, documented information, internal audit and management review. Its findings are warnings, not a verdict.
 > - Stage 2 is about evidence on the floor: records, interviews and observation across every process in scope.
 > - A major nonconformity at Stage 2 blocks the certificate until it is corrected and verified. Minor ones need an accepted corrective action plan.
 > - The gap between the two stages exists so that Stage 1 concerns can be fixed. Use it.
 
-The iso certification audit stage 1 vs stage 2 question usually arrives a few weeks before the certification body does, when a quality manager is handed an audit plan and realizes there are two visits, not one. The two stages are not a rehearsal and a performance. They ask different questions, look at different evidence and end in different outcomes, and a plant that prepares for both the same way tends to be over-prepared for the first and under-prepared for the second.
+What will the auditor check at Stage 1, and what evidence should be ready for Stage 2? Stage 1 assesses readiness for the next stage. At Stage 2, the auditor samples records, interviews staff and observes how the system works in practice.
 
 This guide sets out what each stage checks, how auditors go about it, and what to have ready. It applies whichever management system standard is being certified, including the current ISO 9001:2026 and the 2015 edition that many certified plants are still transitioning from.
 
